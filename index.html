@@ -134,21 +134,34 @@ const LABEL = {
                harmonium_oder_klavier:"Harmonium oder Klavier", ad_libitum:"Harmonium ad lib.", unbestimmt:"unbestimmt"},
   rolle: {solo:"Solo", duo:"mit Klavier (Duo)", kammermusik:"Kammermusik", gesang:"mit Gesang/Chor", orchester:"Orchester"},
   kosten: {frei:"frei verfügbar", kostenpflichtig:"kostenpflichtig", auf_anfrage:"auf Anfrage", unbekannt:"unbekannt"},
-  typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv"},
+  typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv",
+        nachweis:"Katalognachweis"},
+  zugang: {frei:"frei verfügbar", kauf:"käuflich", bibliothek:"in Bibliothek/Archiv", nachweis:"nur nachgewiesen"},
   umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"}
 };
 const GROUPS = [
-  ["fassung","Fassung"], ["instrument","Instrumentbestimmung"], ["rolle","Rolle des Harmoniums"], ["kosten","Verfügbarkeit"],
+  ["fassung","Fassung"], ["instrument","Instrumentbestimmung"], ["rolle","Rolle des Harmoniums"], ["zugang","Verfügbarkeit"],
   ["umfang","Umfang"]
 ];
-const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), kosten:new Set(), umfang:new Set()}};
+const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), zugang:new Set(), umfang:new Set()}};
 let WERKE = [];
 
 const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^a-z0-9]+/g," ");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function kostenVon(w){ return new Set((w.quellen||[]).map(q=>q.kosten)); }
+// Verfügbarkeit eines Werks: frei (Scan), käuflich, in Bibliothek/Archiv (Exemplar bekannt)
+// oder nur nachgewiesen (bekannt aus Katalog/Literatur, kein Exemplar gefunden)
+function zugangVon(w){
+  const z = new Set();
+  for (const q of (w.quellen||[])){
+    if (q.kosten==="frei") z.add("frei");
+    else if (q.kosten==="kostenpflichtig" || q.typ==="handel") z.add("kauf");
+    else if (["bibliothek","archiv","antiquarisch"].includes(q.typ) || q.kosten==="auf_anfrage") z.add("bibliothek");
+  }
+  if (!z.size) z.add("nachweis");
+  return z;
+}
 // Umfang eines Werks: vollständig, sobald eine Quelle das ganze Werk enthält; teilweise, wenn nur Teilbestände
 function umfangVon(w){
   const u = (w.quellen||[]).map(q=>q.umfang);
@@ -156,7 +169,7 @@ function umfangVon(w){
 }
 
 function prepare(d){
-  WERKE = d.werke.map(w => ({...w, _k:kostenVon(w), _u:umfangVon(w),
+  WERKE = d.werke.map(w => ({...w, _k:zugangVon(w), _u:umfangVon(w),
     _s: norm([w.komponist, w.titel, w.opus, w.bearbeiter, w.besetzung, w.gattung, w.notiz,
               ...(w.teile||[]).map(t=>t.titel)].join(" "))}));
   document.getElementById("stand").textContent = `${d.werke.length} Werke · Stand ${d.stand.slice(0,10)}`;
@@ -166,7 +179,7 @@ function prepare(d){
 function buildFilters(){
   const box = document.getElementById("filters");
   box.innerHTML = GROUPS.map(([key,lbl]) => {
-    const opts = key==="kosten" ? ["frei","kostenpflichtig"] : Object.keys(LABEL[key]);
+    const opts = Object.keys(LABEL[key]);
     return `<div class="fgroup"><div class="lbl">${lbl}</div><div class="chips">${
       opts.map(o=>`<button class="chip" data-k="${key}" data-v="${o}">${LABEL[key][o]}</button>`).join("")}</div></div>`;
   }).join("");
@@ -180,7 +193,7 @@ function matches(w){
   const toks = norm(state.q).split(" ").filter(Boolean);
   if (toks.some(t => !w._s.includes(t))) return false;
   for (const k of ["fassung","instrument","rolle"]) if (state.f[k].size && !state.f[k].has(w[k])) return false;
-  if (state.f.kosten.size && ![...state.f.kosten].some(k => w._k.has(k))) return false;
+  if (state.f.zugang.size && ![...state.f.zugang].some(k => w._k.has(k))) return false;
   if (state.f.umfang.size && !state.f.umfang.has(w._u)) return false;
   return true;
 }
@@ -206,7 +219,9 @@ function render(){
     tags.push(`<span class="tag">${LABEL.rolle[w.rolle]}</span>`);
     if (w.instrument!=="harmonium") tags.push(`<span class="tag">${LABEL.instrument[w.instrument]}</span>`);
     if (w._k.has("frei")) tags.push(`<span class="tag free">frei</span>`);
-    if (w._k.has("kostenpflichtig")) tags.push(`<span class="tag pay">Kauf</span>`);
+    if (w._k.has("kauf")) tags.push(`<span class="tag pay">Kauf</span>`);
+    if (w._k.has("bibliothek") && !w._k.has("frei") && !w._k.has("kauf")) tags.push(`<span class="tag">Bibliothek</span>`);
+    if (w._k.has("nachweis")) tags.push(`<span class="tag chk">nur nachgewiesen</span>`);
     if (w._u==="teilweise") tags.push(`<span class="tag part">nur teilweise</span>`);
     if (w.zu_pruefen) tags.push(`<span class="tag chk">zu prüfen</span>`);
     html += `<div class="work" data-id="${w.id}"><button>
@@ -231,7 +246,7 @@ function detail(w){
     return q.umfang_text ? `<div class="umf teil">${esc(q.umfang_text)}</div>` : "";
   };
   const src = (w.quellen||[]).map(q => {
-    const inner = `<b>${esc(q.ort)}</b> · ${LABEL.kosten[q.kosten]}${q.url?`<span class="go">öffnen ↗</span>`:""}
+    const inner = `<b>${esc(q.ort)}</b> · ${q.typ==="nachweis" ? "kein Exemplar bekannt" : LABEL.kosten[q.kosten]}${q.url?`<span class="go">öffnen ↗</span>`:""}
       ${umfangZeile(q)}
       <div class="sub">${LABEL.typ[q.typ]}${q.ausgabe?" · "+esc(q.ausgabe):""}${q.signatur?" · Sign. "+esc(q.signatur):""}${q.geprueft?" · geprüft "+esc(q.geprueft):""}</div>
       ${q.notiz?`<div class="sub">${esc(q.notiz)}</div>`:""}`;
