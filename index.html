@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harmonium-Werkverzeichnis</title>
+<meta name="claude:search" content="Durchsuchbares Verzeichnis von Kompositionen für Harmonium, für das Handy gedacht. Man sucht nach Komponist, Titel oder Opus und filtert nach Fassung (Original oder Bearbeitung), Instrumentbestimmung, Rolle des Harmoniums in der Besetzung und freier oder kostenpflichtiger Verfügbarkeit. Jeder Eintrag zeigt Quellen wie IMSLP-Scans oder Verlagsausgaben. Ähnlich einem Werkverzeichnis oder Notenkatalog.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Harmonium">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1915" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --bg:#f6f1e7; --card:#fffdf8; --ink:#2a241c; --muted:#7a6e5f; --line:#e4dccd;
+  --accent:#7b3f1d; --accent-soft:#f0e2d4; --chip:#ece4d6; --ok:#2f6b3a; --ok-soft:#e1efe1;
+  --warn:#8a5a00; --warn-soft:#f7ebcf; --pay:#6a3f78; --pay-soft:#efe4f2;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    --bg:#1c1915; --card:#26221d; --ink:#efe8dc; --muted:#a89c8b; --line:#3a342c;
+    --accent:#e0a477; --accent-soft:#3d2c20; --chip:#332e27; --ok:#8fd19b; --ok-soft:#1f3323;
+    --warn:#e9c06b; --warn-soft:#3a3020; --pay:#d2a6e0; --pay-soft:#352a3a;
+  }
+}
+:root[data-theme=dark]{
+    --bg:#1c1915; --card:#26221d; --ink:#efe8dc; --muted:#a89c8b; --line:#3a342c;
+    --accent:#e0a477; --accent-soft:#3d2c20; --chip:#332e27; --ok:#8fd19b; --ok-soft:#1f3323;
+    --warn:#e9c06b; --warn-soft:#3a3020; --pay:#d2a6e0; --pay-soft:#352a3a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);
+  padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h1 small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px}
+.search{position:relative}
+.search input{width:100%;font-size:17px;padding:11px 38px 11px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none;-webkit-appearance:none}
+.search input:focus{border-color:var(--accent)}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;
+  color:var(--muted);font-size:20px;padding:6px 8px;display:none}
+.filterbar{display:flex;gap:8px;margin-top:8px;align-items:center}
+.filterbar .count{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:6px 12px;font-size:14px}
+.btn.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+#filters{display:none;padding-top:6px}
+#filters.open{display:block;max-height:52vh;overflow-y:auto}
+#datenpanel{display:none;padding:10px 0 4px}
+#datenpanel.open{display:block}
+#datenpanel .sub{color:var(--muted);font-size:13px;margin:6px 0}
+#datenpanel .btn{margin:4px 0}
+#meldung{color:var(--accent)!important}
+.fgroup{margin:8px 0 2px}
+.fgroup .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:14px}
+.chip.on{background:var(--accent);color:var(--bg)}
+main{padding:6px 12px calc(env(safe-area-inset-bottom) + 30px)}
+.composer{margin:14px 4px 6px;font-weight:650;font-size:15px}
+.composer span{color:var(--muted);font-weight:400;font-size:13px;margin-left:4px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 6px;overflow:hidden}
+.work > button{all:unset;display:block;width:100%;padding:10px 12px;box-sizing:border-box;cursor:pointer}
+.title{font-weight:560}
+.title .op{color:var(--muted);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{font-size:12px;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.tag.arr{background:var(--accent-soft);color:var(--accent)}
+.tag.free{background:var(--ok-soft);color:var(--ok)}
+.tag.pay{background:var(--pay-soft);color:var(--pay)}
+.tag.chk{background:var(--warn-soft);color:var(--warn)}
+.tag.part{background:transparent;border:1px dashed var(--warn);color:var(--warn)}
+.src .umf{font-size:13px;margin-top:3px}
+.src .umf.teil{color:var(--warn)}
+.teile{margin:10px 0 4px}
+.teile summary{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.teile ol{list-style:none;margin:6px 0 0;padding:0}
+.teile li{padding:2px 0;display:flex;gap:6px}
+.teile li .nr{color:var(--muted);min-width:2.2em;text-align:right}
+.teile li.da::after{content:"✓";color:var(--ok);margin-left:auto}
+.teile .grp{font-weight:600;margin-top:6px}
+.detail{display:none;padding:0 12px 12px;font-size:14px;border-top:1px solid var(--line)}
+.work.open .detail{display:block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0}
+dt{color:var(--muted)}
+dd{margin:0}
+.src{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;
+  color:var(--ink);text-decoration:none}
+.src b{font-weight:600}
+.src .sub{color:var(--muted);font-size:13px}
+.src .go{float:right;color:var(--accent);font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
+#net{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px}
+#net.off{background:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Harmonium-Werkverzeichnis<small id="stand"></small></h1>
+  <div class="search">
+    <input id="q" type="search" placeholder="Komponist, Titel, Opus, Bearbeiter …" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button id="clear" aria-label="Suche leeren">×</button>
+  </div>
+  <div class="filterbar">
+    <button class="btn" id="ftoggle">Filter</button>
+    <button class="btn" id="reset" style="display:none">Zurücksetzen</button>
+    <button class="btn" id="dtoggle">Daten</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="filters"></div>
+  <div id="datenpanel">
+    <div class="sub" id="datenstand">Noch keine Daten gespeichert.</div>
+    <button class="btn on" id="laden">Daten aus Datei laden …</button>
+    <div class="sub">z. B. <i>data.json</i> aus iCloud Drive. Wird auf diesem Gerät gespeichert und ist danach offline verfügbar.</div>
+    <div class="sub" id="meldung"></div>
+  </div>
+  <input type="file" id="datei" hidden>
+</header>
+<main id="list"><div class="empty">Lade Daten …</div></main>
+<footer><span id="net"></span><span id="netinfo"></span></footer>
+
+<script>
+const LABEL = {
+  fassung: {original:"Original", bearbeitung:"Bearbeitung"},
+  instrument: {harmonium:"nur Harmonium", orgel_oder_harmonium:"Orgel oder Harmonium",
+               harmonium_oder_klavier:"Harmonium oder Klavier", ad_libitum:"Harmonium ad lib.", unbestimmt:"unbestimmt"},
+  rolle: {solo:"Solo", duo:"mit Klavier (Duo)", kammermusik:"Kammermusik", gesang:"mit Gesang/Chor", orchester:"Orchester"},
+  kosten: {frei:"frei verfügbar", kostenpflichtig:"kostenpflichtig", auf_anfrage:"auf Anfrage", unbekannt:"unbekannt"},
+  typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv"},
+  umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"}
+};
+const GROUPS = [
+  ["fassung","Fassung"], ["instrument","Instrumentbestimmung"], ["rolle","Rolle des Harmoniums"], ["kosten","Verfügbarkeit"],
+  ["umfang","Umfang"]
+];
+const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), kosten:new Set(), umfang:new Set()}};
+let WERKE = [];
+
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+  .replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^a-z0-9]+/g," ");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function kostenVon(w){ return new Set((w.quellen||[]).map(q=>q.kosten)); }
+// Umfang eines Werks: vollständig, sobald eine Quelle das ganze Werk enthält; teilweise, wenn nur Teilbestände
+function umfangVon(w){
+  const u = (w.quellen||[]).map(q=>q.umfang);
+  return u.includes("vollstaendig") ? "vollstaendig" : u.includes("teilweise") ? "teilweise" : null;
+}
+
+function prepare(d){
+  WERKE = d.werke.map(w => ({...w, _k:kostenVon(w), _u:umfangVon(w),
+    _s: norm([w.komponist, w.titel, w.opus, w.bearbeiter, w.besetzung, w.gattung, w.notiz,
+              ...(w.teile||[]).map(t=>t.titel)].join(" "))}));
+  document.getElementById("stand").textContent = `${d.werke.length} Werke · Stand ${d.stand.slice(0,10)}`;
+  buildFilters(); render();
+}
+
+function buildFilters(){
+  const box = document.getElementById("filters");
+  box.innerHTML = GROUPS.map(([key,lbl]) => {
+    const opts = key==="kosten" ? ["frei","kostenpflichtig"] : Object.keys(LABEL[key]);
+    return `<div class="fgroup"><div class="lbl">${lbl}</div><div class="chips">${
+      opts.map(o=>`<button class="chip" data-k="${key}" data-v="${o}">${LABEL[key][o]}</button>`).join("")}</div></div>`;
+  }).join("");
+  box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const s = state.f[b.dataset.k]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v);
+    b.classList.toggle("on"); render();
+  });
+}
+
+function matches(w){
+  const toks = norm(state.q).split(" ").filter(Boolean);
+  if (toks.some(t => !w._s.includes(t))) return false;
+  for (const k of ["fassung","instrument","rolle"]) if (state.f[k].size && !state.f[k].has(w[k])) return false;
+  if (state.f.kosten.size && ![...state.f.kosten].some(k => w._k.has(k))) return false;
+  if (state.f.umfang.size && !state.f.umfang.has(w._u)) return false;
+  return true;
+}
+
+function render(){
+  const hits = WERKE.filter(matches);
+  const nf = Object.values(state.f).reduce((a,s)=>a+s.size,0);
+  document.getElementById("count").textContent = `${hits.length} von ${WERKE.length}`;
+  document.getElementById("ftoggle").textContent = nf ? `Filter (${nf})` : "Filter";
+  document.getElementById("ftoggle").classList.toggle("on", nf>0);
+  document.getElementById("reset").style.display = (nf || state.q) ? "" : "none";
+  document.getElementById("clear").style.display = state.q ? "block" : "none";
+  const list = document.getElementById("list");
+  if (!hits.length){ list.innerHTML = `<div class="empty">Keine Treffer.</div>`; return; }
+  let html = "", last = null;
+  for (const w of hits){
+    if (w.komponist !== last){
+      html += `<div class="composer">${esc(w.komponist)}${w.lebensdaten?`<span>${esc(w.lebensdaten)}</span>`:""}</div>`;
+      last = w.komponist;
+    }
+    const tags = [];
+    if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">Bearb.${w.bearbeiter?" "+esc(w.bearbeiter.split(",")[0]):""}</span>`);
+    tags.push(`<span class="tag">${LABEL.rolle[w.rolle]}</span>`);
+    if (w.instrument!=="harmonium") tags.push(`<span class="tag">${LABEL.instrument[w.instrument]}</span>`);
+    if (w._k.has("frei")) tags.push(`<span class="tag free">frei</span>`);
+    if (w._k.has("kostenpflichtig")) tags.push(`<span class="tag pay">Kauf</span>`);
+    if (w._u==="teilweise") tags.push(`<span class="tag part">nur teilweise</span>`);
+    if (w.zu_pruefen) tags.push(`<span class="tag chk">zu prüfen</span>`);
+    html += `<div class="work" data-id="${w.id}"><button>
+      <div class="title">${esc(w.titel)}${w.opus?` <span class="op">${esc(w.opus)}</span>`:""}</div>
+      <div class="tags">${tags.join("")}</div></button><div class="detail"></div></div>`;
+  }
+  list.innerHTML = html;
+}
+
+function detail(w){
+  const rows = [
+    ["Fassung", LABEL.fassung[w.fassung]], ["Bearbeiter", w.bearbeiter], ["Original für", w.originalbesetzung],
+    ["Instrument", LABEL.instrument[w.instrument]], ["Rolle", LABEL.rolle[w.rolle]], ["Besetzung", w.besetzung],
+    ["Harmoniumtyp", w.harmoniumtyp], ["Register", w.register], ["Gattung", w.gattung], ["Jahr", w.jahr], ["Notiz", w.notiz]
+  ].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+  const teile = w.teile||[];
+  const teilName = t => [t.nr && (/^\d/.test(t.nr) ? "Nr. "+t.nr : t.nr), t.titel].filter(Boolean).join(" ");
+  const umfangZeile = q => {
+    if (q.umfang==="vollstaendig") return `<div class="umf">vollständig${q.umfang_text?" · "+esc(q.umfang_text):""}</div>`;
+    const enth = (q.enthaelt||[]).map(i => teile[i] && teilName(teile[i])).filter(Boolean);
+    if (q.umfang==="teilweise") return `<div class="umf teil">nur teilweise: ${esc(enth.length ? enth.join(", ") : (q.umfang_text||"Umfang siehe Quelle"))}</div>`;
+    return q.umfang_text ? `<div class="umf teil">${esc(q.umfang_text)}</div>` : "";
+  };
+  const src = (w.quellen||[]).map(q => {
+    const inner = `<b>${esc(q.ort)}</b> · ${LABEL.kosten[q.kosten]}${q.url?`<span class="go">öffnen ↗</span>`:""}
+      ${umfangZeile(q)}
+      <div class="sub">${LABEL.typ[q.typ]}${q.ausgabe?" · "+esc(q.ausgabe):""}${q.signatur?" · Sign. "+esc(q.signatur):""}${q.geprueft?" · geprüft "+esc(q.geprueft):""}</div>
+      ${q.notiz?`<div class="sub">${esc(q.notiz)}</div>`:""}`;
+    return q.url ? `<a class="src" href="${esc(q.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="src">${inner}</div>`;
+  }).join("");
+  let teilHtml = "";
+  if (teile.length){
+    const vorhanden = new Set();
+    const ganz = (w.quellen||[]).some(q => q.umfang==="vollstaendig");
+    (w.quellen||[]).forEach(q => (q.enthaelt||[]).forEach(i => vorhanden.add(i)));
+    let grp = null, li = "";
+    teile.forEach((t,i) => {
+      if (t.gruppe && t.gruppe !== grp){ grp = t.gruppe; li += `<li class="grp">${esc(grp)}</li>`; }
+      li += `<li class="${ganz || vorhanden.has(i) ? "da" : ""}"><span class="nr">${esc(t.nr||"")}</span><span>${esc(t.titel||"–")}</span></li>`;
+    });
+    teilHtml = `<details class="teile"${teile.length <= 12 ? " open" : ""}><summary>Teile (${teile.length})${!ganz && vorhanden.size ? ` · ${vorhanden.size} vorhanden` : ""}</summary><ol>${li}</ol></details>`;
+  }
+  return `<dl>${rows}</dl>${teilHtml}<div class="lbl" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Quellen</div>${src||'<div class="sub">keine erfasst</div>'}`;
+}
+
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest(".work > button"); if (!b) return;
+  const card = b.parentElement, d = card.querySelector(".detail");
+  if (!d.innerHTML) d.innerHTML = detail(WERKE.find(w => w.id == card.dataset.id));
+  card.classList.toggle("open");
+});
+const q = document.getElementById("q");
+q.addEventListener("input", () => { state.q = q.value; render(); });
+document.getElementById("clear").onclick = () => { q.value = ""; state.q = ""; render(); q.focus(); };
+document.getElementById("ftoggle").onclick = () => document.getElementById("filters").classList.toggle("open");
+document.getElementById("reset").onclick = () => {
+  q.value = ""; state.q = ""; Object.values(state.f).forEach(s=>s.clear());
+  document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); render();
+};
+
+function netStatus(){
+  const on = navigator.onLine;
+  document.getElementById("net").classList.toggle("off", !on);
+  document.getElementById("netinfo").textContent = on ? "online" : "offline – gespeicherte Daten";
+}
+addEventListener("online", netStatus); addEventListener("offline", netStatus); netStatus();
+
+// --- Datenspeicher auf dem Gerät (IndexedDB) ---------------------------------
+const idb = () => new Promise((ok, err) => {
+  const r = indexedDB.open("harmonium", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("kv");
+  r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error);
+});
+async function speicherLesen(){
+  try { const db = await idb(); return await new Promise(ok => {
+    const t = db.transaction("kv").objectStore("kv").get("daten");
+    t.onsuccess = () => ok(t.result || null); t.onerror = () => ok(null); }); }
+  catch { return null; }
+}
+async function speicherSchreiben(eintrag){
+  try { const db = await idb(); await new Promise((ok, err) => {
+    const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(eintrag, "daten");
+    tx.oncomplete = ok; tx.onerror = () => err(tx.error); }); return true; }
+  catch { return false; }
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+
+const gueltig = d => d && Array.isArray(d.werke) && typeof d.stand === "string";
+let aktuell = null;   // {daten, herkunft, geladen}
+
+function zeigen(eintrag){
+  aktuell = eintrag;
+  prepare(eintrag.daten);
+  const her = eintrag.herkunft === "datei" ? "aus Datei geladen" : "vom Server";
+  document.getElementById("datenstand").textContent =
+    `${eintrag.daten.werke.length} Werke · Stand ${eintrag.daten.stand} · ${her} am ${eintrag.geladen}`;
+}
+function heute(){ const d = new Date(); return d.toLocaleDateString("de-DE") + " " + d.toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"}); }
+
+async function start(){
+  const gespeichert = await speicherLesen();
+  if (gueltig(gespeichert?.daten)) zeigen(gespeichert);
+
+  // Server-Fassung (falls die App mit data.json gehostet wird). Nur übernehmen, wenn neuer.
+  let ausCache = false;
+  try {
+    const r = await fetch("data.json", {cache: "no-store"});
+    if (r.ok) {
+      ausCache = r.headers.get("X-Aus-Cache") === "1";
+      const d = await r.json();
+      if (gueltig(d) && d.werke.length && (!aktuell || d.stand > aktuell.daten.stand)) {
+        const e = {daten: d, herkunft: "server", geladen: heute()};
+        await speicherSchreiben(e); zeigen(e);
+      }
+    }
+  } catch {}
+  if (ausCache && navigator.onLine) document.getElementById("netinfo").innerHTML =
+    'online, aber Server-Daten nicht aktualisiert – <a href="./?login" style="color:var(--accent)">neu anmelden</a>';
+
+  if (!aktuell) {
+    document.getElementById("list").innerHTML = `<div class="empty">Noch keine Daten auf diesem Gerät.<br><br>
+      <button class="btn on" onclick="document.getElementById('datei').click()">Daten aus Datei laden …</button></div>`;
+    document.getElementById("stand").textContent = "";
+  }
+}
+
+// --- Import aus Datei (z. B. iCloud Drive) -----------------------------------
+document.getElementById("dtoggle").onclick = () => {
+  document.getElementById("datenpanel").classList.toggle("open");
+  document.getElementById("dtoggle").classList.toggle("on");
+};
+document.getElementById("laden").onclick = () => document.getElementById("datei").click();
+document.getElementById("datei").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  const m = document.getElementById("meldung");
+  if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!gueltig(d)) throw new Error("form");
+    const eintrag = {daten: d, herkunft: "datei", geladen: heute()};
+    const ok = await speicherSchreiben(eintrag);
+    zeigen(eintrag);
+    m.textContent = ok ? `${d.werke.length} Werke geladen und auf dem Gerät gespeichert.`
+                       : `${d.werke.length} Werke geladen, konnten aber nicht dauerhaft gespeichert werden.`;
+  } catch {
+    m.textContent = `„${f.name}“ ist keine gültige Datendatei. Bitte die von export.py erzeugte data.json wählen.`;
+  }
+};
+
+start();
+
+if ("serviceWorker" in navigator) {
+  try { navigator.serviceWorker.register("sw.js").catch(()=>{}); } catch(e) {}
+}
+</script>
+</body>
+</html>
