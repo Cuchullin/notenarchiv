@@ -131,19 +131,20 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
 const LABEL = {
   fassung: {original:"Original", bearbeitung:"Bearbeitung"},
   instrument: {harmonium:"nur Harmonium", orgel_oder_harmonium:"Orgel oder Harmonium",
-               harmonium_oder_klavier:"Harmonium oder Klavier", ad_libitum:"Harmonium ad lib.", unbestimmt:"unbestimmt"},
+               harmonium_oder_klavier:"Harmonium oder Klavier", ad_libitum:"Harmonium ad lib.", unbestimmt:"Harmonium nicht ausdrücklich genannt"},
   rolle: {solo:"Solo", duo:"mit Klavier (Duo)", kammermusik:"Kammermusik", gesang:"mit Gesang/Chor", orchester:"Orchester"},
   kosten: {frei:"frei verfügbar", kostenpflichtig:"kostenpflichtig", auf_anfrage:"auf Anfrage", unbekannt:"unbekannt"},
   typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv",
         nachweis:"Katalognachweis"},
   zugang: {frei:"frei verfügbar", kauf:"käuflich", bibliothek:"in Bibliothek/Archiv", nachweis:"nur nachgewiesen"},
-  umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"}
+  umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"},
+  hinweis: {zu_pruefen:"Angaben zu prüfen"}
 };
 const GROUPS = [
   ["fassung","Fassung"], ["instrument","Instrumentbestimmung"], ["rolle","Rolle des Harmoniums"], ["zugang","Verfügbarkeit"],
-  ["umfang","Umfang"]
+  ["umfang","Umfang"], ["hinweis","Hinweise"]
 ];
-const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), zugang:new Set(), umfang:new Set()}};
+const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), zugang:new Set(), umfang:new Set(), hinweis:new Set()}};
 let WERKE = [];
 
 const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
@@ -195,6 +196,7 @@ function matches(w){
   for (const k of ["fassung","instrument","rolle"]) if (state.f[k].size && !state.f[k].has(w[k])) return false;
   if (state.f.zugang.size && ![...state.f.zugang].some(k => w._k.has(k))) return false;
   if (state.f.umfang.size && !state.f.umfang.has(w._u)) return false;
+  if (state.f.hinweis.has("zu_pruefen") && !w.zu_pruefen) return false;
   return true;
 }
 
