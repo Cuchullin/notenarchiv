@@ -143,8 +143,8 @@ textarea:focus,.feld input:focus,.feld select:focus{outline:none;border-color:va
   <div class="filterbar">
     <button class="btn" id="ftoggle">Filter</button>
     <button class="btn" id="reset" style="display:none" data-i18n="zuruecksetzen">Zurücksetzen</button>
-    <button class="btn" id="ttoggle" data-i18n="titelseite">Titelseite</button>
-    <button class="btn" id="dtoggle" data-i18n="daten">Daten</button>
+    <button class="btn" id="ttoggle" data-i18n="titelseite">Scan-Suche</button>
+    <button class="btn" id="dtoggle" data-i18n="daten">Mehr</button>
     <span class="count" id="count"></span>
   </div>
   <div id="filters"></div>
@@ -237,7 +237,7 @@ const TEXTE = {
   de: {
     appTitel: "Harmonium-Werkverzeichnis",
     suchePh: "Komponist, Titel, Opus, Bearbeiter …", sucheLeeren: "Suche leeren",
-    filter: "Filter", zuruecksetzen: "Zurücksetzen", titelseite: "Titelseite", daten: "Daten",
+    filter: "Filter", zuruecksetzen: "Zurücksetzen", titelseite: "Scan-Suche", daten: "Mehr",
     gruppe_fassung: "Fassung", gruppe_instrument: "Instrumentbestimmung", gruppe_rolle: "Rolle des Harmoniums",
     gruppe_zugang: "Verfügbarkeit", gruppe_umfang: "Umfang", gruppe_hinweis: "Hinweise",
     keineDatenGespeichert: "Noch keine Daten gespeichert.", ladenBtn: "Daten aus Datei laden …",
@@ -273,8 +273,8 @@ const TEXTE = {
     beziehtSich: n => `Bezieht sich auf das vorhandene Werk Nr. ${n}.`, erkannterText: "Erkannter Text (zum Vergleich)",
     speichern: "Speichern", alleGeprueft: "Alle Felder geprüft", abbrechen: "Abbrechen",
     mindestens: "Bitte mindestens Komponist oder Titel angeben.", geaendert: "Vormerkung geändert.",
-    vorgemerkt: "Vorgemerkt. Zu finden unter „Daten“ → „Vorgemerkte Einträge“.",
-    nichtsVorgemerkt: "Noch nichts vorgemerkt.<br><br>Über „Titelseite“ eine Titelseite scannen und „Als neuen Eintrag vormerken“ wählen.",
+    vorgemerkt: "Vorgemerkt. Zu finden unter „Mehr“ → „Vorgemerkte Einträge“.",
+    nichtsVorgemerkt: "Noch nichts vorgemerkt.<br><br>Über „Scan-Suche“ eine Titelseite scannen und „Als neuen Eintrag vormerken“ wählen.",
     vormInfo: n => `${n} Einträge, nur auf diesem Gerät gespeichert. Zum Übernehmen in die Datenbank als CSV exportieren (z. B. nach iCloud Drive/Harmonium).`,
     csvExport: "Als CSV exportieren", alleLoeschen: "Alle löschen", komponistUnbekannt: "Komponist unbekannt",
     exemplarZu: n => `Exemplar zu Werk ${n}`, ohneTitel: "(ohne Titel)", ungeprueft: "ungeprüft:", bearbeiten: "Bearbeiten", loeschen: "Löschen",
@@ -283,7 +283,7 @@ const TEXTE = {
   en: {
     appTitel: "Harmonium Catalogue of Works",
     suchePh: "Composer, title, opus, arranger …", sucheLeeren: "Clear search",
-    filter: "Filters", zuruecksetzen: "Reset", titelseite: "Title page", daten: "Data",
+    filter: "Filters", zuruecksetzen: "Reset", titelseite: "Scan search", daten: "More",
     gruppe_fassung: "Version", gruppe_instrument: "Instrument", gruppe_rolle: "Role of the harmonium",
     gruppe_zugang: "Availability", gruppe_umfang: "Completeness", gruppe_hinweis: "Notes",
     keineDatenGespeichert: "No data stored yet.", ladenBtn: "Load data from file …",
@@ -319,8 +319,8 @@ const TEXTE = {
     beziehtSich: n => `Refers to the existing work no. ${n}.`, erkannterText: "Recognised text (for comparison)",
     speichern: "Save", alleGeprueft: "All fields checked", abbrechen: "Cancel",
     mindestens: "Please enter at least a composer or a title.", geaendert: "Saved entry updated.",
-    vorgemerkt: "Saved. You can find it under “Data” → “Saved entries”.",
-    nichtsVorgemerkt: "Nothing saved yet.<br><br>Use “Title page” to scan a title page and choose “Save as a new entry”.",
+    vorgemerkt: "Saved. You can find it under “More” → “Saved entries”.",
+    nichtsVorgemerkt: "Nothing saved yet.<br><br>Use “Scan search” to scan a title page and choose “Save as a new entry”.",
     vormInfo: n => `${n} entries, stored only on this device. Export them as CSV to add them to the database (e.g. to iCloud Drive/Harmonium).`,
     csvExport: "Export as CSV", alleLoeschen: "Delete all", komponistUnbekannt: "Composer unknown",
     exemplarZu: n => `copy of work ${n}`, ohneTitel: "(untitled)", ungeprueft: "unchecked:", bearbeiten: "Edit", loeschen: "Delete",
@@ -329,7 +329,7 @@ const TEXTE = {
   fr: {
     appTitel: "Catalogue des œuvres pour harmonium",
     suchePh: "Compositeur, titre, opus, arrangeur …", sucheLeeren: "Effacer la recherche",
-    filter: "Filtres", zuruecksetzen: "Réinitialiser", titelseite: "Page de titre", daten: "Données",
+    filter: "Filtres", zuruecksetzen: "Réinitialiser", titelseite: "Scanner", daten: "Plus",
     gruppe_fassung: "Version", gruppe_instrument: "Instrument", gruppe_rolle: "Rôle de l’harmonium",
     gruppe_zugang: "Disponibilité", gruppe_umfang: "Complétude", gruppe_hinweis: "Remarques",
     keineDatenGespeichert: "Aucune donnée enregistrée.", ladenBtn: "Charger les données depuis un fichier …",
@@ -365,8 +365,8 @@ const TEXTE = {
     beziehtSich: n => `Se rapporte à l’œuvre existante n° ${n}.`, erkannterText: "Texte reconnu (pour comparaison)",
     speichern: "Enregistrer", alleGeprueft: "Tous les champs vérifiés", abbrechen: "Annuler",
     mindestens: "Veuillez indiquer au moins un compositeur ou un titre.", geaendert: "Entrée modifiée.",
-    vorgemerkt: "Noté. À retrouver sous « Données » → « Entrées notées ».",
-    nichtsVorgemerkt: "Rien de noté pour l’instant.<br><br>Avec « Page de titre », scannez une page de titre puis choisissez « Noter comme nouvelle entrée ».",
+    vorgemerkt: "Noté. À retrouver sous « Plus » → « Entrées notées ».",
+    nichtsVorgemerkt: "Rien de noté pour l’instant.<br><br>Avec « Scanner », scannez une page de titre puis choisissez « Noter comme nouvelle entrée ».",
     vormInfo: n => `${n} entrées, enregistrées uniquement sur cet appareil. Exportez-les en CSV pour les ajouter à la base de données (p. ex. vers iCloud Drive/Harmonium).`,
     csvExport: "Exporter en CSV", alleLoeschen: "Tout supprimer", komponistUnbekannt: "Compositeur inconnu",
     exemplarZu: n => `exemplaire de l’œuvre ${n}`, ohneTitel: "(sans titre)", ungeprueft: "non vérifié :", bearbeiten: "Modifier", loeschen: "Supprimer",
