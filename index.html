@@ -100,6 +100,30 @@ dd{margin:0}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
 #net{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px}
 #net.off{background:var(--warn)}
+/* Ansichten über der Liste (Titelseite, neuer Eintrag, Vormerkungen) */
+body.overlay{overflow:hidden}
+.ansicht{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.ansicht.offen{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;display:flex;align-items:center;gap:10px}
+.vbar b{font-size:17px}
+.zur{border:0;background:none;color:var(--accent);font-size:17px;padding:6px 4px}
+.vinhalt{padding:12px 12px calc(env(safe-area-inset-bottom) + 40px)}
+.vinhalt .sub{color:var(--muted);font-size:13px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+textarea,.feld input,.feld select{width:100%;font:16px/1.35 inherit;font-family:inherit;padding:9px 11px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-appearance:none}
+textarea:focus,.feld input:focus,.feld select:focus{outline:none;border-color:var(--accent)}
+.treffer-info{font-size:12px;margin-top:4px;color:var(--muted)}
+.treffer-info b{font-weight:600}
+.stufe-hoch{color:var(--ok)} .stufe-mittel{color:var(--warn)}
+.feld{display:block;margin:0 0 10px}
+.feld > span{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.feld em{font-style:normal;color:var(--warn);font-size:12px;margin-left:6px}
+.feld.auto input,.feld.auto select,.feld.auto textarea{background:var(--warn-soft);border-color:var(--warn)}
+.vm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.vm .row{margin:6px 0 0}
+.hinweisbox{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -112,6 +136,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
   <div class="filterbar">
     <button class="btn" id="ftoggle">Filter</button>
     <button class="btn" id="reset" style="display:none">Zurücksetzen</button>
+    <button class="btn" id="ttoggle">Titelseite</button>
     <button class="btn" id="dtoggle">Daten</button>
     <span class="count" id="count"></span>
   </div>
@@ -121,11 +146,32 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
     <button class="btn on" id="laden">Daten aus Datei laden …</button>
     <div class="sub">z. B. <i>data.json</i> aus iCloud Drive. Wird auf diesem Gerät gespeichert und ist danach offline verfügbar.</div>
     <div class="sub" id="meldung"></div>
+    <button class="btn" id="vormbtn">Vorgemerkte Einträge (<span id="vormzahl">0</span>)</button>
   </div>
   <input type="file" id="datei" hidden>
 </header>
 <main id="list"><div class="empty">Lade Daten …</div></main>
 <footer><span id="net"></span><span id="netinfo"></span></footer>
+
+<section class="ansicht" id="v-scan" aria-label="Titelseite suchen">
+  <div class="vbar"><button class="zur" data-zurueck>‹ Zurück</button><b>Titelseite suchen</b></div>
+  <div class="vinhalt">
+    <textarea id="scantext" rows="7" placeholder="Text der Titelseite …" autocorrect="off" spellcheck="false"></textarea>
+    <div class="sub">iPhone: ins Feld tippen und „Text scannen“ wählen, dann die Kamera auf die Titelseite halten und „Einsetzen“ tippen. Text einfügen oder tippen geht auch.</div>
+    <div class="row"><button class="btn on" id="scansuche">Suchen</button><button class="btn" id="scanleer">Leeren</button></div>
+    <div id="scanerg"></div>
+  </div>
+</section>
+
+<section class="ansicht" id="v-neu" aria-label="Neuer Eintrag">
+  <div class="vbar"><button class="zur" data-zurueck>‹ Zurück</button><b id="neutitel">Neuen Eintrag vormerken</b></div>
+  <div class="vinhalt" id="neuinhalt"></div>
+</section>
+
+<section class="ansicht" id="v-vorm" aria-label="Vorgemerkte Einträge">
+  <div class="vbar"><button class="zur" data-zurueck>‹ Zurück</button><b>Vorgemerkte Einträge</b></div>
+  <div class="vinhalt" id="vorminhalt"></div>
+</section>
 
 <script>
 const LABEL = {
@@ -170,6 +216,7 @@ function umfangVon(w){
 }
 
 function prepare(d){
+  IDX = null;
   WERKE = d.werke.map(w => ({...w, _k:zugangVon(w), _u:umfangVon(w),
     _s: norm([w.komponist, w.titel, w.opus, w.bearbeiter, w.besetzung, w.gattung, w.notiz,
               ...(w.teile||[]).map(t=>t.titel)].join(" "))}));
@@ -216,6 +263,12 @@ function render(){
       html += `<div class="composer">${esc(w.komponist)}${w.lebensdaten?`<span>${esc(w.lebensdaten)}</span>`:""}</div>`;
       last = w.komponist;
     }
+    html += karte(w);
+  }
+  list.innerHTML = html;
+}
+
+function karte(w, extra=""){
     const tags = [];
     if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">Bearb.${w.bearbeiter?" "+esc(w.bearbeiter.split(",")[0]):""}</span>`);
     tags.push(`<span class="tag">${LABEL.rolle[w.rolle]}</span>`);
@@ -226,11 +279,10 @@ function render(){
     if (w._k.has("nachweis")) tags.push(`<span class="tag chk">nur nachgewiesen</span>`);
     if (w._u==="teilweise") tags.push(`<span class="tag part">nur teilweise</span>`);
     if (w.zu_pruefen) tags.push(`<span class="tag chk">zu prüfen</span>`);
-    html += `<div class="work" data-id="${w.id}"><button>
+    return `<div class="work" data-id="${w.id}"><button>
+      ${extra ? `<div class="treffer-info">${esc(w.komponist)}</div>` : ""}
       <div class="title">${esc(w.titel)}${w.opus?` <span class="op">${esc(w.opus)}</span>`:""}</div>
-      <div class="tags">${tags.join("")}</div></button><div class="detail"></div></div>`;
-  }
-  list.innerHTML = html;
+      <div class="tags">${tags.join("")}</div>${extra}</button><div class="detail"></div></div>`;
 }
 
 function detail(w){
@@ -269,11 +321,22 @@ function detail(w){
   return `<dl>${rows}</dl>${teilHtml}<div class="lbl" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Quellen</div>${src||'<div class="sub">keine erfasst</div>'}`;
 }
 
-document.getElementById("list").addEventListener("click", e => {
+function karteKlick(e){
   const b = e.target.closest(".work > button"); if (!b) return;
   const card = b.parentElement, d = card.querySelector(".detail");
-  if (!d.innerHTML) d.innerHTML = detail(WERKE.find(w => w.id == card.dataset.id));
+  if (!d.innerHTML){
+    const w = WERKE.find(w => w.id == card.dataset.id);
+    d.innerHTML = detail(w) + (card.closest("#scanerg")
+      ? `<div class="row"><button class="btn" data-exemplar="${w.id}">Exemplar zu diesem Werk vormerken</button></div>` : "");
+  }
   card.classList.toggle("open");
+}
+document.getElementById("list").addEventListener("click", karteKlick);
+document.getElementById("scanerg").addEventListener("click", e => {
+  const ex = e.target.closest("[data-exemplar]");
+  if (ex) { const w = WERKE.find(w => w.id == ex.dataset.exemplar); neuOeffnen(ausWerk(w), [], document.getElementById("scantext").value); return; }
+  if (e.target.closest("#neuvormerken")) { const t = document.getElementById("scantext").value; const r = auslesen(t); neuOeffnen(r.felder, r.auto, t); return; }
+  karteKlick(e);
 });
 const q = document.getElementById("q");
 q.addEventListener("input", () => { state.q = q.value; render(); });
@@ -372,6 +435,279 @@ document.getElementById("datei").onchange = async e => {
     m.textContent = `„${f.name}“ ist keine gültige Datendatei. Bitte die von export.py erzeugte data.json wählen.`;
   }
 };
+
+// --- Ansichten mit Zurück (Browser-Verlauf, damit auch die Zurück-Geste funktioniert) ---
+const ANSICHTEN = ["scan", "neu", "vorm"];
+function ansicht(name){
+  ANSICHTEN.forEach(a => document.getElementById("v-" + a).classList.toggle("offen", a === name));
+  document.body.classList.toggle("overlay", !!name);
+}
+function oeffne(name){ history.pushState({ansicht: name}, ""); ansicht(name); document.getElementById("v-" + name).scrollTop = 0; }
+addEventListener("popstate", e => ansicht(e.state && e.state.ansicht || null));
+document.addEventListener("click", e => { if (e.target.closest("[data-zurueck]")) history.back(); });
+if (history.state && history.state.ansicht) history.replaceState(null, "");   // nach Neuladen in der Liste beginnen
+
+// --- Titelseiten-Suche: tolerante Suche mit Rangliste ------------------------
+const STOP = new Set(("fur fuer von vom und mit dem den der die das des ein eine einer zum zur im in an auf aus bei nach uber " +
+  "pour par de du des la le les et ou avec sur au aux en un une dans the for by and of with to an per con il lo gli di da del della e o " +
+  "op opus no nr harmonium harmon harm orgue orgel organ orgelharmonium piano klavier pianoforte pfte forte " +
+  "verlag verlage verleger edition editions editeur editeurs publisher publishers musikverlag musikalienhandlung eigentum " +
+  "proprietaire propriete property preis prix price mk mark marks fr francs net netto ngr rthlr " +
+  "leipzig paris berlin mainz london wien vienne bruxelles brussel koln munchen hamburg dresden stuttgart new york boston milano " +
+  "leduc durand schott peters breitkopf hartel simon co cie heft band vol volume livre book teil partie suite " +
+  "komponiert componirt compose composee composees composed arr arrangiert arrange arranged bearbeitet bearb transcrit " +
+  "transcription transcrite eingerichtet herausgegeben hrsg ausgabe edition seul seule solo").split(" "));
+const tok = s => norm(s).split(" ").filter(t => t.length >= 3 && !STOP.has(t) && !/^\d+$/.test(t));
+const opNr = s => { const m = /\bop(?:us)?\.?\s*(\d+)/i.exec(s || ""); return m ? m[1] : null; };
+let IDX = null;
+function index(){
+  if (IDX) return IDX;
+  const inv = new Map();
+  const dazu = (k, i) => { let a = inv.get(k); if (!a) inv.set(k, a = []); if (a[a.length-1] !== i) a.push(i); };
+  WERKE.forEach((w, i) => {
+    w._op = opNr(w.opus || w.titel);
+    const kn = new Set(tok(w.komponist));   // Komponistenname im Titel nicht als Titelwort zählen
+    tok([w.titel, w.bearbeiter, ...(w.teile||[]).map(t => t.titel)].join(" ")).forEach(t => { if (!kn.has(t)) dazu(t, i); });
+    tok((w.komponist || "").split(",")[0]).forEach(t => dazu("k:" + t, i));
+  });
+  return IDX = {inv, vocab: [...inv.keys()], N: WERKE.length};
+}
+// höchstens ein Tippfehler (ab 5 Buchstaben) – fängt typische Lesefehler der Texterkennung ab
+function fast(a, b){
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 5) return false;
+  let i = 0, j = 0, d = 0;
+  while (i < la && j < lb){
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++d > 1) return false;
+    if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+  }
+  return d + (la - i) + (lb - j) <= 1;
+}
+function titelSuche(text){
+  const {inv, vocab, N} = index();
+  const qt = [...new Set(tok(text))].filter(t => !STOP.has(t.replace(/rn/g, "m")));
+  const op = opNr(text);
+  const erg = new Map();
+  const add = (i, gew, art) => { let e = erg.get(i); if (!e) erg.set(i, e = {s: 0, art: new Set(), titel: 0}); if (!e.art.has(art)) { e.art.add(art); e.s += gew; if (art.startsWith("t:")) e.titel++; } };
+  for (const t of qt){
+    const varianten = new Set([t, t.replace(/rn/g, "m"), t.replace(/li/g, "h")]);
+    for (const v of vocab){
+      const k = v.startsWith("k:"), vv = k ? v.slice(2) : v;
+      let ok = false;
+      if (k && vv !== t && vv.length < 6) continue;   // kurze Komponistennamen nur bei exakter Übereinstimmung
+      for (const x of varianten) if (fast(x, vv) || (x.length >= 7 && vv.length >= 7 && (vv.startsWith(x) || x.startsWith(vv)))) { ok = true; break; }
+      if (!ok) continue;
+      const docs = inv.get(v), idf = Math.log(1 + N / docs.length);
+      for (const i of docs) k ? add(i, 2 + 1.5 * idf, "k") : add(i, idf, "t:" + t);
+    }
+  }
+  if (op) for (const [i, e] of erg) if (WERKE[i]._op === op) add(i, 4, "op");
+  return [...erg.entries()]
+    .filter(([, e]) => e.art.size >= 2 || qt.length <= 1)
+    .sort((a, b) => b[1].s - a[1].s).slice(0, 25)
+    .map(([i, e]) => ({w: WERKE[i], e,
+      stufe: e.art.has("k") && (e.titel >= 2 || (e.titel >= 1 && e.art.has("op"))) ? "hoch"
+           : e.art.has("k") && e.titel >= 1 || e.titel >= 3 ? "mittel" : "gering"}));
+}
+const STUFE = {hoch: "sehr wahrscheinlich", mittel: "möglich", gering: "schwache Übereinstimmung"};
+function scanSuchen(){
+  const text = document.getElementById("scantext").value.trim();
+  const box = document.getElementById("scanerg");
+  if (!text) { box.innerHTML = ""; return; }
+  if (!WERKE.length) { box.innerHTML = `<div class="hinweisbox">Noch keine Daten geladen.</div>`; return; }
+  const t0 = performance.now(), erg = titelSuche(text);
+  const neu = `<div class="row"><button class="btn on" id="neuvormerken">Nicht dabei? Als neuen Eintrag vormerken</button></div>`;
+  box.innerHTML = (erg.length
+      ? `<div class="sub">${erg.length} Treffer, nach Übereinstimmung sortiert (${Math.round(performance.now() - t0)} ms). Antippen für Details.</div>`
+        + erg.map(r => karte(r.w, `<div class="treffer-info"><b class="stufe-${r.stufe}">${STUFE[r.stufe]}</b>${r.e.art.has("op") ? " · Opus passt" : ""}</div>`)).join("")
+      : `<div class="empty">Kein passendes Werk gefunden.</div>`) + neu;
+}
+document.getElementById("ttoggle").onclick = () => { oeffne("scan"); setTimeout(() => document.getElementById("scantext").focus(), 50); };
+document.getElementById("scansuche").onclick = scanSuchen;
+document.getElementById("scanleer").onclick = () => { document.getElementById("scantext").value = ""; document.getElementById("scanerg").innerHTML = ""; document.getElementById("scantext").focus(); };
+
+// --- Felder aus dem erkannten Text vorschlagen -------------------------------
+const ORTE = ["Leipzig","Berlin","Paris","Mainz","London","Wien","Vienne","Bruxelles","Brüssel","Köln","München","Hamburg","Dresden",
+  "Stuttgart","Regensburg","New York","Boston","Milano","Mailand","Lyon","Bayreuth","Magdeburg","Langensalza","Erfurt","Kassel",
+  "Frankfurt","Zürich","Basel","Offenbach","Braunschweig","Hannover","Breslau","Prag","Kopenhagen","Amsterdam","Rotterdam",
+  "Torino","Turin","Roma","Rom","Bremen","Düsseldorf","Kiel","Augsburg","Freiburg","Einsiedeln","Graz","Linz","Budapest","Stockholm"];
+const VERLAGWORT = /verlag|edition|éditeur|editeur|éditions|publisher|& ?co\b|& ?cie\b|eigentum|propriété|musikalien|imprim|stich|graveur/i;
+function auslesen(text){
+  const zeilen = text.split(/\n+/).map(z => z.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const f = {}, auto = [];
+  const setze = (k, v) => { if (v) { f[k] = v; auto.push(k); } };
+  const op = /\b(op(?:us)?\.?\s*\d+[a-z]?(?:\s*,?\s*(?:no|nr|n°)\.?\s*\d+)?)/i.exec(text);
+  if (op) setze("opus", op[1].replace(/^op(?:us)?\.?\s*/i, "Op. ").replace(/\s*,?\s*(no|nr|n°)\.?\s*/i, " Nr. "));
+  const jahr = /\b(1[6-9]\d\d|20[0-2]\d)\b/.exec(text); if (jahr) setze("jahr", jahr[1]);
+  const bearb = /(?:arr(?:angiert|angé|anged)?|bearb(?:eitet)?|transcr\w*|übertr\w*|eingerichtet|réduction)\.?\s+(?:von|v\.|par|by)\s+([^\n,;]+)/i.exec(text);
+  if (bearb) { setze("bearbeiter", bearb[1].trim()); setze("fassung", "bearbeitung"); }
+  // Komponist: zuerst bekannte Namen aus dem Verzeichnis
+  const nt = new Set(norm(text).split(" "));
+  let best = null;
+  const gesehen = new Set();
+  for (const w of WERKE){
+    const name = w.komponist || ""; if (gesehen.has(name) || ["Anonym","Verschiedene","Various","Traditionell"].includes(name)) continue;
+    gesehen.add(name);
+    const [nach, vor = ""] = name.split(",");
+    const nn = norm(nach).trim(); if (nn.length < 4 || !nn.split(" ").every(x => nt.has(x))) continue;
+    const vt = norm(vor).split(/[\s.-]+/).filter(Boolean);
+    const voll = vt.filter(x => x.length > 1 && nt.has(x)).length;
+    const initiale = vt.length && new RegExp("\\b" + vt[0][0] + "\\s+(?:[a-z]\\s+)*" + nn.replace(/[^a-z0-9 ]/g, ".")).test(norm(text));
+    if (vt.length && !voll && !initiale && nn.length < 7) continue;   // kurze Nachnamen nur mit Vornamen-Beleg
+    const punkte = nn.length + 3 * voll + (initiale ? 2 : 0);
+    if (!best || punkte > best.p) best = {name, p: punkte};
+  }
+  let kzeile = null;
+  if (best) setze("komponist", best.name);
+  else {
+    kzeile = zeilen.find(z => /^(?:von|par|by|di|de|componirt von|komponiert von|composé par)\s+\S/i.test(z));
+    const m = kzeile && /^(?:.*?\b(?:von|par|by|di|de))\s+(.+)$/i.exec(kzeile);
+    if (m) { const teile = m[1].replace(/[.,]+$/, "").split(" "); setze("komponist", teile.length > 1 ? teile.pop() + ", " + teile.join(" ") : teile[0]); }
+  }
+  // Instrument, Rolle, Besetzung
+  const t = text.toLowerCase().replace(/rn/g, "m").replace(/harrn/g, "harm");
+  if (/(orgue|orgel|organ)[^\n]{0,25}\b(ou|oder|or)\b[^\n]{0,20}harmon|harmon\w*[^\n]{0,25}\b(ou|oder|or)\b[^\n]{0,20}(orgue|orgel|organ)/.test(t)) setze("instrument", "orgel_oder_harmonium");
+  else if (/(piano|klavier|pianoforte|pfte)[^\n]{0,20}\b(ou|oder|or)\b[^\n]{0,20}harmon|harmon\w*[^\n]{0,20}\b(ou|oder|or)\b[^\n]{0,20}(piano|klavier)/.test(t)) setze("instrument", "harmonium_oder_klavier");
+  else if (/harmon\w*[^\n]{0,15}ad lib/.test(t)) setze("instrument", "ad_libitum");
+  else if (/harmon|physharm|orgue expressif/.test(t)) setze("instrument", "harmonium");
+  if (/orchest/.test(t)) setze("rolle", "orchester");
+  else if (/\b(gesang|singstimme|stimme|chor|choeur|chœur|voix|chant|voice|soprano|sopran|alt|tenor|bariton|lied|lieder|mélodie|cantique|motet)\b/.test(t)) setze("rolle", "gesang");
+  else if (/\b(violine|violon|violin|violoncell\w*|cello|flöte|flûte|flute|quartett|trio)\b/.test(t)) setze("rolle", "kammermusik");
+  else if (/harmon\w*[^\n]{0,10}\b(und|et|and|&)\b[^\n]{0,10}(piano|klavier|pianoforte)|(piano|klavier|pianoforte)[^\n]{0,10}\b(und|et|and|&)\b[^\n]{0,10}harmon/.test(t)) setze("rolle", "duo");
+  else if (/harmon|physharm/.test(t)) setze("rolle", "solo");
+  const bzeile = zeilen.find(z => /\b(für|fur|pour|for|per)\b/i.test(z) && /harmon|orgel|orgue|organ|piano|klavier|gesang|voix|chant|chor|violon|violine/i.test(z));
+  setze("besetzung", bzeile);
+  // Verlag und Ort
+  const ort = ORTE.find(o => new RegExp("\\b" + o + "\\b", "i").test(text));
+  const vzeile = zeilen.slice().reverse().find(z => VERLAGWORT.test(z) || (ort && z.toLowerCase().includes(ort.toLowerCase())));
+  if (vzeile) setze("verlag", vzeile.replace(/^(im |in )?(verlag|eigentum|propriété|edition|éditions?)\s*(von|de|des|du)?\s*/i, "").replace(new RegExp("\\b" + (ort || "§") + "\\b[,.]?\\s*", "i"), "").replace(/\b1[6-9]\d\d\b|\b20[0-2]\d\b/, "").replace(/^[,.\s]+|[,.\s]+$/g, "").replace(/\s*,\s*,/g, ","));
+  setze("ort", ort);
+  // Titel: erste Zeile, die keine der erkannten Zeilen ist
+  const nichtTitel = z => z === vzeile || z === bzeile || z === kzeile || (bearb && z.includes(bearb[0])) || /^(op|opus|preis|prix|price|pr\.|no\.|nr\.)\b/i.test(z)
+    || (best && norm(z).includes(norm(best.name.split(",")[0])) && norm(z).split(" ").length <= 4) || !/\p{L}{3}/u.test(z);
+  setze("titel", zeilen.filter(z => !nichtTitel(z)).slice(0, 2).join(" – "));
+  return {felder: f, auto};
+}
+function ausWerk(w){
+  const f = {werk_id: w.id};
+  ["komponist","titel","opus","fassung","bearbeiter","instrument","rolle","besetzung"].forEach(k => { if (w[k]) f[k] = w[k]; });
+  return f;
+}
+
+// --- Formular „Neuer Eintrag“ ------------------------------------------------
+const FELDER = [
+  ["komponist", "Komponist (Nachname, Vorname)"], ["titel", "Titel"], ["opus", "Opus"],
+  ["fassung", "Fassung", LABEL.fassung], ["bearbeiter", "Bearbeiter"],
+  ["instrument", "Instrument", LABEL.instrument], ["rolle", "Rolle des Harmoniums", LABEL.rolle],
+  ["besetzung", "Besetzung"], ["verlag", "Verlag"], ["ort", "Verlagsort"], ["jahr", "Jahr"], ["plattennummer", "Plattennummer"],
+  ["exemplar", "Exemplar", {eigenes: "eigenes Exemplar", bibliothek: "in einer Bibliothek gesehen", handel: "im Handel / Antiquariat", erwaehnt: "nur erwähnt / gesehen"}],
+  ["standort", "Standort / Signatur"], ["notiz", "Notiz", "lang"]
+];
+let bearbeitet = null;   // id der Vormerkung, die gerade bearbeitet wird
+function neuOeffnen(werte, auto, text, id = null){
+  bearbeitet = id;
+  const a = new Set(auto || []);
+  document.getElementById("neutitel").textContent = id ? "Vormerkung bearbeiten" : werte.werk_id ? "Exemplar vormerken" : "Neuen Eintrag vormerken";
+  const feld = ([k, lbl, art]) => {
+    const v = werte[k] ?? "";
+    const kopf = `<span>${lbl}${a.has(k) ? "<em>aus dem Scan – bitte prüfen</em>" : ""}</span>`;
+    let eingabe;
+    if (art === "lang") eingabe = `<textarea name="${k}" rows="3">${esc(v)}</textarea>`;
+    else if (art) eingabe = `<select name="${k}"><option value="">–</option>${Object.entries(art).map(([o, l]) => `<option value="${o}"${o === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+    else eingabe = `<input name="${k}" value="${esc(v)}" autocomplete="off">`;
+    return `<label class="feld${a.has(k) ? " auto" : ""}">${kopf}${eingabe}</label>`;
+  };
+  document.getElementById("neuinhalt").innerHTML =
+    (a.size ? `<div class="hinweisbox">Gelb markierte Felder hat die App aus dem erkannten Text vorgeschlagen. Bitte prüfen und bei Bedarf korrigieren; die Markierung verschwindet, sobald du ein Feld änderst oder „geprüft“ tippst.</div>` : "")
+    + (werte.werk_id ? `<div class="sub">Bezieht sich auf das vorhandene Werk Nr. ${esc(werte.werk_id)}.</div>` : "")
+    + `<form id="neuform">${FELDER.map(feld).join("")}
+       ${text ? `<details class="feld"><summary class="sub">Erkannter Text (zum Vergleich)</summary><textarea readonly rows="6">${esc(text)}</textarea></details>` : ""}
+       <div class="row"><button type="submit" class="btn on">Speichern</button>
+       ${a.size ? `<button type="button" class="btn" id="allesgeprueft">Alle Felder geprüft</button>` : ""}
+       <button type="button" class="btn" data-zurueck>Abbrechen</button></div></form>`;
+  const form = document.getElementById("neuform");
+  form.dataset.werkId = werte.werk_id || "";
+  form.dataset.text = text || "";
+  form.addEventListener("input", e => e.target.closest(".feld")?.classList.remove("auto"));
+  form.addEventListener("change", e => e.target.closest(".feld")?.classList.remove("auto"));
+  const ag = document.getElementById("allesgeprueft");
+  if (ag) ag.onclick = () => form.querySelectorAll(".feld.auto").forEach(x => x.classList.remove("auto"));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const daten = Object.fromEntries(new FormData(form).entries());
+    if (!daten.titel && !daten.komponist) { alert("Bitte mindestens Komponist oder Titel angeben."); return; }
+    const liste = await vormLesen();
+    const alt = id ? liste.find(x => x.id === id) : null;
+    const eintrag = {...(alt || {}), ...daten, id: id || Date.now(), werk_id: form.dataset.werkId || "",
+      erkannter_text: form.dataset.text || (alt && alt.erkannter_text) || "",
+      ungeprueft: [...form.querySelectorAll(".feld.auto [name]")].map(x => x.name),
+      erfasst: (alt && alt.erfasst) || new Date().toISOString().slice(0, 16).replace("T", " ")};
+    await vormSchreiben(alt ? liste.map(x => x.id === id ? eintrag : x) : [...liste, eintrag]);
+    history.back();
+    meldung(alt ? "Vormerkung geändert." : "Vorgemerkt. Zu finden unter „Daten“ → „Vorgemerkte Einträge“.");
+  };
+  oeffne("neu");
+}
+function meldung(t){
+  const m = document.createElement("div");
+  m.textContent = t;
+  m.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:30;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;text-align:center";
+  document.body.appendChild(m); setTimeout(() => m.remove(), 3500);
+}
+
+// --- Vorgemerkte Einträge (auf dem Gerät gespeichert, Export als CSV) ---------
+async function vormLesen(){
+  try { const db = await idb(); return await new Promise(ok => {
+    const t = db.transaction("kv").objectStore("kv").get("vormerkungen");
+    t.onsuccess = () => ok(t.result || []); t.onerror = () => ok([]); }); }
+  catch { return []; }
+}
+async function vormSchreiben(liste){
+  const db = await idb(); await new Promise((ok, err) => {
+    const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(liste, "vormerkungen");
+    tx.oncomplete = ok; tx.onerror = () => err(tx.error); });
+  document.getElementById("vormzahl").textContent = liste.length;
+  if (document.getElementById("v-vorm").classList.contains("offen")) vormZeigen();
+}
+const CSV_SPALTEN = ["erfasst","werk_id","komponist","titel","opus","fassung","bearbeiter","instrument","rolle","besetzung",
+  "verlag","ort","jahr","plattennummer","exemplar","standort","notiz","ungeprueft","erkannter_text"];
+function alsCsv(liste){
+  const zelle = v => { v = Array.isArray(v) ? v.join(",") : String(v ?? ""); return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return "﻿" + [CSV_SPALTEN.join(";"), ...liste.map(r => CSV_SPALTEN.map(k => zelle(r[k])).join(";"))].join("\r\n");
+}
+async function vormZeigen(){
+  const liste = await vormLesen();
+  const box = document.getElementById("vorminhalt");
+  if (!liste.length) { box.innerHTML = `<div class="empty">Noch nichts vorgemerkt.<br><br>Über „Titelseite“ eine Titelseite scannen und „Als neuen Eintrag vormerken“ wählen.</div>`; return; }
+  box.innerHTML = `<div class="sub">${liste.length} Einträge, nur auf diesem Gerät gespeichert. Zum Übernehmen in die Datenbank als CSV exportieren (z. B. nach iCloud Drive/Harmonium).</div>
+    <div class="row"><button class="btn on" id="vormexport">Als CSV exportieren</button><button class="btn" id="vormalleweg">Alle löschen</button></div>`
+    + liste.slice().reverse().map(x => `<div class="vm">
+      <div class="treffer-info">${esc(x.komponist || "Komponist unbekannt")} · ${esc(x.erfasst)}${x.werk_id ? " · Exemplar zu Werk " + esc(x.werk_id) : ""}</div>
+      <div class="title">${esc(x.titel || "(ohne Titel)")}${x.opus ? ` <span class="op">${esc(x.opus)}</span>` : ""}</div>
+      ${x.ungeprueft && x.ungeprueft.length ? `<div class="tags"><span class="tag chk">ungeprüft: ${esc(x.ungeprueft.join(", "))}</span></div>` : ""}
+      <div class="row"><button class="btn" data-vbearb="${x.id}">Bearbeiten</button><button class="btn" data-vweg="${x.id}">Löschen</button></div></div>`).join("");
+}
+document.getElementById("vorminhalt").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const liste = await vormLesen();
+  if (b.id === "vormexport") return exportieren(liste);
+  if (b.id === "vormalleweg") { if (confirm(`Alle ${liste.length} Vormerkungen löschen? Vorher exportieren!`)) await vormSchreiben([]); return; }
+  if (b.dataset.vweg) { if (confirm("Diese Vormerkung löschen?")) await vormSchreiben(liste.filter(x => x.id != b.dataset.vweg)); return; }
+  if (b.dataset.vbearb) { const x = liste.find(x => x.id == b.dataset.vbearb); neuOeffnen(x, x.ungeprueft || [], x.erkannter_text, x.id); }
+});
+async function exportieren(liste){
+  const name = `vormerkungen-${new Date().toISOString().slice(0, 10)}.csv`;
+  const datei = new File([alsCsv(liste)], name, {type: "text/csv"});
+  if (navigator.canShare && navigator.canShare({files: [datei]})) {
+    try { await navigator.share({files: [datei], title: name}); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.getElementById("vormbtn").onclick = () => { vormZeigen(); oeffne("vorm"); };
+vormLesen().then(l => document.getElementById("vormzahl").textContent = l.length);
 
 start();
 

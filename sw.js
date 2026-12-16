@@ -1,6 +1,6 @@
 // Service Worker: macht die App offline nutzbar.
 // Bei Änderungen an index.html o. Ä. VERSION erhöhen, damit iPhones die neue Fassung laden.
-const VERSION = "v8";
+const VERSION = "v9";
 const SHELL = `harmonium-shell-${VERSION}`;
 const DATA = "harmonium-data";
 const DATEIEN = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
