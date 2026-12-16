@@ -38,8 +38,12 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--bg);
   padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;border-bottom:1px solid var(--line)}
-h1{font-size:20px;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h1{font-size:20px;margin:0 0 8px;padding-right:112px;font-weight:700;letter-spacing:-.01em}
 h1 small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px}
+.sprache{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 10px);display:flex;
+  border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.sprache button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px;letter-spacing:.04em}
+.sprache button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
 .search{position:relative}
 .search input{width:100%;font-size:17px;padding:11px 38px 11px 14px;border-radius:12px;
   border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none;-webkit-appearance:none}
@@ -128,68 +132,252 @@ textarea:focus,.feld input:focus,.feld select:focus{outline:none;border-color:va
 </head>
 <body>
 <header>
-  <h1>Harmonium-Werkverzeichnis<small id="stand"></small></h1>
+  <h1><span data-i18n="appTitel">Harmonium-Werkverzeichnis</span><small id="stand"></small></h1>
+  <div class="sprache" id="sprache" role="group" aria-label="Sprache / Language / Langue">
+    <button data-lang="de" lang="de">DE</button><button data-lang="en" lang="en">EN</button><button data-lang="fr" lang="fr">FR</button>
+  </div>
   <div class="search">
-    <input id="q" type="search" placeholder="Komponist, Titel, Opus, Bearbeiter …" autocomplete="off" autocorrect="off" spellcheck="false">
-    <button id="clear" aria-label="Suche leeren">×</button>
+    <input id="q" type="search" data-i18n-ph="suchePh" placeholder="Komponist, Titel, Opus, Bearbeiter …" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button id="clear" data-i18n-aria="sucheLeeren" aria-label="Suche leeren">×</button>
   </div>
   <div class="filterbar">
     <button class="btn" id="ftoggle">Filter</button>
-    <button class="btn" id="reset" style="display:none">Zurücksetzen</button>
-    <button class="btn" id="ttoggle">Titelseite</button>
-    <button class="btn" id="dtoggle">Daten</button>
+    <button class="btn" id="reset" style="display:none" data-i18n="zuruecksetzen">Zurücksetzen</button>
+    <button class="btn" id="ttoggle" data-i18n="titelseite">Titelseite</button>
+    <button class="btn" id="dtoggle" data-i18n="daten">Daten</button>
     <span class="count" id="count"></span>
   </div>
   <div id="filters"></div>
   <div id="datenpanel">
-    <div class="sub" id="datenstand">Noch keine Daten gespeichert.</div>
-    <button class="btn on" id="laden">Daten aus Datei laden …</button>
-    <div class="sub">z. B. <i>data.json</i> aus iCloud Drive. Wird auf diesem Gerät gespeichert und ist danach offline verfügbar.</div>
+    <div class="sub" id="datenstand" data-i18n="keineDatenGespeichert">Noch keine Daten gespeichert.</div>
+    <button class="btn on" id="laden" data-i18n="ladenBtn">Daten aus Datei laden …</button>
+    <div class="sub" data-i18n-html="ladenHinweis">z. B. <i>data.json</i> aus iCloud Drive. Wird auf diesem Gerät gespeichert und ist danach offline verfügbar.</div>
     <div class="sub" id="meldung"></div>
-    <button class="btn" id="vormbtn">Vorgemerkte Einträge (<span id="vormzahl">0</span>)</button>
+    <button class="btn" id="vormbtn"><span data-i18n="vormerkungen">Vorgemerkte Einträge</span> (<span id="vormzahl">0</span>)</button>
   </div>
   <input type="file" id="datei" hidden>
 </header>
-<main id="list"><div class="empty">Lade Daten …</div></main>
+<main id="list"><div class="empty" data-i18n="ladeDaten">Lade Daten …</div></main>
 <footer><span id="net"></span><span id="netinfo"></span></footer>
 
 <section class="ansicht" id="v-scan" aria-label="Titelseite suchen">
-  <div class="vbar"><button class="zur" data-zurueck>‹ Zurück</button><b>Titelseite suchen</b></div>
+  <div class="vbar"><button class="zur" data-zurueck data-i18n="zurueck">‹ Zurück</button><b data-i18n="scanTitel">Titelseite suchen</b></div>
   <div class="vinhalt">
-    <textarea id="scantext" rows="7" placeholder="Text der Titelseite …" autocorrect="off" spellcheck="false"></textarea>
-    <div class="sub">iPhone: ins Feld tippen und „Text scannen“ wählen, dann die Kamera auf die Titelseite halten und „Einsetzen“ tippen. Text einfügen oder tippen geht auch.</div>
-    <div class="row"><button class="btn on" id="scansuche">Suchen</button><button class="btn" id="scanleer">Leeren</button></div>
+    <textarea id="scantext" rows="7" data-i18n-ph="scanPh" placeholder="Text der Titelseite …" autocorrect="off" spellcheck="false"></textarea>
+    <div class="sub" data-i18n="scanHinweis">iPhone: ins Feld tippen und „Text scannen“ wählen, dann die Kamera auf die Titelseite halten und „Einsetzen“ tippen. Text einfügen oder tippen geht auch.</div>
+    <div class="row"><button class="btn on" id="scansuche" data-i18n="suchen">Suchen</button><button class="btn" id="scanleer" data-i18n="leeren">Leeren</button></div>
     <div id="scanerg"></div>
   </div>
 </section>
 
 <section class="ansicht" id="v-neu" aria-label="Neuer Eintrag">
-  <div class="vbar"><button class="zur" data-zurueck>‹ Zurück</button><b id="neutitel">Neuen Eintrag vormerken</b></div>
+  <div class="vbar"><button class="zur" data-zurueck data-i18n="zurueck">‹ Zurück</button><b id="neutitel">Neuen Eintrag vormerken</b></div>
   <div class="vinhalt" id="neuinhalt"></div>
 </section>
 
 <section class="ansicht" id="v-vorm" aria-label="Vorgemerkte Einträge">
-  <div class="vbar"><button class="zur" data-zurueck>‹ Zurück</button><b>Vorgemerkte Einträge</b></div>
+  <div class="vbar"><button class="zur" data-zurueck data-i18n="zurueck">‹ Zurück</button><b data-i18n="vormerkungen">Vorgemerkte Einträge</b></div>
   <div class="vinhalt" id="vorminhalt"></div>
 </section>
 
 <script>
-const LABEL = {
-  fassung: {original:"Original", bearbeitung:"Bearbeitung"},
-  instrument: {harmonium:"nur Harmonium", orgel_oder_harmonium:"Orgel oder Harmonium",
-               harmonium_oder_klavier:"Harmonium oder Klavier", ad_libitum:"Harmonium ad lib.", unbestimmt:"Harmonium nicht ausdrücklich genannt"},
-  rolle: {solo:"Solo", duo:"mit Klavier (Duo)", kammermusik:"Kammermusik", gesang:"mit Gesang/Chor", orchester:"Orchester"},
-  kosten: {frei:"frei verfügbar", kostenpflichtig:"kostenpflichtig", auf_anfrage:"auf Anfrage", unbekannt:"unbekannt"},
-  typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv",
-        nachweis:"Katalognachweis"},
-  zugang: {frei:"frei verfügbar", kauf:"käuflich / Leihmaterial", bibliothek:"in Bibliothek/Archiv", nachweis:"nur nachgewiesen"},
-  umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"},
-  hinweis: {zu_pruefen:"Angaben zu prüfen"}
+// --- Sprachen (DE/EN/FR) -----------------------------------------------------
+// Übersetzt wird die Bedienoberfläche; Werkdaten (Titel, Notizen, Quellen) bleiben wie erfasst.
+const SPRACHEN = ["de", "en", "fr"];
+const LOCALE = {de: "de-DE", en: "en-GB", fr: "fr-FR"};
+let LANG = (() => {
+  try { const s = localStorage.getItem("sprache"); if (SPRACHEN.includes(s)) return s; } catch {}
+  const n = (navigator.language || "de").slice(0, 2).toLowerCase();
+  return SPRACHEN.includes(n) ? n : "de";
+})();
+const LABELS = {
+  de: {
+    fassung: {original:"Original", bearbeitung:"Bearbeitung"},
+    instrument: {harmonium:"nur Harmonium", orgel_oder_harmonium:"Orgel oder Harmonium",
+                 harmonium_oder_klavier:"Harmonium oder Klavier", ad_libitum:"Harmonium ad lib.", unbestimmt:"Harmonium nicht ausdrücklich genannt"},
+    rolle: {solo:"Solo", duo:"mit Klavier (Duo)", kammermusik:"Kammermusik", gesang:"mit Gesang/Chor", orchester:"Orchester"},
+    kosten: {frei:"frei verfügbar", kostenpflichtig:"kostenpflichtig", auf_anfrage:"auf Anfrage", unbekannt:"unbekannt"},
+    typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv",
+          nachweis:"Katalognachweis"},
+    zugang: {frei:"frei verfügbar", kauf:"käuflich / Leihmaterial", bibliothek:"in Bibliothek/Archiv", nachweis:"nur nachgewiesen"},
+    umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"},
+    hinweis: {zu_pruefen:"Angaben zu prüfen"},
+    exemplar: {eigenes:"eigenes Exemplar", bibliothek:"in einer Bibliothek gesehen", handel:"im Handel / Antiquariat", erwaehnt:"nur erwähnt / gesehen"}
+  },
+  en: {
+    fassung: {original:"Original", bearbeitung:"Arrangement"},
+    instrument: {harmonium:"harmonium only", orgel_oder_harmonium:"organ or harmonium",
+                 harmonium_oder_klavier:"harmonium or piano", ad_libitum:"harmonium ad lib.", unbestimmt:"harmonium not explicitly named"},
+    rolle: {solo:"Solo", duo:"with piano (duo)", kammermusik:"Chamber music", gesang:"with voice/choir", orchester:"Orchestra"},
+    kosten: {frei:"freely available", kostenpflichtig:"paid", auf_anfrage:"on request", unbekannt:"unknown"},
+    typ: {online_scan:"Online scan", handel:"Trade/publisher", antiquarisch:"Antiquarian", bibliothek:"Library", archiv:"Archive",
+          nachweis:"Catalogue reference"},
+    zugang: {frei:"freely available", kauf:"for sale / hire", bibliothek:"in library/archive", nachweis:"documented only"},
+    umfang: {vollstaendig:"complete", teilweise:"only partly available"},
+    hinweis: {zu_pruefen:"details to be checked"},
+    exemplar: {eigenes:"own copy", bibliothek:"seen in a library", handel:"in trade / antiquarian", erwaehnt:"only mentioned / seen"}
+  },
+  fr: {
+    fassung: {original:"Original", bearbeitung:"Arrangement"},
+    instrument: {harmonium:"harmonium seul", orgel_oder_harmonium:"orgue ou harmonium",
+                 harmonium_oder_klavier:"harmonium ou piano", ad_libitum:"harmonium ad lib.", unbestimmt:"harmonium non mentionné expressément"},
+    rolle: {solo:"Solo", duo:"avec piano (duo)", kammermusik:"Musique de chambre", gesang:"avec chant/chœur", orchester:"Orchestre"},
+    kosten: {frei:"librement accessible", kostenpflichtig:"payant", auf_anfrage:"sur demande", unbekannt:"inconnu"},
+    typ: {online_scan:"Scan en ligne", handel:"Commerce/éditeur", antiquarisch:"Librairie ancienne", bibliothek:"Bibliothèque", archiv:"Archives",
+          nachweis:"Mention de catalogue"},
+    zugang: {frei:"librement accessible", kauf:"en vente / location", bibliothek:"en bibliothèque/archives", nachweis:"seulement attesté"},
+    umfang: {vollstaendig:"complet", teilweise:"partiellement disponible"},
+    hinweis: {zu_pruefen:"données à vérifier"},
+    exemplar: {eigenes:"exemplaire personnel", bibliothek:"vu dans une bibliothèque", handel:"dans le commerce / chez un bouquiniste", erwaehnt:"seulement mentionné / vu"}
+  }
 };
-const GROUPS = [
-  ["fassung","Fassung"], ["instrument","Instrumentbestimmung"], ["rolle","Rolle des Harmoniums"], ["zugang","Verfügbarkeit"],
-  ["umfang","Umfang"], ["hinweis","Hinweise"]
-];
+let LABEL = LABELS[LANG];
+const GROUPS = ["fassung", "instrument", "rolle", "zugang", "umfang", "hinweis"];
+const TEXTE = {
+  de: {
+    appTitel: "Harmonium-Werkverzeichnis",
+    suchePh: "Komponist, Titel, Opus, Bearbeiter …", sucheLeeren: "Suche leeren",
+    filter: "Filter", zuruecksetzen: "Zurücksetzen", titelseite: "Titelseite", daten: "Daten",
+    gruppe_fassung: "Fassung", gruppe_instrument: "Instrumentbestimmung", gruppe_rolle: "Rolle des Harmoniums",
+    gruppe_zugang: "Verfügbarkeit", gruppe_umfang: "Umfang", gruppe_hinweis: "Hinweise",
+    keineDatenGespeichert: "Noch keine Daten gespeichert.", ladenBtn: "Daten aus Datei laden …",
+    ladenHinweis: "z. B. <i>data.json</i> aus iCloud Drive. Wird auf diesem Gerät gespeichert und ist danach offline verfügbar.",
+    vormerkungen: "Vorgemerkte Einträge", ladeDaten: "Lade Daten …", zurueck: "‹ Zurück",
+    anzahl: (a, b) => `${a} von ${b}`, keineTreffer: "Keine Treffer.",
+    stand: (n, d) => `${n} Werke · Stand ${d}`,
+    datenstand: (n, s, her, am) => `${n} Werke · Stand ${s} · ${her} am ${am}`, ausDatei: "aus Datei geladen", vomServer: "vom Server",
+    keineDatenGeraet: "Noch keine Daten auf diesem Gerät.",
+    geladenOk: n => `${n} Werke geladen und auf dem Gerät gespeichert.`,
+    geladenNichtGespeichert: n => `${n} Werke geladen, konnten aber nicht dauerhaft gespeichert werden.`,
+    ungueltigeDatei: f => `„${f}“ ist keine gültige Datendatei. Bitte die von export.py erzeugte data.json wählen.`,
+    serverAlt: 'online, aber Server-Daten nicht aktualisiert – <a href="./?login" style="color:var(--accent)">neu anmelden</a>',
+    online: "online", offline: "offline – gespeicherte Daten",
+    tagBearb: "Bearb.", tagFrei: "frei", tagKauf: "Kauf", tagBibliothek: "Bibliothek", tagTeilweise: "nur teilweise", tagPruefen: "zu prüfen",
+    f_fassung: "Fassung", f_bearbeiter: "Bearbeiter", f_originalFuer: "Original für", f_instrument: "Instrument", f_rolle: "Rolle",
+    f_besetzung: "Besetzung", f_harmoniumtyp: "Harmoniumtyp", f_register: "Register", f_gattung: "Gattung", f_jahr: "Jahr", f_notiz: "Notiz",
+    nr: "Nr.", vollstaendig: "vollständig", nurTeilweise: "nur teilweise:", umfangSiehe: "Umfang siehe Quelle",
+    keinExemplar: "kein Exemplar bekannt", oeffnen: "öffnen ↗", verlagUnbekannt: "Verlag unbekannt", signatur: "Sign.", geprueft: "geprüft",
+    teile: "Teile", vorhanden: n => `${n} vorhanden`, quellen: "Quellen", keineErfasst: "keine erfasst",
+    scanTitel: "Titelseite suchen", scanPh: "Text der Titelseite …",
+    scanHinweis: "iPhone: ins Feld tippen und „Text scannen“ wählen, dann die Kamera auf die Titelseite halten und „Einsetzen“ tippen. Text einfügen oder tippen geht auch.",
+    suchen: "Suchen", leeren: "Leeren", keineDatenGeladen: "Noch keine Daten geladen.",
+    neuVormerken: "Nicht dabei? Als neuen Eintrag vormerken",
+    scanTreffer: (n, ms) => `${n} Treffer, nach Übereinstimmung sortiert (${ms} ms). Antippen für Details.`,
+    stufe_hoch: "sehr wahrscheinlich", stufe_mittel: "möglich", stufe_gering: "schwache Übereinstimmung", opusPasst: "Opus passt",
+    keinWerk: "Kein passendes Werk gefunden.", exemplarVormerken: "Exemplar zu diesem Werk vormerken",
+    neuTitel: "Neuen Eintrag vormerken", exemplarTitel: "Exemplar vormerken", vormBearbeiten: "Vormerkung bearbeiten",
+    e_komponist: "Komponist (Nachname, Vorname)", e_titel: "Titel", e_verlag: "Verlag", e_ort: "Verlagsort", e_platte: "Plattennummer",
+    e_exemplar: "Exemplar", e_standort: "Standort / Signatur",
+    ausScan: "aus dem Scan – bitte prüfen",
+    gelbHinweis: "Gelb markierte Felder hat die App aus dem erkannten Text vorgeschlagen. Bitte prüfen und bei Bedarf korrigieren; die Markierung verschwindet, sobald du ein Feld änderst oder „Alle Felder geprüft“ tippst.",
+    beziehtSich: n => `Bezieht sich auf das vorhandene Werk Nr. ${n}.`, erkannterText: "Erkannter Text (zum Vergleich)",
+    speichern: "Speichern", alleGeprueft: "Alle Felder geprüft", abbrechen: "Abbrechen",
+    mindestens: "Bitte mindestens Komponist oder Titel angeben.", geaendert: "Vormerkung geändert.",
+    vorgemerkt: "Vorgemerkt. Zu finden unter „Daten“ → „Vorgemerkte Einträge“.",
+    nichtsVorgemerkt: "Noch nichts vorgemerkt.<br><br>Über „Titelseite“ eine Titelseite scannen und „Als neuen Eintrag vormerken“ wählen.",
+    vormInfo: n => `${n} Einträge, nur auf diesem Gerät gespeichert. Zum Übernehmen in die Datenbank als CSV exportieren (z. B. nach iCloud Drive/Harmonium).`,
+    csvExport: "Als CSV exportieren", alleLoeschen: "Alle löschen", komponistUnbekannt: "Komponist unbekannt",
+    exemplarZu: n => `Exemplar zu Werk ${n}`, ohneTitel: "(ohne Titel)", ungeprueft: "ungeprüft:", bearbeiten: "Bearbeiten", loeschen: "Löschen",
+    confirmAlle: n => `Alle ${n} Vormerkungen löschen? Vorher exportieren!`, confirmEins: "Diese Vormerkung löschen?"
+  },
+  en: {
+    appTitel: "Harmonium Catalogue of Works",
+    suchePh: "Composer, title, opus, arranger …", sucheLeeren: "Clear search",
+    filter: "Filters", zuruecksetzen: "Reset", titelseite: "Title page", daten: "Data",
+    gruppe_fassung: "Version", gruppe_instrument: "Instrument", gruppe_rolle: "Role of the harmonium",
+    gruppe_zugang: "Availability", gruppe_umfang: "Completeness", gruppe_hinweis: "Notes",
+    keineDatenGespeichert: "No data stored yet.", ladenBtn: "Load data from file …",
+    ladenHinweis: "e.g. <i>data.json</i> from iCloud Drive. It is stored on this device and is then available offline.",
+    vormerkungen: "Saved entries", ladeDaten: "Loading data …", zurueck: "‹ Back",
+    anzahl: (a, b) => `${a} of ${b}`, keineTreffer: "No results.",
+    stand: (n, d) => `${n} works · as of ${d}`,
+    datenstand: (n, s, her, am) => `${n} works · as of ${s} · ${her} on ${am}`, ausDatei: "loaded from file", vomServer: "from server",
+    keineDatenGeraet: "No data on this device yet.",
+    geladenOk: n => `${n} works loaded and stored on this device.`,
+    geladenNichtGespeichert: n => `${n} works loaded, but they could not be stored permanently.`,
+    ungueltigeDatei: f => `“${f}” is not a valid data file. Please choose the data.json created by export.py.`,
+    serverAlt: 'online, but server data not updated – <a href="./?login" style="color:var(--accent)">sign in again</a>',
+    online: "online", offline: "offline – stored data",
+    tagBearb: "arr.", tagFrei: "free", tagKauf: "buy", tagBibliothek: "library", tagTeilweise: "partial", tagPruefen: "to check",
+    f_fassung: "Version", f_bearbeiter: "Arranger", f_originalFuer: "Originally for", f_instrument: "Instrument", f_rolle: "Role",
+    f_besetzung: "Scoring", f_harmoniumtyp: "Harmonium type", f_register: "Stops", f_gattung: "Genre", f_jahr: "Year", f_notiz: "Note",
+    nr: "No.", vollstaendig: "complete", nurTeilweise: "partial:", umfangSiehe: "see source for extent",
+    keinExemplar: "no copy known", oeffnen: "open ↗", verlagUnbekannt: "publisher unknown", signatur: "shelfmark", geprueft: "checked",
+    teile: "Parts", vorhanden: n => `${n} available`, quellen: "Sources", keineErfasst: "none recorded",
+    scanTitel: "Search by title page", scanPh: "Text of the title page …",
+    scanHinweis: "iPhone: tap the field and choose “Scan Text”, point the camera at the title page and tap “Insert”. You can also paste or type the text.",
+    suchen: "Search", leeren: "Clear", keineDatenGeladen: "No data loaded yet.",
+    neuVormerken: "Not listed? Save as a new entry",
+    scanTreffer: (n, ms) => `${n} results, sorted by match (${ms} ms). Tap for details.`,
+    stufe_hoch: "very likely", stufe_mittel: "possible", stufe_gering: "weak match", opusPasst: "opus matches",
+    keinWerk: "No matching work found.", exemplarVormerken: "Save a copy of this work",
+    neuTitel: "Save new entry", exemplarTitel: "Save a copy", vormBearbeiten: "Edit saved entry",
+    e_komponist: "Composer (surname, first name)", e_titel: "Title", e_verlag: "Publisher", e_ort: "Place of publication", e_platte: "Plate number",
+    e_exemplar: "Copy", e_standort: "Location / shelfmark",
+    ausScan: "from the scan – please check",
+    gelbHinweis: "The app suggested the fields marked in yellow from the recognised text. Please check and correct them if needed; the marking disappears once you change a field or tap “All fields checked”.",
+    beziehtSich: n => `Refers to the existing work no. ${n}.`, erkannterText: "Recognised text (for comparison)",
+    speichern: "Save", alleGeprueft: "All fields checked", abbrechen: "Cancel",
+    mindestens: "Please enter at least a composer or a title.", geaendert: "Saved entry updated.",
+    vorgemerkt: "Saved. You can find it under “Data” → “Saved entries”.",
+    nichtsVorgemerkt: "Nothing saved yet.<br><br>Use “Title page” to scan a title page and choose “Save as a new entry”.",
+    vormInfo: n => `${n} entries, stored only on this device. Export them as CSV to add them to the database (e.g. to iCloud Drive/Harmonium).`,
+    csvExport: "Export as CSV", alleLoeschen: "Delete all", komponistUnbekannt: "Composer unknown",
+    exemplarZu: n => `copy of work ${n}`, ohneTitel: "(untitled)", ungeprueft: "unchecked:", bearbeiten: "Edit", loeschen: "Delete",
+    confirmAlle: n => `Delete all ${n} saved entries? Export them first!`, confirmEins: "Delete this saved entry?"
+  },
+  fr: {
+    appTitel: "Catalogue des œuvres pour harmonium",
+    suchePh: "Compositeur, titre, opus, arrangeur …", sucheLeeren: "Effacer la recherche",
+    filter: "Filtres", zuruecksetzen: "Réinitialiser", titelseite: "Page de titre", daten: "Données",
+    gruppe_fassung: "Version", gruppe_instrument: "Instrument", gruppe_rolle: "Rôle de l’harmonium",
+    gruppe_zugang: "Disponibilité", gruppe_umfang: "Complétude", gruppe_hinweis: "Remarques",
+    keineDatenGespeichert: "Aucune donnée enregistrée.", ladenBtn: "Charger les données depuis un fichier …",
+    ladenHinweis: "p. ex. <i>data.json</i> depuis iCloud Drive. Les données sont enregistrées sur cet appareil et ensuite disponibles hors ligne.",
+    vormerkungen: "Entrées notées", ladeDaten: "Chargement des données …", zurueck: "‹ Retour",
+    anzahl: (a, b) => `${a} sur ${b}`, keineTreffer: "Aucun résultat.",
+    stand: (n, d) => `${n} œuvres · état au ${d}`,
+    datenstand: (n, s, her, am) => `${n} œuvres · état au ${s} · ${her} le ${am}`, ausDatei: "chargé depuis un fichier", vomServer: "depuis le serveur",
+    keineDatenGeraet: "Aucune donnée sur cet appareil.",
+    geladenOk: n => `${n} œuvres chargées et enregistrées sur l’appareil.`,
+    geladenNichtGespeichert: n => `${n} œuvres chargées, mais elles n’ont pas pu être enregistrées durablement.`,
+    ungueltigeDatei: f => `« ${f} » n’est pas un fichier de données valide. Veuillez choisir le data.json créé par export.py.`,
+    serverAlt: 'en ligne, mais données du serveur non actualisées – <a href="./?login" style="color:var(--accent)">se reconnecter</a>',
+    online: "en ligne", offline: "hors ligne – données enregistrées",
+    tagBearb: "arr.", tagFrei: "libre", tagKauf: "achat", tagBibliothek: "bibliothèque", tagTeilweise: "partiel", tagPruefen: "à vérifier",
+    f_fassung: "Version", f_bearbeiter: "Arrangeur", f_originalFuer: "Original pour", f_instrument: "Instrument", f_rolle: "Rôle",
+    f_besetzung: "Effectif", f_harmoniumtyp: "Type d’harmonium", f_register: "Jeux", f_gattung: "Genre", f_jahr: "Année", f_notiz: "Note",
+    nr: "n°", vollstaendig: "complet", nurTeilweise: "partiel :", umfangSiehe: "étendue : voir la source",
+    keinExemplar: "aucun exemplaire connu", oeffnen: "ouvrir ↗", verlagUnbekannt: "éditeur inconnu", signatur: "cote", geprueft: "vérifié",
+    teile: "Parties", vorhanden: n => `${n} disponibles`, quellen: "Sources", keineErfasst: "aucune",
+    scanTitel: "Rechercher par page de titre", scanPh: "Texte de la page de titre …",
+    scanHinweis: "iPhone : touchez le champ, choisissez « Scanner du texte », visez la page de titre puis touchez « Insérer ». Vous pouvez aussi coller ou saisir le texte.",
+    suchen: "Rechercher", leeren: "Effacer", keineDatenGeladen: "Aucune donnée chargée.",
+    neuVormerken: "Pas dans la liste ? Noter comme nouvelle entrée",
+    scanTreffer: (n, ms) => `${n} résultats, triés par correspondance (${ms} ms). Touchez pour les détails.`,
+    stufe_hoch: "très probable", stufe_mittel: "possible", stufe_gering: "faible correspondance", opusPasst: "opus correspondant",
+    keinWerk: "Aucune œuvre correspondante.", exemplarVormerken: "Noter un exemplaire de cette œuvre",
+    neuTitel: "Noter une nouvelle entrée", exemplarTitel: "Noter un exemplaire", vormBearbeiten: "Modifier l’entrée notée",
+    e_komponist: "Compositeur (nom, prénom)", e_titel: "Titre", e_verlag: "Éditeur", e_ort: "Lieu d’édition", e_platte: "Cotage",
+    e_exemplar: "Exemplaire", e_standort: "Emplacement / cote",
+    ausScan: "issu du scan – à vérifier",
+    gelbHinweis: "Les champs en jaune ont été proposés par l’application à partir du texte reconnu. Vérifiez-les et corrigez-les si nécessaire ; le marquage disparaît dès que vous modifiez un champ ou touchez « Tous les champs vérifiés ».",
+    beziehtSich: n => `Se rapporte à l’œuvre existante n° ${n}.`, erkannterText: "Texte reconnu (pour comparaison)",
+    speichern: "Enregistrer", alleGeprueft: "Tous les champs vérifiés", abbrechen: "Annuler",
+    mindestens: "Veuillez indiquer au moins un compositeur ou un titre.", geaendert: "Entrée modifiée.",
+    vorgemerkt: "Noté. À retrouver sous « Données » → « Entrées notées ».",
+    nichtsVorgemerkt: "Rien de noté pour l’instant.<br><br>Avec « Page de titre », scannez une page de titre puis choisissez « Noter comme nouvelle entrée ».",
+    vormInfo: n => `${n} entrées, enregistrées uniquement sur cet appareil. Exportez-les en CSV pour les ajouter à la base de données (p. ex. vers iCloud Drive/Harmonium).`,
+    csvExport: "Exporter en CSV", alleLoeschen: "Tout supprimer", komponistUnbekannt: "Compositeur inconnu",
+    exemplarZu: n => `exemplaire de l’œuvre ${n}`, ohneTitel: "(sans titre)", ungeprueft: "non vérifié :", bearbeiten: "Modifier", loeschen: "Supprimer",
+    confirmAlle: n => `Supprimer les ${n} entrées notées ? Exportez-les d’abord !`, confirmEins: "Supprimer cette entrée ?"
+  }
+};
+function t(key, ...args){
+  const v = (TEXTE[LANG] && TEXTE[LANG][key]) ?? TEXTE.de[key] ?? key;
+  return typeof v === "function" ? v(...args) : v;
+}
+
 const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), zugang:new Set(), umfang:new Set(), hinweis:new Set()}};
 let WERKE = [];
 
@@ -220,16 +408,16 @@ function prepare(d){
   WERKE = d.werke.map(w => ({...w, _k:zugangVon(w), _u:umfangVon(w),
     _s: norm([w.komponist, w.titel, w.opus, w.bearbeiter, w.besetzung, w.gattung, w.notiz,
               ...(w.teile||[]).map(t=>t.titel)].join(" "))}));
-  document.getElementById("stand").textContent = `${d.werke.length} Werke · Stand ${d.stand.slice(0,10)}`;
+  standZeigen();
   buildFilters(); render();
 }
 
 function buildFilters(){
   const box = document.getElementById("filters");
-  box.innerHTML = GROUPS.map(([key,lbl]) => {
+  box.innerHTML = GROUPS.map(key => { const lbl = t("gruppe_" + key);
     const opts = Object.keys(LABEL[key]);
     return `<div class="fgroup"><div class="lbl">${lbl}</div><div class="chips">${
-      opts.map(o=>`<button class="chip" data-k="${key}" data-v="${o}">${LABEL[key][o]}</button>`).join("")}</div></div>`;
+      opts.map(o=>`<button class="chip${state.f[key].has(o)?" on":""}" data-k="${key}" data-v="${o}">${LABEL[key][o]}</button>`).join("")}</div></div>`;
   }).join("");
   box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     const s = state.f[b.dataset.k]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v);
@@ -250,13 +438,13 @@ function matches(w){
 function render(){
   const hits = WERKE.filter(matches);
   const nf = Object.values(state.f).reduce((a,s)=>a+s.size,0);
-  document.getElementById("count").textContent = `${hits.length} von ${WERKE.length}`;
-  document.getElementById("ftoggle").textContent = nf ? `Filter (${nf})` : "Filter";
+  document.getElementById("count").textContent = t("anzahl", hits.length, WERKE.length);
+  document.getElementById("ftoggle").textContent = nf ? `${t("filter")} (${nf})` : t("filter");
   document.getElementById("ftoggle").classList.toggle("on", nf>0);
   document.getElementById("reset").style.display = (nf || state.q) ? "" : "none";
   document.getElementById("clear").style.display = state.q ? "block" : "none";
   const list = document.getElementById("list");
-  if (!hits.length){ list.innerHTML = `<div class="empty">Keine Treffer.</div>`; return; }
+  if (!hits.length){ list.innerHTML = `<div class="empty">${t("keineTreffer")}</div>`; return; }
   let html = "", last = null;
   for (const w of hits){
     if (w.komponist !== last){
@@ -270,15 +458,15 @@ function render(){
 
 function karte(w, extra=""){
     const tags = [];
-    if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">Bearb.${w.bearbeiter?" "+esc(w.bearbeiter.split(",")[0]):""}</span>`);
+    if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">${t("tagBearb")}${w.bearbeiter?" "+esc(w.bearbeiter.split(",")[0]):""}</span>`);
     tags.push(`<span class="tag">${LABEL.rolle[w.rolle]}</span>`);
     if (w.instrument!=="harmonium") tags.push(`<span class="tag">${LABEL.instrument[w.instrument]}</span>`);
-    if (w._k.has("frei")) tags.push(`<span class="tag free">frei</span>`);
-    if (w._k.has("kauf")) tags.push(`<span class="tag pay">Kauf</span>`);
-    if (w._k.has("bibliothek") && !w._k.has("frei") && !w._k.has("kauf")) tags.push(`<span class="tag">Bibliothek</span>`);
-    if (w._k.has("nachweis")) tags.push(`<span class="tag chk">nur nachgewiesen</span>`);
-    if (w._u==="teilweise") tags.push(`<span class="tag part">nur teilweise</span>`);
-    if (w.zu_pruefen) tags.push(`<span class="tag chk">zu prüfen</span>`);
+    if (w._k.has("frei")) tags.push(`<span class="tag free">${t("tagFrei")}</span>`);
+    if (w._k.has("kauf")) tags.push(`<span class="tag pay">${t("tagKauf")}</span>`);
+    if (w._k.has("bibliothek") && !w._k.has("frei") && !w._k.has("kauf")) tags.push(`<span class="tag">${t("tagBibliothek")}</span>`);
+    if (w._k.has("nachweis")) tags.push(`<span class="tag chk">${LABEL.zugang.nachweis}</span>`);
+    if (w._u==="teilweise") tags.push(`<span class="tag part">${t("tagTeilweise")}</span>`);
+    if (w.zu_pruefen) tags.push(`<span class="tag chk">${t("tagPruefen")}</span>`);
     return `<div class="work" data-id="${w.id}"><button>
       ${extra ? `<div class="treffer-info">${esc(w.komponist)}</div>` : ""}
       <div class="title">${esc(w.titel)}${w.opus?` <span class="op">${esc(w.opus)}</span>`:""}</div>
@@ -287,22 +475,22 @@ function karte(w, extra=""){
 
 function detail(w){
   const rows = [
-    ["Fassung", LABEL.fassung[w.fassung]], ["Bearbeiter", w.bearbeiter], ["Original für", w.originalbesetzung],
-    ["Instrument", LABEL.instrument[w.instrument]], ["Rolle", LABEL.rolle[w.rolle]], ["Besetzung", w.besetzung],
-    ["Harmoniumtyp", w.harmoniumtyp], ["Register", w.register], ["Gattung", w.gattung], ["Jahr", w.jahr], ["Notiz", w.notiz]
+    [t("f_fassung"), LABEL.fassung[w.fassung]], [t("f_bearbeiter"), w.bearbeiter], [t("f_originalFuer"), w.originalbesetzung],
+    [t("f_instrument"), LABEL.instrument[w.instrument]], [t("f_rolle"), LABEL.rolle[w.rolle]], [t("f_besetzung"), w.besetzung],
+    [t("f_harmoniumtyp"), w.harmoniumtyp], [t("f_register"), w.register], [t("f_gattung"), w.gattung], [t("f_jahr"), w.jahr], [t("f_notiz"), w.notiz]
   ].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
   const teile = w.teile||[];
-  const teilName = t => [t.nr && (/^\d/.test(t.nr) ? "Nr. "+t.nr : t.nr), t.titel].filter(Boolean).join(" ");
+  const teilName = x => [x.nr && (/^\d/.test(x.nr) ? t("nr")+" "+x.nr : x.nr), x.titel].filter(Boolean).join(" ");
   const umfangZeile = q => {
-    if (q.umfang==="vollstaendig") return `<div class="umf">vollständig${q.umfang_text?" · "+esc(q.umfang_text):""}</div>`;
+    if (q.umfang==="vollstaendig") return `<div class="umf">${t("vollstaendig")}${q.umfang_text?" · "+esc(q.umfang_text):""}</div>`;
     const enth = (q.enthaelt||[]).map(i => teile[i] && teilName(teile[i])).filter(Boolean);
-    if (q.umfang==="teilweise") return `<div class="umf teil">nur teilweise: ${esc(enth.length ? enth.join(", ") : (q.umfang_text||"Umfang siehe Quelle"))}</div>`;
+    if (q.umfang==="teilweise") return `<div class="umf teil">${t("nurTeilweise")} ${esc(enth.length ? enth.join(", ") : (q.umfang_text||t("umfangSiehe")))}</div>`;
     return q.umfang_text ? `<div class="umf teil">${esc(q.umfang_text)}</div>` : "";
   };
   const src = (w.quellen||[]).map(q => {
-    const inner = `<b>${esc(q.ort)}</b> · ${q.typ==="nachweis" ? "kein Exemplar bekannt" : LABEL.kosten[q.kosten]}${q.url?`<span class="go">öffnen ↗</span>`:""}
+    const inner = `<b>${esc(q.ort)}</b> · ${q.typ==="nachweis" ? t("keinExemplar") : LABEL.kosten[q.kosten]}${q.url?`<span class="go">${t("oeffnen")}</span>`:""}
       ${umfangZeile(q)}
-      <div class="sub">${LABEL.typ[q.typ]}${q.ausgabe?" · "+esc(q.ausgabe):""}${q.signatur?" · Sign. "+esc(q.signatur):""}${q.geprueft?" · geprüft "+esc(q.geprueft):""}</div>
+      <div class="sub">${LABEL.typ[q.typ]}${q.ausgabe?" · "+esc(q.ausgabe.replace(/^Verlag unbekannt/, t("verlagUnbekannt"))):""}${q.signatur?" · "+t("signatur")+" "+esc(q.signatur):""}${q.geprueft?" · "+t("geprueft")+" "+esc(q.geprueft):""}</div>
       ${q.notiz?`<div class="sub">${esc(q.notiz)}</div>`:""}`;
     return q.url ? `<a class="src" href="${esc(q.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="src">${inner}</div>`;
   }).join("");
@@ -316,9 +504,9 @@ function detail(w){
       if (t.gruppe && t.gruppe !== grp){ grp = t.gruppe; li += `<li class="grp">${esc(grp)}</li>`; }
       li += `<li class="${ganz || vorhanden.has(i) ? "da" : ""}"><span class="nr">${esc(t.nr||"")}</span><span>${esc(t.titel||"–")}</span></li>`;
     });
-    teilHtml = `<details class="teile"${teile.length <= 12 ? " open" : ""}><summary>Teile (${teile.length})${!ganz && vorhanden.size ? ` · ${vorhanden.size} vorhanden` : ""}</summary><ol>${li}</ol></details>`;
+    teilHtml = `<details class="teile"${teile.length <= 12 ? " open" : ""}><summary>${t("teile")} (${teile.length})${!ganz && vorhanden.size ? ` · ${t("vorhanden", vorhanden.size)}` : ""}</summary><ol>${li}</ol></details>`;
   }
-  return `<dl>${rows}</dl>${teilHtml}<div class="lbl" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Quellen</div>${src||'<div class="sub">keine erfasst</div>'}`;
+  return `<dl>${rows}</dl>${teilHtml}<div class="lbl" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">${t("quellen")}</div>${src||`<div class="sub">${t("keineErfasst")}</div>`}`;
 }
 
 function karteKlick(e){
@@ -327,7 +515,7 @@ function karteKlick(e){
   if (!d.innerHTML){
     const w = WERKE.find(w => w.id == card.dataset.id);
     d.innerHTML = detail(w) + (card.closest("#scanerg")
-      ? `<div class="row"><button class="btn" data-exemplar="${w.id}">Exemplar zu diesem Werk vormerken</button></div>` : "");
+      ? `<div class="row"><button class="btn" data-exemplar="${w.id}">${t("exemplarVormerken")}</button></div>` : "");
   }
   card.classList.toggle("open");
 }
@@ -350,7 +538,7 @@ document.getElementById("reset").onclick = () => {
 function netStatus(){
   const on = navigator.onLine;
   document.getElementById("net").classList.toggle("off", !on);
-  document.getElementById("netinfo").textContent = on ? "online" : "offline – gespeicherte Daten";
+  document.getElementById("netinfo").textContent = on ? t("online") : t("offline");
 }
 addEventListener("online", netStatus); addEventListener("offline", netStatus); netStatus();
 
@@ -380,11 +568,23 @@ let aktuell = null;   // {daten, herkunft, geladen}
 function zeigen(eintrag){
   aktuell = eintrag;
   prepare(eintrag.daten);
-  const her = eintrag.herkunft === "datei" ? "aus Datei geladen" : "vom Server";
-  document.getElementById("datenstand").textContent =
-    `${eintrag.daten.werke.length} Werke · Stand ${eintrag.daten.stand} · ${her} am ${eintrag.geladen}`;
+  datenstandZeigen();
 }
-function heute(){ const d = new Date(); return d.toLocaleDateString("de-DE") + " " + d.toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"}); }
+function standZeigen(){
+  if (aktuell) document.getElementById("stand").textContent = t("stand", aktuell.daten.werke.length, aktuell.daten.stand.slice(0,10));
+}
+function datenstandZeigen(){
+  if (!aktuell) return;
+  const e = aktuell;
+  document.getElementById("datenstand").textContent =
+    t("datenstand", e.daten.werke.length, e.daten.stand, t(e.herkunft === "datei" ? "ausDatei" : "vomServer"), e.geladen);
+}
+function leerZeigen(){
+  document.getElementById("list").innerHTML = `<div class="empty">${t("keineDatenGeraet")}<br><br>
+      <button class="btn on" onclick="document.getElementById('datei').click()">${t("ladenBtn")}</button></div>`;
+  document.getElementById("stand").textContent = "";
+}
+function heute(){ const d = new Date(); return d.toLocaleDateString(LOCALE[LANG]) + " " + d.toLocaleTimeString(LOCALE[LANG], {hour:"2-digit", minute:"2-digit"}); }
 
 async function start(){
   const gespeichert = await speicherLesen();
@@ -404,13 +604,9 @@ async function start(){
     }
   } catch {}
   if (ausCache && navigator.onLine) document.getElementById("netinfo").innerHTML =
-    'online, aber Server-Daten nicht aktualisiert – <a href="./?login" style="color:var(--accent)">neu anmelden</a>';
+    t("serverAlt");
 
-  if (!aktuell) {
-    document.getElementById("list").innerHTML = `<div class="empty">Noch keine Daten auf diesem Gerät.<br><br>
-      <button class="btn on" onclick="document.getElementById('datei').click()">Daten aus Datei laden …</button></div>`;
-    document.getElementById("stand").textContent = "";
-  }
+  if (!aktuell) leerZeigen();
 }
 
 // --- Import aus Datei (z. B. iCloud Drive) -----------------------------------
@@ -429,10 +625,9 @@ document.getElementById("datei").onchange = async e => {
     const eintrag = {daten: d, herkunft: "datei", geladen: heute()};
     const ok = await speicherSchreiben(eintrag);
     zeigen(eintrag);
-    m.textContent = ok ? `${d.werke.length} Werke geladen und auf dem Gerät gespeichert.`
-                       : `${d.werke.length} Werke geladen, konnten aber nicht dauerhaft gespeichert werden.`;
+    m.textContent = t(ok ? "geladenOk" : "geladenNichtGespeichert", d.werke.length);
   } catch {
-    m.textContent = `„${f.name}“ ist keine gültige Datendatei. Bitte die von export.py erzeugte data.json wählen.`;
+    m.textContent = t("ungueltigeDatei", f.name);
   }
 };
 
@@ -511,18 +706,18 @@ function titelSuche(text){
       stufe: e.art.has("k") && (e.titel >= 2 || (e.titel >= 1 && e.art.has("op"))) ? "hoch"
            : e.art.has("k") && e.titel >= 1 || e.titel >= 3 ? "mittel" : "gering"}));
 }
-const STUFE = {hoch: "sehr wahrscheinlich", mittel: "möglich", gering: "schwache Übereinstimmung"};
+
 function scanSuchen(){
   const text = document.getElementById("scantext").value.trim();
   const box = document.getElementById("scanerg");
   if (!text) { box.innerHTML = ""; return; }
-  if (!WERKE.length) { box.innerHTML = `<div class="hinweisbox">Noch keine Daten geladen.</div>`; return; }
+  if (!WERKE.length) { box.innerHTML = `<div class="hinweisbox">${t("keineDatenGeladen")}</div>`; return; }
   const t0 = performance.now(), erg = titelSuche(text);
-  const neu = `<div class="row"><button class="btn on" id="neuvormerken">Nicht dabei? Als neuen Eintrag vormerken</button></div>`;
+  const neu = `<div class="row"><button class="btn on" id="neuvormerken">${t("neuVormerken")}</button></div>`;
   box.innerHTML = (erg.length
-      ? `<div class="sub">${erg.length} Treffer, nach Übereinstimmung sortiert (${Math.round(performance.now() - t0)} ms). Antippen für Details.</div>`
-        + erg.map(r => karte(r.w, `<div class="treffer-info"><b class="stufe-${r.stufe}">${STUFE[r.stufe]}</b>${r.e.art.has("op") ? " · Opus passt" : ""}</div>`)).join("")
-      : `<div class="empty">Kein passendes Werk gefunden.</div>`) + neu;
+      ? `<div class="sub">${t("scanTreffer", erg.length, Math.round(performance.now() - t0))}</div>`
+        + erg.map(r => karte(r.w, `<div class="treffer-info"><b class="stufe-${r.stufe}">${t("stufe_" + r.stufe)}</b>${r.e.art.has("op") ? " · " + t("opusPasst") : ""}</div>`)).join("")
+      : `<div class="empty">${t("keinWerk")}</div>`) + neu;
 }
 document.getElementById("ttoggle").onclick = () => { oeffne("scan"); setTimeout(() => document.getElementById("scantext").focus(), 50); };
 document.getElementById("scansuche").onclick = scanSuchen;
@@ -597,22 +792,22 @@ function ausWerk(w){
 }
 
 // --- Formular „Neuer Eintrag“ ------------------------------------------------
-const FELDER = [
-  ["komponist", "Komponist (Nachname, Vorname)"], ["titel", "Titel"], ["opus", "Opus"],
-  ["fassung", "Fassung", LABEL.fassung], ["bearbeiter", "Bearbeiter"],
-  ["instrument", "Instrument", LABEL.instrument], ["rolle", "Rolle des Harmoniums", LABEL.rolle],
-  ["besetzung", "Besetzung"], ["verlag", "Verlag"], ["ort", "Verlagsort"], ["jahr", "Jahr"], ["plattennummer", "Plattennummer"],
-  ["exemplar", "Exemplar", {eigenes: "eigenes Exemplar", bibliothek: "in einer Bibliothek gesehen", handel: "im Handel / Antiquariat", erwaehnt: "nur erwähnt / gesehen"}],
-  ["standort", "Standort / Signatur"], ["notiz", "Notiz", "lang"]
+const felder = () => [
+  ["komponist", t("e_komponist")], ["titel", t("e_titel")], ["opus", "Opus"],
+  ["fassung", t("f_fassung"), LABEL.fassung], ["bearbeiter", t("f_bearbeiter")],
+  ["instrument", t("f_instrument"), LABEL.instrument], ["rolle", t("gruppe_rolle"), LABEL.rolle],
+  ["besetzung", t("f_besetzung")], ["verlag", t("e_verlag")], ["ort", t("e_ort")], ["jahr", t("f_jahr")], ["plattennummer", t("e_platte")],
+  ["exemplar", t("e_exemplar"), LABEL.exemplar],
+  ["standort", t("e_standort")], ["notiz", t("f_notiz"), "lang"]
 ];
 let bearbeitet = null;   // id der Vormerkung, die gerade bearbeitet wird
 function neuOeffnen(werte, auto, text, id = null){
   bearbeitet = id;
   const a = new Set(auto || []);
-  document.getElementById("neutitel").textContent = id ? "Vormerkung bearbeiten" : werte.werk_id ? "Exemplar vormerken" : "Neuen Eintrag vormerken";
+  document.getElementById("neutitel").textContent = t(id ? "vormBearbeiten" : werte.werk_id ? "exemplarTitel" : "neuTitel");
   const feld = ([k, lbl, art]) => {
     const v = werte[k] ?? "";
-    const kopf = `<span>${lbl}${a.has(k) ? "<em>aus dem Scan – bitte prüfen</em>" : ""}</span>`;
+    const kopf = `<span>${lbl}${a.has(k) ? `<em>${t("ausScan")}</em>` : ""}</span>`;
     let eingabe;
     if (art === "lang") eingabe = `<textarea name="${k}" rows="3">${esc(v)}</textarea>`;
     else if (art) eingabe = `<select name="${k}"><option value="">–</option>${Object.entries(art).map(([o, l]) => `<option value="${o}"${o === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
@@ -620,13 +815,13 @@ function neuOeffnen(werte, auto, text, id = null){
     return `<label class="feld${a.has(k) ? " auto" : ""}">${kopf}${eingabe}</label>`;
   };
   document.getElementById("neuinhalt").innerHTML =
-    (a.size ? `<div class="hinweisbox">Gelb markierte Felder hat die App aus dem erkannten Text vorgeschlagen. Bitte prüfen und bei Bedarf korrigieren; die Markierung verschwindet, sobald du ein Feld änderst oder „geprüft“ tippst.</div>` : "")
-    + (werte.werk_id ? `<div class="sub">Bezieht sich auf das vorhandene Werk Nr. ${esc(werte.werk_id)}.</div>` : "")
-    + `<form id="neuform">${FELDER.map(feld).join("")}
-       ${text ? `<details class="feld"><summary class="sub">Erkannter Text (zum Vergleich)</summary><textarea readonly rows="6">${esc(text)}</textarea></details>` : ""}
-       <div class="row"><button type="submit" class="btn on">Speichern</button>
-       ${a.size ? `<button type="button" class="btn" id="allesgeprueft">Alle Felder geprüft</button>` : ""}
-       <button type="button" class="btn" data-zurueck>Abbrechen</button></div></form>`;
+    (a.size ? `<div class="hinweisbox">${t("gelbHinweis")}</div>` : "")
+    + (werte.werk_id ? `<div class="sub">${t("beziehtSich", esc(werte.werk_id))}</div>` : "")
+    + `<form id="neuform">${felder().map(feld).join("")}
+       ${text ? `<details class="feld"><summary class="sub">${t("erkannterText")}</summary><textarea readonly rows="6">${esc(text)}</textarea></details>` : ""}
+       <div class="row"><button type="submit" class="btn on">${t("speichern")}</button>
+       ${a.size ? `<button type="button" class="btn" id="allesgeprueft">${t("alleGeprueft")}</button>` : ""}
+       <button type="button" class="btn" data-zurueck>${t("abbrechen")}</button></div></form>`;
   const form = document.getElementById("neuform");
   form.dataset.werkId = werte.werk_id || "";
   form.dataset.text = text || "";
@@ -637,7 +832,7 @@ function neuOeffnen(werte, auto, text, id = null){
   form.onsubmit = async e => {
     e.preventDefault();
     const daten = Object.fromEntries(new FormData(form).entries());
-    if (!daten.titel && !daten.komponist) { alert("Bitte mindestens Komponist oder Titel angeben."); return; }
+    if (!daten.titel && !daten.komponist) { alert(t("mindestens")); return; }
     const liste = await vormLesen();
     const alt = id ? liste.find(x => x.id === id) : null;
     const eintrag = {...(alt || {}), ...daten, id: id || Date.now(), werk_id: form.dataset.werkId || "",
@@ -646,7 +841,7 @@ function neuOeffnen(werte, auto, text, id = null){
       erfasst: (alt && alt.erfasst) || new Date().toISOString().slice(0, 16).replace("T", " ")};
     await vormSchreiben(alt ? liste.map(x => x.id === id ? eintrag : x) : [...liste, eintrag]);
     history.back();
-    meldung(alt ? "Vormerkung geändert." : "Vorgemerkt. Zu finden unter „Daten“ → „Vorgemerkte Einträge“.");
+    meldung(t(alt ? "geaendert" : "vorgemerkt"));
   };
   oeffne("neu");
 }
@@ -680,21 +875,21 @@ function alsCsv(liste){
 async function vormZeigen(){
   const liste = await vormLesen();
   const box = document.getElementById("vorminhalt");
-  if (!liste.length) { box.innerHTML = `<div class="empty">Noch nichts vorgemerkt.<br><br>Über „Titelseite“ eine Titelseite scannen und „Als neuen Eintrag vormerken“ wählen.</div>`; return; }
-  box.innerHTML = `<div class="sub">${liste.length} Einträge, nur auf diesem Gerät gespeichert. Zum Übernehmen in die Datenbank als CSV exportieren (z. B. nach iCloud Drive/Harmonium).</div>
-    <div class="row"><button class="btn on" id="vormexport">Als CSV exportieren</button><button class="btn" id="vormalleweg">Alle löschen</button></div>`
+  if (!liste.length) { box.innerHTML = `<div class="empty">${t("nichtsVorgemerkt")}</div>`; return; }
+  box.innerHTML = `<div class="sub">${t("vormInfo", liste.length)}</div>
+    <div class="row"><button class="btn on" id="vormexport">${t("csvExport")}</button><button class="btn" id="vormalleweg">${t("alleLoeschen")}</button></div>`
     + liste.slice().reverse().map(x => `<div class="vm">
-      <div class="treffer-info">${esc(x.komponist || "Komponist unbekannt")} · ${esc(x.erfasst)}${x.werk_id ? " · Exemplar zu Werk " + esc(x.werk_id) : ""}</div>
-      <div class="title">${esc(x.titel || "(ohne Titel)")}${x.opus ? ` <span class="op">${esc(x.opus)}</span>` : ""}</div>
-      ${x.ungeprueft && x.ungeprueft.length ? `<div class="tags"><span class="tag chk">ungeprüft: ${esc(x.ungeprueft.join(", "))}</span></div>` : ""}
-      <div class="row"><button class="btn" data-vbearb="${x.id}">Bearbeiten</button><button class="btn" data-vweg="${x.id}">Löschen</button></div></div>`).join("");
+      <div class="treffer-info">${esc(x.komponist || t("komponistUnbekannt"))} · ${esc(x.erfasst)}${x.werk_id ? " · " + t("exemplarZu", esc(x.werk_id)) : ""}</div>
+      <div class="title">${esc(x.titel || t("ohneTitel"))}${x.opus ? ` <span class="op">${esc(x.opus)}</span>` : ""}</div>
+      ${x.ungeprueft && x.ungeprueft.length ? `<div class="tags"><span class="tag chk">${t("ungeprueft")} ${esc(x.ungeprueft.join(", "))}</span></div>` : ""}
+      <div class="row"><button class="btn" data-vbearb="${x.id}">${t("bearbeiten")}</button><button class="btn" data-vweg="${x.id}">${t("loeschen")}</button></div></div>`).join("");
 }
 document.getElementById("vorminhalt").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   const liste = await vormLesen();
   if (b.id === "vormexport") return exportieren(liste);
-  if (b.id === "vormalleweg") { if (confirm(`Alle ${liste.length} Vormerkungen löschen? Vorher exportieren!`)) await vormSchreiben([]); return; }
-  if (b.dataset.vweg) { if (confirm("Diese Vormerkung löschen?")) await vormSchreiben(liste.filter(x => x.id != b.dataset.vweg)); return; }
+  if (b.id === "vormalleweg") { if (confirm(t("confirmAlle", liste.length))) await vormSchreiben([]); return; }
+  if (b.dataset.vweg) { if (confirm(t("confirmEins"))) await vormSchreiben(liste.filter(x => x.id != b.dataset.vweg)); return; }
   if (b.dataset.vbearb) { const x = liste.find(x => x.id == b.dataset.vbearb); neuOeffnen(x, x.ungeprueft || [], x.erkannter_text, x.id); }
 });
 async function exportieren(liste){
@@ -708,6 +903,29 @@ async function exportieren(liste){
 }
 document.getElementById("vormbtn").onclick = () => { vormZeigen(); oeffne("vorm"); };
 vormLesen().then(l => document.getElementById("vormzahl").textContent = l.length);
+
+// --- Sprache umschalten ------------------------------------------------------
+function statischUebersetzen(){
+  document.documentElement.lang = LANG;
+  document.title = t("appTitel");
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll("#sprache button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+}
+function spracheSetzen(l){
+  if (!TEXTE[l]) return;
+  LANG = l; LABEL = LABELS[l];
+  try { localStorage.setItem("sprache", l); } catch {}
+  statischUebersetzen(); netStatus();
+  if (aktuell) { standZeigen(); datenstandZeigen(); buildFilters(); render(); }
+  else if (!document.querySelector("#list .work")) leerZeigen();
+  if (document.getElementById("scanerg").innerHTML) scanSuchen();
+  if (document.getElementById("v-vorm").classList.contains("offen")) vormZeigen();
+}
+document.getElementById("sprache").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) spracheSetzen(b.dataset.lang); });
+statischUebersetzen(); netStatus();
 
 start();
 
