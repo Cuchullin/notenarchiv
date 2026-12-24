@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{
-  --bg:#f6f1e7; --card:#fffdf8; --ink:#2a241c; --muted:#7a6e5f; --line:#e4dccd;
+  --bg:#f6f1e7; --card:#fffdf8; --ink:#2a241c; --muted:#65594b; --line:#e4dccd;
   --accent:#7b3f1d; --accent-soft:#f0e2d4; --chip:#ece4d6; --ok:#2f6b3a; --ok-soft:#e1efe1;
   --warn:#8a5a00; --warn-soft:#f7ebcf; --pay:#6a3f78; --pay-soft:#efe4f2;
 }
@@ -35,62 +35,65 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  font:1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+/* größere Systemschrift auf dem iPhone übernehmen */
+@supports (font:-apple-system-body){@media (pointer:coarse){html{font:-apple-system-body}body{font-size:1rem;line-height:1.4}}}
 header{position:sticky;top:0;z-index:5;background:var(--bg);
   padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;border-bottom:1px solid var(--line)}
-h1{font-size:20px;margin:0 0 8px;padding-right:112px;font-weight:700;letter-spacing:-.01em}
-h1 small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px}
+h1{font-size:1.25rem;margin:0 0 8px;padding-right:112px;font-weight:700;letter-spacing:-.01em}
+h1 small{display:block;font-weight:500;color:var(--muted);font-size:0.8125rem;margin-top:1px}
 .sprache{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 10px);display:flex;
   border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-.sprache button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px;letter-spacing:.04em}
+.sprache button{border:0;background:none;color:var(--muted);font-size:0.75rem;font-weight:600;padding:5px 9px;letter-spacing:.04em}
 .sprache button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
 .search{position:relative}
-.search input{width:100%;font-size:17px;padding:11px 38px 11px 14px;border-radius:12px;
+.search input{width:100%;font-size:1.0625rem;padding:11px 38px 11px 14px;border-radius:12px;
   border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none;-webkit-appearance:none}
 .search input:focus{border-color:var(--accent)}
 .search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;
-  color:var(--muted);font-size:20px;padding:6px 8px;display:none}
+  color:var(--muted);font-size:1.25rem;padding:6px 8px;display:none}
 .filterbar{display:flex;gap:8px;margin-top:8px;align-items:center}
-.filterbar .count{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.filterbar .count{color:var(--muted);font-size:0.8125rem;margin-left:auto;white-space:nowrap}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-  padding:6px 12px;font-size:14px}
+  padding:6px 12px;font-size:0.875rem}
 .btn.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 #filters{display:none;padding-top:6px}
 #filters.open{display:block;max-height:52vh;overflow-y:auto}
 #datenpanel{display:none;padding:10px 0 4px}
 #datenpanel.open{display:block}
-#datenpanel .sub{color:var(--muted);font-size:13px;margin:6px 0}
+#datenpanel .sub{color:var(--muted);font-size:0.8125rem;margin:6px 0}
 #datenpanel .btn{margin:4px 0}
 #meldung{color:var(--accent)!important}
 .fgroup{margin:8px 0 2px}
-.fgroup .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.fgroup .lbl{font-size:0.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:14px}
+.chip{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:0.875rem}
 .chip.on{background:var(--accent);color:var(--bg)}
 main{padding:6px 12px calc(env(safe-area-inset-bottom) + 30px)}
-.composer{margin:14px 4px 6px;font-weight:650;font-size:15px}
-.composer span{color:var(--muted);font-weight:400;font-size:13px;margin-left:4px}
+.composer{margin:14px 4px 6px;font-weight:650;font-size:0.9375rem}
+.composer span{color:var(--muted);font-weight:400;font-size:0.8125rem;margin-left:4px}
 .work{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 6px;overflow:hidden}
 .work > button{all:unset;display:block;width:100%;padding:10px 12px;box-sizing:border-box;cursor:pointer}
 .title{font-weight:560}
 .title .op{color:var(--muted);font-weight:400}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.tag{font-size:12px;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--muted)}
+::placeholder{color:var(--muted);opacity:1}button,select,input,textarea{font-family:inherit}
+.tag{font-size:0.75rem;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--muted)}
 .tag.arr{background:var(--accent-soft);color:var(--accent)}
 .tag.free{background:var(--ok-soft);color:var(--ok)}
 .tag.pay{background:var(--pay-soft);color:var(--pay)}
 .tag.chk{background:var(--warn-soft);color:var(--warn)}
 .tag.part{background:transparent;border:1px dashed var(--warn);color:var(--warn)}
-.src .umf{font-size:13px;margin-top:3px}
+.src .umf{font-size:0.8125rem;margin-top:3px}
 .src .umf.teil{color:var(--warn)}
 .teile{margin:10px 0 4px}
-.teile summary{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.teile summary{color:var(--muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 .teile ol{list-style:none;margin:6px 0 0;padding:0}
 .teile li{padding:2px 0;display:flex;gap:6px}
 .teile li .nr{color:var(--muted);min-width:2.2em;text-align:right}
 .teile li.da::after{content:"✓";color:var(--ok);margin-left:auto}
 .teile .grp{font-weight:600;margin-top:6px}
-.detail{display:none;padding:0 12px 12px;font-size:14px;border-top:1px solid var(--line)}
+.detail{display:none;padding:0 12px 12px;font-size:0.875rem;border-top:1px solid var(--line)}
 .work.open .detail{display:block}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0}
 dt{color:var(--muted)}
@@ -98,10 +101,10 @@ dd{margin:0}
 .src{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;
   color:var(--ink);text-decoration:none}
 .src b{font-weight:600}
-.src .sub{color:var(--muted);font-size:13px}
-.src .go{float:right;color:var(--accent);font-size:13px}
+.src .sub{color:var(--muted);font-size:0.8125rem}
+.src .go{float:right;color:var(--accent);font-size:0.8125rem}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
+footer{color:var(--muted);font-size:0.75rem;text-align:center;padding:10px 0 0}
 #net{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px}
 #net.off{background:var(--warn)}
 /* Ansichten über der Liste (Titelseite, neuer Eintrag, Vormerkungen) */
@@ -110,63 +113,125 @@ body.overlay{overflow:hidden}
 .ansicht.offen{display:block}
 .vbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);
   padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;display:flex;align-items:center;gap:10px}
-.vbar b{font-size:17px}
-.zur{border:0;background:none;color:var(--accent);font-size:17px;padding:6px 4px}
+.vbar b{font-size:1.0625rem}
+.zur{border:0;background:none;color:var(--accent);font-size:1.0625rem;padding:6px 4px}
 .vinhalt{padding:12px 12px calc(env(safe-area-inset-bottom) + 40px)}
-.vinhalt .sub{color:var(--muted);font-size:13px;margin:6px 0}
+.vinhalt .sub{color:var(--muted);font-size:0.8125rem;margin:6px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-textarea,.feld input,.feld select{width:100%;font:16px/1.35 inherit;font-family:inherit;padding:9px 11px;border-radius:10px;
+textarea,.feld input,.feld select{width:100%;font:1rem/1.35 inherit;font-family:inherit;padding:9px 11px;border-radius:10px;
   border:1px solid var(--line);background:var(--card);color:var(--ink);-webkit-appearance:none}
 textarea:focus,.feld input:focus,.feld select:focus{outline:none;border-color:var(--accent)}
-.treffer-info{font-size:12px;margin-top:4px;color:var(--muted)}
+.treffer-info{font-size:0.75rem;margin-top:4px;color:var(--muted)}
 .treffer-info b{font-weight:600}
 .stufe-hoch{color:var(--ok)} .stufe-mittel{color:var(--warn)}
 .feld{display:block;margin:0 0 10px}
-.feld > span{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
-.feld em{font-style:normal;color:var(--warn);font-size:12px;margin-left:6px}
+.feld > span{display:block;font-size:0.8125rem;color:var(--muted);margin-bottom:3px}
+.feld em{font-style:normal;color:var(--warn);font-size:0.75rem;margin-left:6px}
 .feld.auto input,.feld.auto select,.feld.auto textarea{background:var(--warn-soft);border-color:var(--warn)}
 .vm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
 .vm .row{margin:6px 0 0}
-.hinweisbox{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.hinweisbox{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:0.8125rem;margin:8px 0}
+
+/* Tippflächen mindestens 44 px */
+.btn,.chip,.zur,.sort select{min-height:44px}
+.btn{padding:8px 14px}.chip{padding:8px 13px}
+.sprache{position:static;display:inline-flex;margin:10px 0 4px}
+.sprache button{min-width:52px;min-height:44px}
+.search input{min-height:48px;padding-right:50px}
+.search button{width:44px;height:44px;right:2px;padding:0}
+h1{font-size:1.0625rem;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+h1 small{margin:0;font-size:.75rem}
+.filterbar{flex-wrap:wrap;gap:6px}
+.filterbar .btn{flex:1 1 auto;padding:8px 6px;font-size:.875rem}
+#filters.open{max-height:46vh}
+@media (max-height:500px){header{position:static}}
+.zeile2{display:flex;align-items:center;gap:8px;margin-top:6px}
+.zeile2 .count{color:var(--muted);font-size:.8125rem;margin-right:auto}
+.sort{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.8125rem}
+.sort select{font:inherit;font-size:.875rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 12px}
+#aehnlich{color:var(--warn);font-size:.8125rem}#aehnlich:empty,#kompchip:empty{display:none}
+#kompchip{margin-top:6px}
+.chip .n{opacity:.7;font-size:.8125rem;margin-left:2px}.chip.null{opacity:.5}
+#list{overflow-anchor:none}
+h2.composer{margin:0;padding:14px 4px 6px;line-height:1.3}
+.stueck{contain:layout style}
+.work{position:relative}
+.work > .kopf{padding-right:50px;min-height:44px}
+.work > .stern{all:unset;position:absolute;top:0;right:0;width:46px;height:46px;text-align:center;font-size:1.375rem;line-height:46px;color:var(--muted);cursor:pointer}
+.work > .stern.an{color:var(--accent)}
+:focus-visible,.work > button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+mark{background:var(--warn-soft);color:inherit;border-radius:3px;box-shadow:0 0 0 1px var(--warn-soft)}
+.persnotiz{margin:10px 0 4px}
+.persnotiz textarea{min-height:64px}
+.persnotiz .sub{color:var(--muted);font-size:.8125rem}
+.src{min-height:44px;overflow-wrap:anywhere}
+dd,.title{overflow-wrap:anywhere;white-space:pre-line}
+#az{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+#az button{border:0;background:var(--chip);color:var(--ink);border-radius:8px;min-width:44px;min-height:44px;font-size:1rem}
+#az button.on{background:var(--accent);color:var(--bg)}
+#kompsuche{width:100%;min-height:44px;font-size:1.0625rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;margin:0 0 10px}
+.kzeile{all:unset;display:flex;box-sizing:border-box;width:100%;min-height:44px;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.kzeile small{color:var(--muted)}.kzeile .n{margin-left:auto;color:var(--muted)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <h1><span data-i18n="appTitel">Harmonium-Werkverzeichnis</span><small id="stand"></small></h1>
-  <div class="sprache" id="sprache" role="group" aria-label="Sprache / Language / Langue">
-    <button data-lang="de" lang="de">DE</button><button data-lang="en" lang="en">EN</button><button data-lang="fr" lang="fr">FR</button>
-  </div>
   <div class="search">
-    <input id="q" type="search" data-i18n-ph="suchePh" placeholder="Komponist, Titel, Opus, Bearbeiter …" autocomplete="off" autocorrect="off" spellcheck="false">
+    <input id="q" type="search" data-i18n-ph="suchePh" data-i18n-aria="suchePh" placeholder="Komponist, Titel, Opus, Bearbeiter …" enterkeyhint="search" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
     <button id="clear" data-i18n-aria="sucheLeeren" aria-label="Suche leeren">×</button>
   </div>
   <div class="filterbar">
-    <button class="btn" id="ftoggle">Filter</button>
-    <button class="btn" id="reset" style="display:none" data-i18n="zuruecksetzen">Zurücksetzen</button>
+    <button class="btn" id="ftoggle" aria-expanded="false" aria-controls="filters">Filter</button>
+    <button class="btn" id="kbtn" data-i18n="komponisten">Komponisten</button>
     <button class="btn" id="ttoggle" data-i18n="titelseite">Scan-Suche</button>
-    <button class="btn" id="dtoggle" data-i18n="daten">Mehr</button>
-    <span class="count" id="count"></span>
+    <button class="btn" id="dtoggle" aria-expanded="false" aria-controls="datenpanel" data-i18n="daten">Mehr</button>
   </div>
+  <div id="kompchip"></div>
+  <div class="zeile2">
+    <span class="count" id="count" role="status" aria-live="polite"></span>
+    <button class="btn" id="reset" hidden data-i18n="zuruecksetzen">Zurücksetzen</button>
+    <label class="sort"><select id="sort" data-i18n-aria="sortieren" aria-label="Sortieren"></select></label>
+  </div>
+  <div id="aehnlich" role="status"></div>
   <div id="filters"></div>
   <div id="datenpanel">
     <div class="sub" id="datenstand" data-i18n="keineDatenGespeichert">Noch keine Daten gespeichert.</div>
     <button class="btn on" id="laden" data-i18n="ladenBtn">Daten aus Datei laden …</button>
     <div class="sub" data-i18n-html="ladenHinweis">z. B. <i>data.json</i> aus iCloud Drive. Wird auf diesem Gerät gespeichert und ist danach offline verfügbar.</div>
     <div class="sub" id="meldung"></div>
+    <button class="btn" id="vorher" hidden data-i18n="vorherigeDaten">Vorherigen Datenstand zurückholen</button>
+    <button class="btn" id="neubtn" data-i18n="neuTitel">Neuen Eintrag vormerken</button>
     <button class="btn" id="vormbtn"><span data-i18n="vormerkungen">Vorgemerkte Einträge</span> (<span id="vormzahl">0</span>)</button>
+    <div class="sub" data-i18n="sicherungInfo">Favoriten, eigene Notizen und Vormerkungen liegen nur auf diesem Gerät.</div>
+    <button class="btn" id="sichern" data-i18n="sichern">Persönliches sichern</button>
+    <button class="btn" id="sicherungladen" data-i18n="sicherungLaden">Sicherung einlesen …</button>
+    <div class="sub" id="persinfo"></div>
+    <div class="sprache" id="sprache" role="group" aria-label="Sprache / Language / Langue">
+      <button data-lang="de" lang="de">DE</button><button data-lang="en" lang="en">EN</button><button data-lang="fr" lang="fr">FR</button>
+    </div>
   </div>
   <input type="file" id="datei" hidden>
 </header>
 <main id="list"><div class="empty" data-i18n="ladeDaten">Lade Daten …</div></main>
-<footer><span id="net"></span><span id="netinfo"></span></footer>
+<footer><span id="appversion"></span> <span id="net"></span><span id="netinfo"></span></footer>
 
 <section class="ansicht" id="v-scan" aria-label="Titelseite suchen">
   <div class="vbar"><button class="zur" data-zurueck data-i18n="zurueck">‹ Zurück</button><b data-i18n="scanTitel">Titelseite suchen</b></div>
   <div class="vinhalt">
-    <textarea id="scantext" rows="7" data-i18n-ph="scanPh" placeholder="Text der Titelseite …" autocorrect="off" spellcheck="false"></textarea>
+    <textarea id="scantext" rows="7" data-i18n-aria="scanPh" data-i18n-ph="scanPh" placeholder="Text der Titelseite …" autocorrect="off" spellcheck="false"></textarea>
     <div class="sub" data-i18n="scanHinweis">iPhone: ins Feld tippen und „Text scannen“ wählen, dann die Kamera auf die Titelseite halten und „Einsetzen“ tippen. Text einfügen oder tippen geht auch.</div>
     <div class="row"><button class="btn on" id="scansuche" data-i18n="suchen">Suchen</button><button class="btn" id="scanleer" data-i18n="leeren">Leeren</button></div>
     <div id="scanerg"></div>
+  </div>
+</section>
+
+<section class="ansicht" id="v-komp" aria-label="Komponisten">
+  <div class="vbar"><button class="zur" data-zurueck data-i18n="zurueck">‹ Zurück</button><b data-i18n="komponisten">Komponisten</b></div>
+  <div class="vinhalt">
+    <input id="kompsuche" type="search" data-i18n-ph="kompSuche" data-i18n-aria="kompSuche" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div id="az" role="group" aria-label="A–Z"></div><div id="kompliste"></div>
   </div>
 </section>
 
@@ -183,6 +248,7 @@ textarea:focus,.feld input:focus,.feld select:focus{outline:none;border-color:va
 <script>
 // --- Sprachen (DE/EN/FR) -----------------------------------------------------
 // Übersetzt wird die Bedienoberfläche; Werkdaten (Titel, Notizen, Quellen) bleiben wie erfasst.
+const APP_VERSION = "v12";     // wie VERSION in sw.js
 const SPRACHEN = ["de", "en", "fr"];
 const LOCALE = {de: "de-DE", en: "en-GB", fr: "fr-FR"};
 let LANG = (() => {
@@ -199,7 +265,8 @@ const LABELS = {
     kosten: {frei:"frei verfügbar", kostenpflichtig:"kostenpflichtig", auf_anfrage:"auf Anfrage", unbekannt:"unbekannt"},
     typ: {online_scan:"Online-Scan", handel:"Handel/Verlag", antiquarisch:"Antiquarisch", bibliothek:"Bibliothek", archiv:"Archiv",
           nachweis:"Katalognachweis"},
-    zugang: {frei:"frei verfügbar", kauf:"käuflich / Leihmaterial", bibliothek:"in Bibliothek/Archiv", nachweis:"nur nachgewiesen"},
+    zugang: {frei:"frei verfügbar", kauf:"käuflich / Leihmaterial", anfrage:"auf Anfrage", bibliothek:"in Bibliothek/Archiv", nachweis:"nur nachgewiesen", unbekannt:"Kosten unbekannt"},
+    eigene: {favorit:"Favoriten", notiz:"mit eigener Notiz"},
     umfang: {vollstaendig:"vollständig vorhanden", teilweise:"nur teilweise vorhanden"},
     hinweis: {zu_pruefen:"Angaben zu prüfen"},
     exemplar: {eigenes:"eigenes Exemplar", bibliothek:"in einer Bibliothek gesehen", handel:"im Handel / Antiquariat", erwaehnt:"nur erwähnt / gesehen"}
@@ -212,7 +279,8 @@ const LABELS = {
     kosten: {frei:"freely available", kostenpflichtig:"paid", auf_anfrage:"on request", unbekannt:"unknown"},
     typ: {online_scan:"Online scan", handel:"Trade/publisher", antiquarisch:"Antiquarian", bibliothek:"Library", archiv:"Archive",
           nachweis:"Catalogue reference"},
-    zugang: {frei:"freely available", kauf:"for sale / hire", bibliothek:"in library/archive", nachweis:"documented only"},
+    zugang: {frei:"freely available", kauf:"for sale / hire", anfrage:"on request", bibliothek:"in library/archive", nachweis:"documented only", unbekannt:"cost unknown"},
+    eigene: {favorit:"favourites", notiz:"with my note"},
     umfang: {vollstaendig:"complete", teilweise:"only partly available"},
     hinweis: {zu_pruefen:"details to be checked"},
     exemplar: {eigenes:"own copy", bibliothek:"seen in a library", handel:"in trade / antiquarian", erwaehnt:"only mentioned / seen"}
@@ -225,17 +293,35 @@ const LABELS = {
     kosten: {frei:"librement accessible", kostenpflichtig:"payant", auf_anfrage:"sur demande", unbekannt:"inconnu"},
     typ: {online_scan:"Scan en ligne", handel:"Commerce/éditeur", antiquarisch:"Librairie ancienne", bibliothek:"Bibliothèque", archiv:"Archives",
           nachweis:"Mention de catalogue"},
-    zugang: {frei:"librement accessible", kauf:"en vente / location", bibliothek:"en bibliothèque/archives", nachweis:"seulement attesté"},
+    zugang: {frei:"librement accessible", kauf:"en vente / location", anfrage:"sur demande", bibliothek:"en bibliothèque/archives", nachweis:"seulement attesté", unbekannt:"coût inconnu"},
+    eigene: {favorit:"favoris", notiz:"avec ma note"},
     umfang: {vollstaendig:"complet", teilweise:"partiellement disponible"},
     hinweis: {zu_pruefen:"données à vérifier"},
     exemplar: {eigenes:"exemplaire personnel", bibliothek:"vu dans une bibliothèque", handel:"dans le commerce / chez un bouquiniste", erwaehnt:"seulement mentionné / vu"}
   }
 };
 let LABEL = LABELS[LANG];
-const GROUPS = ["fassung", "instrument", "rolle", "zugang", "umfang", "hinweis"];
+const GROUPS = ["eigene", "zugang", "instrument", "rolle", "fassung", "umfang", "hinweis"];
 const TEXTE = {
   de: {
     appTitel: "Harmonium-Werkverzeichnis",
+    gruppe_eigene: "Eigene", komponisten: "Komponisten", sortieren: "Sortieren", ohneJahr: "ohne Jahr",
+    sort_komponist: "Komponist", sort_titel: "Titel", sort_jahr: "Jahr", sort_neu: "zuletzt erfasst",
+    kompSuche: "Komponist suchen …", kompWeg: k => `Auswahl ${k} aufheben`, kompAnzahl: n => `${n} Werke`, mehrKomp: n => `… und ${n} weitere. Bitte Namen eingeben.`,
+    aehnlich: x => `Keine genauen Treffer. Ähnliche Schreibweise: ${x}`,
+    tippSuche: "Weniger Wörter probieren oder nur den Nachnamen. Akzente und Umlaute sind egal.", tippFilter: "Mit den gewählten Filtern passt kein Werk.", filterWeg: "Filter aufheben",
+    favorit: x => `Favorit: ${x}`, tagNotiz: "Notiz", eigeneNotiz: "Eigene Notiz (nur auf diesem Gerät)", notizPh: "z. B. Exemplar, Fingersatz, Aufführung …", notizGespeichert: "gespeichert",
+    nichtGespeichert: "Konnte nicht gespeichert werden. Ist auf dem Gerät noch Platz frei?",
+    sicherungInfo: "Favoriten, eigene Notizen und Vormerkungen liegen nur auf diesem Gerät. Bitte ab und zu sichern.",
+    sichern: "Persönliches sichern", sicherungLaden: "Sicherung einlesen …", persInfo: (f, n, o) => `${f} Favoriten, ${n} Notizen${o ? `, ${o} davon ohne passendes Werk im geladenen Verzeichnis (bleiben erhalten)` : ""}`,
+    sicherungOk: (f, v) => `Sicherung eingelesen: ${f} Favoriten/Notizen und ${v} Vormerkungen übernommen.`,
+    vorherigeDaten: "Vorherigen Datenstand zurückholen", zurueckgeholt: "Vorheriger Datenstand ist wieder aktiv.",
+    aelter: (a, b) => `Die Datei ist älter (${a}) als die gespeicherten Daten (${b}). Trotzdem laden?`, vielWeniger: (a, b) => `Die Datei enthält nur ${a} statt bisher ${b} Werke. Trotzdem laden?`,
+    abgebrochen: "Nichts geändert. Die bisherigen Daten sind noch da.", fehlerhaft: g => `Die Datei wurde nicht übernommen: ${g} Die bisherigen Daten sind unverändert.`,
+    g_json: "Sie ist unvollständig oder keine JSON-Datei.", g_form: "Sie enthält kein Werkverzeichnis.", g_leer: "Sie enthält keine Werke.", g_werk: n => `Eintrag ${n} ist unvollständig.`, g_anzahl: "Die Zahl der Werke stimmt nicht mit der Angabe in der Datei überein.",
+    neueVersion: "Die App wurde aktualisiert. Die neue Fassung erscheint beim nächsten Öffnen.",
+    e_original: "Original für (bei Bearbeitungen)", e_url: "Internetadresse", e_kosten: "Kosten", e_umfang: "Umfang des Exemplars", e_teile: "Enthaltene Teile (z. B. Nr. 2, 5)", e_signatur: "Signatur",
+    entwurf: "Angefangener Eintrag", entwurfWeiter: "Weiter bearbeiten", entwurfWeg: "Verwerfen",
     suchePh: "Komponist, Titel, Opus, Bearbeiter …", sucheLeeren: "Suche leeren",
     filter: "Filter", zuruecksetzen: "Zurücksetzen", titelseite: "Scan-Suche", daten: "Mehr",
     gruppe_fassung: "Fassung", gruppe_instrument: "Instrumentbestimmung", gruppe_rolle: "Rolle des Harmoniums",
@@ -267,7 +353,7 @@ const TEXTE = {
     keinWerk: "Kein passendes Werk gefunden.", exemplarVormerken: "Exemplar zu diesem Werk vormerken",
     neuTitel: "Neuen Eintrag vormerken", exemplarTitel: "Exemplar vormerken", vormBearbeiten: "Vormerkung bearbeiten",
     e_komponist: "Komponist (Nachname, Vorname)", e_titel: "Titel", e_verlag: "Verlag", e_ort: "Verlagsort", e_platte: "Plattennummer",
-    e_exemplar: "Exemplar", e_standort: "Standort / Signatur",
+    e_exemplar: "Exemplar", e_standort: "Standort (Bibliothek, Archiv, Händler)",
     ausScan: "aus dem Scan – bitte prüfen",
     gelbHinweis: "Gelb markierte Felder hat die App aus dem erkannten Text vorgeschlagen. Bitte prüfen und bei Bedarf korrigieren; die Markierung verschwindet, sobald du ein Feld änderst oder „Alle Felder geprüft“ tippst.",
     beziehtSich: n => `Bezieht sich auf das vorhandene Werk Nr. ${n}.`, erkannterText: "Erkannter Text (zum Vergleich)",
@@ -282,6 +368,23 @@ const TEXTE = {
   },
   en: {
     appTitel: "Harmonium Catalogue of Works",
+    gruppe_eigene: "Mine", komponisten: "Composers", sortieren: "Sort", ohneJahr: "no year",
+    sort_komponist: "Composer", sort_titel: "Title", sort_jahr: "Year", sort_neu: "latest added",
+    kompSuche: "Find composer …", kompWeg: k => `Remove selection ${k}`, kompAnzahl: n => `${n} works`, mehrKomp: n => `… and ${n} more. Please type a name.`,
+    aehnlich: x => `No exact matches. Similar spelling: ${x}`,
+    tippSuche: "Try fewer words or just the surname. Accents and umlauts do not matter.", tippFilter: "No work matches the selected filters.", filterWeg: "Clear filters",
+    favorit: x => `Favourite: ${x}`, tagNotiz: "note", eigeneNotiz: "My note (only on this device)", notizPh: "e.g. copy, fingering, performance …", notizGespeichert: "saved",
+    nichtGespeichert: "Could not be saved. Is there free space on the device?",
+    sicherungInfo: "Favourites, notes and saved entries exist only on this device. Please back them up now and then.",
+    sichern: "Back up my data", sicherungLaden: "Restore a backup …", persInfo: (f, n, o) => `${f} favourites, ${n} notes${o ? `, ${o} of them without a matching work in the loaded catalogue (kept)` : ""}`,
+    sicherungOk: (f, v) => `Backup restored: ${f} favourites/notes and ${v} saved entries added.`,
+    vorherigeDaten: "Go back to the previous data", zurueckgeholt: "The previous data are active again.",
+    aelter: (a, b) => `The file is older (${a}) than the stored data (${b}). Load it anyway?`, vielWeniger: (a, b) => `The file has only ${a} works instead of ${b}. Load it anyway?`,
+    abgebrochen: "Nothing changed. Your existing data are still there.", fehlerhaft: g => `The file was not loaded: ${g} Your existing data are unchanged.`,
+    g_json: "It is incomplete or not a JSON file.", g_form: "It does not contain a catalogue.", g_leer: "It contains no works.", g_werk: n => `Entry ${n} is incomplete.`, g_anzahl: "The number of works differs from the number stated in the file.",
+    neueVersion: "The app has been updated. The new version appears the next time you open it.",
+    e_original: "Original for (arrangements)", e_url: "Web address", e_kosten: "Cost", e_umfang: "Completeness of the copy", e_teile: "Parts included (e.g. nos. 2, 5)", e_signatur: "Shelf mark",
+    entwurf: "Unfinished entry", entwurfWeiter: "Continue", entwurfWeg: "Discard",
     suchePh: "Composer, title, opus, arranger …", sucheLeeren: "Clear search",
     filter: "Filters", zuruecksetzen: "Reset", titelseite: "Scan search", daten: "More",
     gruppe_fassung: "Version", gruppe_instrument: "Instrument", gruppe_rolle: "Role of the harmonium",
@@ -328,6 +431,23 @@ const TEXTE = {
   },
   fr: {
     appTitel: "Catalogue des œuvres pour harmonium",
+    gruppe_eigene: "Personnel", komponisten: "Compositeurs", sortieren: "Trier", ohneJahr: "sans date",
+    sort_komponist: "Compositeur", sort_titel: "Titre", sort_jahr: "Année", sort_neu: "derniers ajouts",
+    kompSuche: "Chercher un compositeur …", kompWeg: k => `Retirer la sélection ${k}`, kompAnzahl: n => `${n} œuvres`, mehrKomp: n => `… et ${n} autres. Veuillez saisir un nom.`,
+    aehnlich: x => `Aucun résultat exact. Orthographe proche : ${x}`,
+    tippSuche: "Essayez moins de mots ou seulement le nom de famille. Les accents n’ont pas d’importance.", tippFilter: "Aucune œuvre ne correspond aux filtres choisis.", filterWeg: "Effacer les filtres",
+    favorit: x => `Favori : ${x}`, tagNotiz: "note", eigeneNotiz: "Ma note (seulement sur cet appareil)", notizPh: "p. ex. exemplaire, doigté, concert …", notizGespeichert: "enregistré",
+    nichtGespeichert: "Enregistrement impossible. Reste-t-il de la place sur l’appareil ?",
+    sicherungInfo: "Favoris, notes et entrées notées n’existent que sur cet appareil. Pensez à les sauvegarder.",
+    sichern: "Sauvegarder mes données", sicherungLaden: "Lire une sauvegarde …", persInfo: (f, n, o) => `${f} favoris, ${n} notes${o ? `, dont ${o} sans œuvre correspondante dans le catalogue chargé (conservés)` : ""}`,
+    sicherungOk: (f, v) => `Sauvegarde lue : ${f} favoris/notes et ${v} entrées notées repris.`,
+    vorherigeDaten: "Revenir aux données précédentes", zurueckgeholt: "Les données précédentes sont de nouveau actives.",
+    aelter: (a, b) => `Le fichier est plus ancien (${a}) que les données enregistrées (${b}). Le charger quand même ?`, vielWeniger: (a, b) => `Le fichier ne contient que ${a} œuvres au lieu de ${b}. Le charger quand même ?`,
+    abgebrochen: "Rien n’a changé. Vos données sont toujours là.", fehlerhaft: g => `Le fichier n’a pas été chargé : ${g} Vos données sont inchangées.`,
+    g_json: "Il est incomplet ou n’est pas un fichier JSON.", g_form: "Il ne contient pas de catalogue.", g_leer: "Il ne contient aucune œuvre.", g_werk: n => `L’entrée ${n} est incomplète.`, g_anzahl: "Le nombre d’œuvres ne correspond pas à celui indiqué dans le fichier.",
+    neueVersion: "L’application a été mise à jour. La nouvelle version apparaîtra à la prochaine ouverture.",
+    e_original: "Original pour (arrangements)", e_url: "Adresse internet", e_kosten: "Coût", e_umfang: "Contenu de l’exemplaire", e_teile: "Parties contenues (p. ex. nos 2, 5)", e_signatur: "Cote",
+    entwurf: "Entrée commencée", entwurfWeiter: "Continuer", entwurfWeg: "Abandonner",
     suchePh: "Compositeur, titre, opus, arrangeur …", sucheLeeren: "Effacer la recherche",
     filter: "Filtres", zuruecksetzen: "Réinitialiser", titelseite: "Scanner", daten: "Plus",
     gruppe_fassung: "Version", gruppe_instrument: "Instrument", gruppe_rolle: "Rôle de l’harmonium",
@@ -378,23 +498,32 @@ function t(key, ...args){
   return typeof v === "function" ? v(...args) : v;
 }
 
-const state = {q:"", f:{fassung:new Set(), instrument:new Set(), rolle:new Set(), zugang:new Set(), umfang:new Set(), hinweis:new Set()}};
+const EIGENE = ["favorit", "notiz"];
+const state = {q:"", komp:"", sort:"komponist", f:Object.fromEntries(GROUPS.map(g => [g, new Set()]))};
 let WERKE = [];
 
-const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
-  .replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^a-z0-9]+/g," ");
+// Vereinheitlicht Schreibweisen: Groß/klein, Akzente, ä = ae = a, ø = oe = o, ß = ss
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/ß/g,"ss").replace(/ø/g,"o").replace(/æ/g,"a").replace(/œ/g,"o").replace(/ł/g,"l").replace(/đ/g,"d")
+  .replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^a-z0-9]+/g," ");
+// für die Suche zusätzlich „Op. 27“, „opus 27“ und „op27“ → „op27“, „Nr. 3“ und „No. 3“ → „nr3“
+const snorm = s => " " + norm(s).replace(/\bop(?:us)? ?(\d)/g,"op$1").replace(/\b(?:nr|no|n) ?(\d)/g,"nr$1").trim() + " ";
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-// Verfügbarkeit eines Werks: frei (Scan), käuflich, in Bibliothek/Archiv (Exemplar bekannt)
-// oder nur nachgewiesen (bekannt aus Katalog/Literatur, kein Exemplar gefunden)
+// Verfügbarkeit eines Werks; mehrere Werte sind möglich. „nachweis“: aus Katalog/Literatur bekannt, kein Exemplar gefunden.
+// „unbekannt“: bei keiner Quelle ist bekannt, ob und was sie kostet.
 function zugangVon(w){
   const z = new Set();
+  let bekannt = false;
   for (const q of (w.quellen||[])){
+    if (q.kosten && q.kosten !== "unbekannt") bekannt = true;
     if (q.kosten==="frei") z.add("frei");
+    else if (q.kosten==="auf_anfrage") z.add("anfrage");
     else if (q.kosten==="kostenpflichtig" || q.typ==="handel") z.add("kauf");
-    else if (["bibliothek","archiv","antiquarisch"].includes(q.typ) || q.kosten==="auf_anfrage") z.add("bibliothek");
+    if (q.kosten!=="frei" && ["bibliothek","archiv","antiquarisch"].includes(q.typ)) z.add("bibliothek");
   }
   if (!z.size) z.add("nachweis");
+  if (!bekannt) z.add("unbekannt");
   return z;
 }
 // Umfang eines Werks: vollständig, sobald eine Quelle das ganze Werk enthält; teilweise, wenn nur Teilbestände
@@ -403,74 +532,342 @@ function umfangVon(w){
   return u.includes("vollstaendig") ? "vollstaendig" : u.includes("teilweise") ? "teilweise" : null;
 }
 
-function prepare(d){
-  IDX = null;
-  WERKE = d.werke.map(w => ({...w, _k:zugangVon(w), _u:umfangVon(w),
-    _s: norm([w.komponist, w.titel, w.opus, w.bearbeiter, w.besetzung, w.gattung, w.notiz,
-              ...(w.teile||[]).map(t=>t.titel)].join(" "))}));
-  standZeigen();
-  buildFilters(); render();
+// --- Filter als Bitmasken: je Auswahlmöglichkeit ein Bit, damit Filtern und Zählen schnell bleiben ---
+const BIT = {}, GRUPPENBITS = {};
+{ let n = 0;
+  for (const g of GROUPS){ BIT[g] = {}; GRUPPENBITS[g] = 0;
+    for (const o of Object.keys(LABELS.de[g])) { BIT[g][o] = 1 << n++; GRUPPENBITS[g] |= BIT[g][o]; } } }
+function maskeVon(w){
+  let m = (BIT.fassung[w.fassung]||0) | (BIT.instrument[w.instrument]||0) | (BIT.rolle[w.rolle]||0) | (w._u ? BIT.umfang[w._u] : 0);
+  for (const z of w._k) m |= BIT.zugang[z];
+  if (w.zu_pruefen) m |= BIT.hinweis.zu_pruefen;
+  return m;
 }
 
-function buildFilters(){
+// --- Persönliches (Favoriten, Notizen) ---------------------------------------
+// Der Schlüssel hängt an Komponist, Titel, Opus und Fassung, nicht an der Nummer in der Datenbank.
+const schluessel = w => [w.komponist, w.titel, w.opus, w.fassung==="bearbeitung" ? "b " + (w.bearbeiter||"") : ""].map(x => norm(x).trim()).join("|");
+let PERS = {};            // {schluessel: {fav, notiz, komponist, titel, opus, geaendert}}
+let OHNE_WERK = 0;        // Einträge, zu denen es im geladenen Verzeichnis kein Werk gibt
+function persZuordnen(){
+  WERKE.forEach(w => { w._p = null; w._m &= ~GRUPPENBITS.eigene; });
+  OHNE_WERK = 0;
+  if (!Object.keys(PERS).length) return;
+  const nach = new Map();
+  for (const w of WERKE) { const k = schluessel(w); nach.has(k) ? nach.get(k).push(w) : nach.set(k, [w]); }
+  const neu = {};
+  let verschoben = false;
+  for (const [k, p] of Object.entries(PERS)){
+    let ziel = nach.get(k), key = k;
+    if (!ziel) {          // Schreibweise in der Datenbank geändert: über Nachname, Titel und Opus wiederfinden
+      const nn = norm((p.komponist||"").split(",")[0]).trim(), ti = norm(p.titel).trim(), op = norm(p.opus).trim();
+      const passend = [...nach].filter(([, l]) => norm(l[0].titel).trim() === ti && norm(l[0].opus).trim() === op
+        && norm(l[0].komponist.split(",")[0]).trim() === nn);
+      if (passend.length === 1 && !PERS[passend[0][0]]) { [key, ziel] = passend[0]; verschoben = true; }
+    }
+    neu[key] = p;
+    if (ziel) ziel.forEach(w => persSetzen(w, p)); else if (p.fav || p.notiz) OHNE_WERK++;
+  }
+  PERS = neu;
+  if (verschoben) kvSchreiben("persoenlich", PERS);
+}
+function persSetzen(w, p){
+  w._p = p;
+  w._m = (w._m & ~GRUPPENBITS.eigene) | (p && p.fav ? BIT.eigene.favorit : 0) | (p && p.notiz ? BIT.eigene.notiz : 0);
+}
+async function persAendern(w, aenderung){
+  const k = schluessel(w);
+  const p = {...(PERS[k] || {}), ...aenderung, komponist: w.komponist, titel: w.titel, opus: w.opus || "", geaendert: new Date().toISOString()};
+  PERS[k] = p;            // auch „entfernt“ bleibt gemerkt, damit eine ältere Sicherung es nicht zurückholt
+  WERKE.filter(x => x.komponist === w.komponist && schluessel(x) === k).forEach(x => persSetzen(x, p));
+  if (!await kvSchreiben("persoenlich", PERS)) meldung(t("nichtGespeichert"));
+}
+
+// --- Suchindex: einmal je Datenstand, in kleinen Schritten nach dem ersten Bild ---------------
+let indexBis = 0, VOKABELN = null, LAUF = 0;
+function indexEins(w){
+  w._k1 = snorm(w.komponist);
+  w._nn = snorm(w.komponist.split(",")[0]);          // Nachname
+  w._t0 = snorm(w.titel);
+  w._t1 = snorm(w.titel + (w.opus ? " " + w.opus : ""));
+  w._s = w._k1 + w._t1 + snorm([w.bearbeiter, w.besetzung, w.gattung, w.harmoniumtyp, w.notiz, ...(w.teile||[]).map(x => x.titel)].join(" "));
+}
+function indexFertig(){ while (indexBis < WERKE.length) indexEins(WERKE[indexBis++]); }
+function indexSchritt(lauf){
+  if (lauf !== LAUF) return;
+  const ende = performance.now() + 8;
+  while (indexBis < WERKE.length && performance.now() < ende) indexEins(WERKE[indexBis++]);
+  if (indexBis < WERKE.length) setTimeout(indexSchritt, 4, lauf); else setTimeout(() => { if (lauf === LAUF) vokabeln(); }, 300);
+}
+function vokabeln(){
+  if (VOKABELN) return VOKABELN;
+  indexFertig();
+  const v = new Set();
+  for (const w of WERKE) for (const x of (w._k1 + w._t1).split(" ")) if (x.length > 3) v.add(x);
+  VOKABELN = new Map();                       // nach Länge geordnet, das spart Vergleiche
+  for (const x of v) VOKABELN.has(x.length) ? VOKABELN.get(x.length).push(x) : VOKABELN.set(x.length, [x]);
+  return VOKABELN;
+}
+// Tippfehler: höchstens d Änderungen (Vertauschen zählt als eine)
+function abstandBis(a, b, d){
+  const n = a.length, m = b.length;
+  if (Math.abs(n - m) > d) return false;
+  let vv = null, v = Array.from({length: m + 1}, (_, j) => j);
+  for (let i = 1; i <= n; i++){
+    const z = [i]; let min = i;
+    for (let j = 1; j <= m; j++){
+      let x = Math.min(v[j] + 1, z[j-1] + 1, v[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if (vv && a[i-1] === b[j-2] && a[i-2] === b[j-1]) x = Math.min(x, vv[j-2] + 1);
+      z[j] = x; if (x < min) min = x;
+    }
+    if (min > d) return false;
+    vv = v; v = z;
+  }
+  return v[m] <= d;
+}
+function aehnliche(wort){
+  const d = wort.length >= 8 ? 2 : 1, erg = [];
+  for (let l = wort.length - d; l <= wort.length + d; l++) for (const x of VOKABELN.get(l) || []) if (abstandBis(wort, x, d)) erg.push(x);
+  return erg;
+}
+
+function prepare(d){
+  IDX = null; VOKABELN = null; indexBis = 0; LAUF++;
+  WERKE = d.werke.map((w, i) => { const x = {...w, komponist: w.komponist || "", _i: i, _k: zugangVon(w), _u: umfangVon(w)}; x._m = maskeVon(x); return x; });
+  persZuordnen();
+  if (state.komp && !WERKE.some(w => w.komponist === state.komp)) state.komp = "";
+  standZeigen(); render();
+  setTimeout(indexSchritt, 30, LAUF);
+}
+
+// --- Suchen: Treffer, Rangfolge, Zahl der Treffer je Filter --------------------
+const istZahlwort = x => /^(op|nr)\d+$/.test(x);
+// Prüffunktion je Suchwort: „op2“ soll nicht „op27“ finden, sehr kurze Wörter nur am Wortanfang
+function pruefer(x){
+  const y = " " + x;
+  if (!istZahlwort(x)) return x.length <= 2 ? s => s.includes(y) : s => s.includes(x);
+  return s => { let i = -1; while ((i = s.indexOf(y, i + 1)) >= 0) { const c = s.charCodeAt(i + y.length); if (!(c >= 48 && c <= 57)) return true; } return false; };
+}
+const enthaelt = (text, x) => pruefer(x)(text);
+const jedes = woerter => { const p = woerter.map(pruefer); return s => { for (const f of p) if (!f(s)) return false; return true; }; };
+function punkte(w, woerter, ganz){
+  if (w._nn === ganz || w._k1 === ganz) return 1000;
+  if (w._t0 === ganz || w._t1 === ganz) return 900;
+  const anfang = ganz.slice(0, -1);
+  if (w._k1.startsWith(anfang)) return 800;
+  let imNamen = 0, imTitel = 0, eines = 0;
+  for (const x of woerter) { const k = w._k1.includes(" " + x), ti = w._t1.includes(" " + x); if (k) imNamen++; if (ti) imTitel++; if (k || ti) eines++; }
+  if (imNamen === woerter.length) return 700;
+  if (w._t1.startsWith(anfang)) return 600;
+  if (eines === woerter.length) return imNamen ? 550 : w._t1.includes(anfang) ? 500 : 400;
+  return woerter.every(x => w._k1.includes(x) || w._t1.includes(x)) ? 200 : 100;
+}
+let SUCHE = {woerter: [], aehnlich: null};
+function suchen(){
+  const ganz = snorm(state.q), woerter = [...new Set(ganz.trim().split(" ").filter(Boolean))];
+  SUCHE = {woerter, aehnlich: null};
+  let basis = state.komp ? WERKE.filter(w => w.komponist === state.komp) : WERKE;
+  if (woerter.length){
+    indexFertig();
+    const passt = jedes(woerter);
+    let treffer = basis.filter(w => passt(w._s));
+    if (!treffer.length && woerter.some(x => x.length > 3 && !istZahlwort(x))){   // vielleicht vertippt
+      vokabeln();
+      const alternativen = woerter.map(x => x.length > 3 && !istZahlwort(x) && (woerter.length === 1 || !basis.some(w => w._s.includes(x))) ? aehnliche(x) : [x]);
+      if (alternativen.every(a => a.length)) {
+        const p = alternativen.map(a => a.map(pruefer));
+        treffer = basis.filter(w => p.every(a => a.some(f => f(w._s))));
+      }
+      if (treffer.length) SUCHE.aehnlich = [...new Set(alternativen.flat())].filter(x => treffer.some(w => w._k1.includes(x) || w._t1.includes(x)));
+    }
+    basis = treffer;
+  }
+  // Filter: Ein Werk zählt bei einer Möglichkeit mit, wenn alle anderen Gruppen passen
+  const wahl = GROUPS.map(g => [...state.f[g]].reduce((m, o) => m | BIT[g][o], 0));
+  const zahl = new Int32Array(32), treffer = [];
+  const zaehle = bits => { while (bits) { const b = 31 - Math.clz32(bits); zahl[b]++; bits &= ~(1 << b); } };
+  for (const w of basis){
+    let fehlt = -1, n = 0;
+    for (let g = 0; g < GROUPS.length && n < 2; g++) if (wahl[g] && !(w._m & wahl[g])) { n++; fehlt = g; }
+    if (!n) { treffer.push(w); zaehle(w._m); } else if (n === 1) zaehle(w._m & GRUPPENBITS[GROUPS[fehlt]]);
+  }
+  return {treffer, ganz, woerter: SUCHE.aehnlich || woerter, zahl};
+}
+const jahrVon = w => { const m = /1[5-9]\d\d|20\d\d/.exec([w.jahr, ...(w.quellen||[]).map(q => q.ausgabe)].join(" ")); return m ? +m[0] : 9999; };
+function ordnen({treffer, ganz, woerter}){
+  const zeilen = [];
+  if (state.sort === "komponist"){
+    if (woerter.length){            // genaue Treffer bei Komponist und Titel zuerst, Komponisten bleiben zusammen
+      const gruppen = new Map();
+      for (const w of treffer) {
+        const p = punkte(w, woerter, ganz); let g = gruppen.get(w.komponist);
+        if (!g) gruppen.set(w.komponist, g = {beste: 0, i: gruppen.size, gleich: true, l: []});
+        if (g.l.length && p !== g.beste) g.gleich = false;
+        if (p > g.beste) g.beste = p;
+        w._r = p; g.l.push(w);
+      }
+      treffer = [];
+      for (const g of [...gruppen.values()].sort((a, b) => b.beste - a.beste || a.i - b.i)) {
+        if (!g.gleich) g.l.sort((a, b) => b._r - a._r || a._i - b._i);
+        for (const w of g.l) treffer.push(w);
+      }
+    }
+    let letzter = null;
+    for (const w of treffer) { if (w.komponist !== letzter) { zeilen.push({kopf: w.komponist, daten: w.lebensdaten}); letzter = w.komponist; } zeilen.push(w); }
+    return zeilen;
+  }
+  if (state.sort === "titel") { indexFertig(); treffer.sort((a, b) => a._t1 < b._t1 ? -1 : a._t1 > b._t1 ? 1 : a._i - b._i); }
+  else if (state.sort === "jahr") { treffer.forEach(w => w._j ??= jahrVon(w)); treffer.sort((a, b) => a._j - b._j || a._i - b._i); }
+  else treffer.sort((a, b) => b.id - a.id);
+  let letzter = null;
+  for (const w of treffer){
+    const kopf = state.sort === "titel" ? (/[a-z]/.exec(w._t1[1]) || ["0–9"])[0].toUpperCase() : state.sort === "jahr" ? (w._j === 9999 ? t("ohneJahr") : Math.floor(w._j / 10) * 10 + "–" + (Math.floor(w._j / 10) * 10 + 9)) : null;
+    if (kopf !== letzter) { zeilen.push({kopf}); letzter = kopf; }
+    zeilen.push(w);
+  }
+  return zeilen;
+}
+// Fundstellen hervorheben: ganze Wörter, deren vereinheitlichte Form einen Suchbegriff enthält
+function markiert(text){
+  const w = SUCHE.aehnlich || SUCHE.woerter;
+  if (!w.length || !text) return esc(text);
+  let aus = "", pos = 0;
+  for (const m of String(text).matchAll(/(?:op(?:us)?|nr|no)\.?\s*\d+[a-z]?|[\p{L}\p{N}]+/giu)){
+    const n = snorm(m[0]);
+    aus += esc(text.slice(pos, m.index)) + (w.some(x => enthaelt(n, x)) ? `<mark>${esc(m[0])}</mark>` : esc(m[0]));
+    pos = m.index + m[0].length;
+  }
+  return aus + esc(text.slice(pos));
+}
+
+// --- Liste: nur der sichtbare Ausschnitt wird gezeichnet ------------------------
+const STUECK = 12;
+const offen = new Set();       // ids der aufgeklappten Werke
+const liste = {
+  el: document.getElementById("list"), stuecke: [], h: [], von: 0, bis: -1, px: {kopf: 42, karte: 74, zeile: 22}, breite: 34, uhr: 0,
+  setzen(zeilen){
+    this.stuecke = []; this.von = 0; this.bis = -1;
+    for (let i = 0; i < zeilen.length; i += STUECK) this.stuecke.push(zeilen.slice(i, i + STUECK));
+    this.h = this.stuecke.map(st => { let a = 0; for (const z of st) a += z.kopf !== undefined ? this.px.kopf
+      : this.px.karte + this.px.zeile * Math.floor((z.titel.length + (z.opus ? z.opus.length : 0)) / this.breite); return a; });
+    this.el.innerHTML = '<div class="luft"></div><div class="luft"></div>';
+    this.zeichnen(100);                         // erst nur das Sichtbare, den Vorrat gleich danach
+    clearTimeout(this.uhr); this.uhr = setTimeout(() => this.zeichnen(), 120);
+  },
+  leeren(html){ clearTimeout(this.uhr); this.stuecke = []; this.h = []; this.von = 0; this.bis = -1; this.el.innerHTML = html; },
+  // Im Dokument stehen nur die Stücke von…bis, davor und danach je ein Platzhalter in passender Höhe.
+  zeichnen(vorrat = 1100){
+    const n = this.stuecke.length; if (!n) return;
+    const oben = this.el.getBoundingClientRect().top + scrollY + 6;
+    for (let runde = 0; runde < 5; runde++){
+      const a = scrollY - oben, b = a + innerHeight;
+      let y = 0, erst = n - 1, letzt = 0, behaltenVon = n, behaltenBis = -1;
+      for (let i = 0; i < n; i++){
+        const e = y + this.h[i];
+        if (e > a - Math.min(700, vorrat) && y < b + vorrat) { if (i < erst) erst = i; letzt = i; }
+        if (i >= this.von && i <= this.bis && e > a - 2500 && y < b + 3000) { if (i < behaltenVon) behaltenVon = i; behaltenBis = i; }
+        y = e;
+      }
+      if (erst > letzt) erst = letzt;
+      const alt = behaltenBis >= behaltenVon && behaltenVon <= letzt + 1 && behaltenBis >= erst - 1;
+      const von = alt ? Math.min(erst, behaltenVon) : erst, bis = alt ? Math.max(letzt, behaltenBis) : letzt;
+      if (von === this.von && bis === this.bis) return;
+      const kinder = this.el.children, vor = kinder[0], nach = kinder[kinder.length - 1], neu = [];
+      for (let i = this.bis; i >= this.von; i--) if (!alt || i < von || i > bis) kinder[i - this.von + 1].remove();
+      const da = alt ? [Math.max(von, this.von), Math.min(bis, this.bis)] : [bis + 1, bis];
+      const bauen = (x, y, stelle) => { if (x > y) return; let html = ""; for (let i = x; i <= y; i++) { html += `<div class="stueck">${this.stuecke[i].map(zeile).join("")}</div>`; neu.push(i); } stelle(html); };
+      bauen(von, da[0] - 1, x => vor.insertAdjacentHTML("afterend", x));
+      bauen(da[1] + 1, bis, x => nach.insertAdjacentHTML("beforebegin", x));
+      this.von = von; this.bis = bis;
+      let ausgleich = 0;
+      const echt = neu.map(i => kinder[i - von + 1].offsetHeight);
+      let k = 0; for (let i = 0; i < von; i++) k += this.h[i];
+      const oberhalb = new Map(); for (let i = von; i <= bis; i++) { oberhalb.set(i, k + this.h[i] <= a); k += this.h[i]; }
+      neu.forEach((i, j) => { if (oberhalb.get(i)) ausgleich += echt[j] - this.h[i]; this.h[i] = echt[j]; });
+      let v = 0, u = 0; for (let i = 0; i < von; i++) v += this.h[i]; for (let i = bis + 1; i < n; i++) u += this.h[i];
+      vor.style.height = v + "px"; nach.style.height = u + "px";
+      if (ausgleich) scrollBy(0, ausgleich);      // Höhe oberhalb war geschätzt: Ausschnitt stehen lassen
+    }
+  },
+  gemessen(el){ const st = el.closest(".stueck"); if (st) this.h[this.von + [...this.el.children].indexOf(st) - 1] = st.offsetHeight; }
+};
+let scrollBild = 0;
+addEventListener("scroll", () => { if (!scrollBild) scrollBild = requestAnimationFrame(() => { scrollBild = 0; liste.zeichnen(); }); }, {passive: true});
+addEventListener("resize", () => liste.zeichnen());
+
+const zeile = z => z.kopf !== undefined
+  ? (z.kopf === null ? "" : `<h2 class="composer">${state.sort === "komponist" ? markiert(z.kopf) || t("komponistUnbekannt") : esc(z.kopf)}${z.daten ? `<span>${esc(z.daten)}</span>` : ""}</h2>`)
+  : karte(z);
+
+function render(nachOben = true){
+  const erg = suchen(), zeilen = ordnen(erg);
+  const nf = Object.values(state.f).reduce((a, s) => a + s.size, 0);
+  document.getElementById("count").textContent = t("anzahl", erg.treffer.length, WERKE.length);
+  const ft = document.getElementById("ftoggle");
+  ft.textContent = nf ? `${t("filter")} (${nf})` : t("filter");
+  ft.classList.toggle("on", nf > 0);
+  document.getElementById("reset").hidden = !(nf || state.q || state.komp);
+  document.getElementById("clear").style.display = state.q ? "block" : "none";
+  document.getElementById("kompchip").innerHTML = state.komp ? `<button class="chip on" id="kompweg" aria-label="${esc(t("kompWeg", state.komp))}">${esc(state.komp)} ×</button>` : "";
+  document.getElementById("aehnlich").textContent = SUCHE.aehnlich ? t("aehnlich", SUCHE.aehnlich.slice(0, 5).join(", ")) : "";
+  filterZeigen(erg.zahl);
+  if (nachOben && scrollY > 0) scrollTo(0, 0);
+  if (!erg.treffer.length) {
+    liste.leeren(`<div class="empty"><b>${t("keineTreffer")}</b><br>${esc(t(nf || state.komp ? "tippFilter" : "tippSuche"))}<br><br>
+      ${nf || state.komp ? `<button class="btn on" data-ohnefilter>${t("filterWeg")}</button>` : `<button class="btn" data-neueintrag>${t("neuTitel")}</button>`}</div>`);
+  } else liste.setzen(zeilen);
+  zustandMerken();
+}
+
+// Filterknöpfe mit Trefferzahl
+let FILTERZAHL = null;
+function filterZeigen(zahl){
+  FILTERZAHL = zahl;
   const box = document.getElementById("filters");
-  box.innerHTML = GROUPS.map(key => { const lbl = t("gruppe_" + key);
-    const opts = Object.keys(LABEL[key]);
-    return `<div class="fgroup"><div class="lbl">${lbl}</div><div class="chips">${
-      opts.map(o=>`<button class="chip${state.f[key].has(o)?" on":""}" data-k="${key}" data-v="${o}">${LABEL[key][o]}</button>`).join("")}</div></div>`;
-  }).join("");
-  box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-    const s = state.f[b.dataset.k]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v);
-    b.classList.toggle("on"); render();
+  if (!box.classList.contains("open")) return;
+  if (box.dataset.lang !== LANG) {
+    box.dataset.lang = LANG;
+    box.innerHTML = GROUPS.map(g => `<div class="fgroup" role="group" aria-label="${esc(t("gruppe_" + g))}"><div class="lbl">${t("gruppe_" + g)}</div><div class="chips">${
+      Object.keys(LABEL[g]).map(o => `<button class="chip" data-k="${g}" data-v="${o}">${LABEL[g][o]} <span class="n"></span></button>`).join("")}</div></div>`).join("");
+  }
+  box.querySelectorAll(".chip").forEach(b => {
+    const n = zahl[31 - Math.clz32(BIT[b.dataset.k][b.dataset.v])], an = state.f[b.dataset.k].has(b.dataset.v);
+    b.querySelector(".n").textContent = n;
+    b.classList.toggle("on", an); b.classList.toggle("null", !n && !an);
+    b.setAttribute("aria-pressed", an);
   });
 }
-
-function matches(w){
-  const toks = norm(state.q).split(" ").filter(Boolean);
-  if (toks.some(t => !w._s.includes(t))) return false;
-  for (const k of ["fassung","instrument","rolle"]) if (state.f[k].size && !state.f[k].has(w[k])) return false;
-  if (state.f.zugang.size && ![...state.f.zugang].some(k => w._k.has(k))) return false;
-  if (state.f.umfang.size && !state.f.umfang.has(w._u)) return false;
-  if (state.f.hinweis.has("zu_pruefen") && !w.zu_pruefen) return false;
-  return true;
-}
-
-function render(){
-  const hits = WERKE.filter(matches);
-  const nf = Object.values(state.f).reduce((a,s)=>a+s.size,0);
-  document.getElementById("count").textContent = t("anzahl", hits.length, WERKE.length);
-  document.getElementById("ftoggle").textContent = nf ? `${t("filter")} (${nf})` : t("filter");
-  document.getElementById("ftoggle").classList.toggle("on", nf>0);
-  document.getElementById("reset").style.display = (nf || state.q) ? "" : "none";
-  document.getElementById("clear").style.display = state.q ? "block" : "none";
-  const list = document.getElementById("list");
-  if (!hits.length){ list.innerHTML = `<div class="empty">${t("keineTreffer")}</div>`; return; }
-  let html = "", last = null;
-  for (const w of hits){
-    if (w.komponist !== last){
-      html += `<div class="composer">${esc(w.komponist)}${w.lebensdaten?`<span>${esc(w.lebensdaten)}</span>`:""}</div>`;
-      last = w.komponist;
-    }
-    html += karte(w);
-  }
-  list.innerHTML = html;
-}
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const s = state.f[b.dataset.k]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v);
+  render();
+});
 
 function karte(w, extra=""){
-    const tags = [];
-    if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">${t("tagBearb")}${w.bearbeiter?" "+esc(w.bearbeiter.split(",")[0]):""}</span>`);
+    const tags = [], sterne = !!(w._p && w._p.fav);
+    if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">${t("tagBearb")}${w.bearbeiter?" "+markiert(w.bearbeiter.split(",")[0]):""}</span>`);
     tags.push(`<span class="tag">${LABEL.rolle[w.rolle]}</span>`);
     if (w.instrument!=="harmonium") tags.push(`<span class="tag">${LABEL.instrument[w.instrument]}</span>`);
     if (w._k.has("frei")) tags.push(`<span class="tag free">${t("tagFrei")}</span>`);
     if (w._k.has("kauf")) tags.push(`<span class="tag pay">${t("tagKauf")}</span>`);
+    if (w._k.has("anfrage")) tags.push(`<span class="tag pay">${LABEL.zugang.anfrage}</span>`);
     if (w._k.has("bibliothek") && !w._k.has("frei") && !w._k.has("kauf")) tags.push(`<span class="tag">${t("tagBibliothek")}</span>`);
     if (w._k.has("nachweis")) tags.push(`<span class="tag chk">${LABEL.zugang.nachweis}</span>`);
     if (w._u==="teilweise") tags.push(`<span class="tag part">${t("tagTeilweise")}</span>`);
     if (w.zu_pruefen) tags.push(`<span class="tag chk">${t("tagPruefen")}</span>`);
-    return `<div class="work" data-id="${w.id}"><button>
-      ${extra ? `<div class="treffer-info">${esc(w.komponist)}</div>` : ""}
-      <div class="title">${esc(w.titel)}${w.opus?` <span class="op">${esc(w.opus)}</span>`:""}</div>
-      <div class="tags">${tags.join("")}</div>${extra}</button><div class="detail"></div></div>`;
+    if (w._p && w._p.notiz) tags.push(`<span class="tag arr">✎ ${t("tagNotiz")}</span>`);
+    // Steht der Suchbegriff nur in einem Teilwerk, das Teilwerk nennen
+    let teil = "";
+    const sw = SUCHE.aehnlich || SUCHE.woerter;
+    if (!extra && sw.length && w.teile && w._t1 && !sw.every(x => enthaelt(w._k1 + w._t1, x))){
+      const f = w.teile.find(x => { const n = snorm(x.titel); return sw.some(y => enthaelt(n, y) && !enthaelt(w._k1 + w._t1, y)); });
+      if (f) teil = `<div class="treffer-info">${t("teile")}: ${f.nr ? esc(f.nr) + " " : ""}${markiert(f.titel)}</div>`;
+    }
+    const auf = !extra && offen.has(w.id);
+    return `<article class="work${auf ? " open" : ""}" data-id="${w.id}"><button class="kopf" aria-expanded="${auf}">
+      ${extra || state.sort !== "komponist" ? `<div class="treffer-info">${markiert(w.komponist) || t("komponistUnbekannt")}</div>` : ""}
+      <div class="title">${markiert(w.titel)}${w.opus?` <span class="op">${markiert(w.opus)}</span>`:""}</div>${teil}
+      <div class="tags">${tags.join("")}</div>${extra}</button><button class="stern${sterne ? " an" : ""}" aria-pressed="${sterne}" aria-label="${esc(t("favorit", w.titel))}">${sterne ? "★" : "☆"}</button><div class="detail">${auf ? detail(w) : ""}</div></article>`;
 }
 
 function detail(w){
@@ -492,7 +889,7 @@ function detail(w){
       ${umfangZeile(q)}
       <div class="sub">${LABEL.typ[q.typ]}${q.ausgabe?" · "+esc(q.ausgabe.replace(/^Verlag unbekannt/, t("verlagUnbekannt"))):""}${q.signatur?" · "+t("signatur")+" "+esc(q.signatur):""}${q.geprueft?" · "+t("geprueft")+" "+esc(q.geprueft):""}</div>
       ${q.notiz?`<div class="sub">${esc(q.notiz)}</div>`:""}`;
-    return q.url ? `<a class="src" href="${esc(q.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="src">${inner}</div>`;
+    return /^https?:\/\//i.test(q.url || "") ? `<a class="src" href="${esc(q.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="src">${inner}</div>`;
   }).join("");
   let teilHtml = "";
   if (teile.length){
@@ -506,20 +903,45 @@ function detail(w){
     });
     teilHtml = `<details class="teile"${teile.length <= 12 ? " open" : ""}><summary>${t("teile")} (${teile.length})${!ganz && vorhanden.size ? ` · ${t("vorhanden", vorhanden.size)}` : ""}</summary><ol>${li}</ol></details>`;
   }
-  return `<dl>${rows}</dl>${teilHtml}<div class="lbl" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">${t("quellen")}</div>${src||`<div class="sub">${t("keineErfasst")}</div>`}`;
+  const persoenlich = `<div class="persnotiz"><label><span class="sub">${t("eigeneNotiz")}</span>
+    <textarea data-persnotiz="${w.id}" rows="2" placeholder="${esc(t("notizPh"))}">${esc(w._p && w._p.notiz || "")}</textarea></label><span class="sub" role="status"></span></div>`;
+  return `<dl>${rows}</dl>${persoenlich}${teilHtml}<div class="lbl" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">${t("quellen")}</div>${src||`<div class="sub">${t("keineErfasst")}</div>`}`;
 }
 
+const werkZu = el => { const id = el.closest(".work").dataset.id; return WERKE.find(w => w.id == id); };
 function karteKlick(e){
-  const b = e.target.closest(".work > button"); if (!b) return;
-  const card = b.parentElement, d = card.querySelector(".detail");
+  const st = e.target.closest(".stern");
+  if (st) {
+    const w = werkZu(st), an = !(w._p && w._p.fav);
+    persAendern(w, {fav: an});
+    st.classList.toggle("an", an); st.textContent = an ? "★" : "☆"; st.setAttribute("aria-pressed", an);
+    persInfoZeigen();
+    return;
+  }
+  const b = e.target.closest(".work > .kopf"); if (!b) return;
+  const card = b.parentElement, d = card.querySelector(".detail"), w = werkZu(card);
   if (!d.innerHTML){
-    const w = WERKE.find(w => w.id == card.dataset.id);
     d.innerHTML = detail(w) + (card.closest("#scanerg")
       ? `<div class="row"><button class="btn" data-exemplar="${w.id}">${t("exemplarVormerken")}</button></div>` : "");
   }
-  card.classList.toggle("open");
+  const auf = card.classList.toggle("open");
+  b.setAttribute("aria-expanded", auf);
+  if (card.closest("#list")) { auf ? offen.add(w.id) : offen.delete(w.id); if (!auf) d.innerHTML = ""; liste.gemessen(card); }
 }
 document.getElementById("list").addEventListener("click", karteKlick);
+document.getElementById("list").addEventListener("click", e => {
+  if (e.target.closest("[data-ohnefilter]")) { Object.values(state.f).forEach(x => x.clear()); state.komp = ""; render(); }
+  if (e.target.closest("[data-neueintrag]")) neuOeffnen({titel: ""}, []);
+});
+// Eigene Notiz: speichert sich beim Tippen selbst
+const notizUhr = new Map();
+function notizSpeichern(ta){
+  clearTimeout(notizUhr.get(ta)); notizUhr.delete(ta);
+  const w = WERKE.find(x => x.id == ta.dataset.persnotiz); if (!w || (w._p && w._p.notiz || "") === ta.value.trim()) return;
+  persAendern(w, {notiz: ta.value.trim()}).then(() => { const i = ta.closest(".persnotiz").querySelector("[role=status]"); if (i) i.textContent = t("notizGespeichert"); persInfoZeigen(); });
+}
+document.addEventListener("input", e => { const ta = e.target.closest && e.target.closest("[data-persnotiz]"); if (ta) { clearTimeout(notizUhr.get(ta)); notizUhr.set(ta, setTimeout(notizSpeichern, 400, ta)); } });
+document.addEventListener("focusout", e => { if (e.target.matches && e.target.matches("[data-persnotiz]")) notizSpeichern(e.target); });
 document.getElementById("scanerg").addEventListener("click", e => {
   const ex = e.target.closest("[data-exemplar]");
   if (ex) { const w = WERKE.find(w => w.id == ex.dataset.exemplar); neuOeffnen(ausWerk(w), [], document.getElementById("scantext").value); return; }
@@ -527,13 +949,56 @@ document.getElementById("scanerg").addEventListener("click", e => {
   karteKlick(e);
 });
 const q = document.getElementById("q");
-q.addEventListener("input", () => { state.q = q.value; render(); });
+let suchUhr = 0;
+q.addEventListener("input", () => { clearTimeout(suchUhr); suchUhr = setTimeout(() => { state.q = q.value; render(); }, 30); });
+q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
 document.getElementById("clear").onclick = () => { q.value = ""; state.q = ""; render(); q.focus(); };
-document.getElementById("ftoggle").onclick = () => document.getElementById("filters").classList.toggle("open");
-document.getElementById("reset").onclick = () => {
-  q.value = ""; state.q = ""; Object.values(state.f).forEach(s=>s.clear());
-  document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); render();
-};
+// Filter und „Mehr“ nie gleichzeitig: zusammen verdecken sie auf dem Handy die ganze Liste
+function zuklappen(feld, knopf){ document.getElementById(feld).classList.remove("open"); const b = document.getElementById(knopf); b.setAttribute("aria-expanded", false); if (knopf === "dtoggle") b.classList.remove("on"); }
+document.getElementById("ftoggle").onclick = e => { zuklappen("datenpanel", "dtoggle"); const auf = document.getElementById("filters").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", auf); if (auf && FILTERZAHL) filterZeigen(FILTERZAHL); };
+document.getElementById("reset").onclick = () => { q.value = ""; state.q = ""; state.komp = ""; Object.values(state.f).forEach(x => x.clear()); render(); };
+document.getElementById("kompchip").onclick = e => { if (e.target.closest("button")) { state.komp = ""; render(); } };
+const sortFeld = document.getElementById("sort");
+function sortZeigen(){ sortFeld.innerHTML = ["komponist", "titel", "jahr", "neu"].map(x => `<option value="${x}"${x === state.sort ? " selected" : ""}>↓ ${t("sort_" + x)}</option>`).join(""); }
+sortFeld.onchange = () => { state.sort = sortFeld.value; render(); };
+
+// --- Letzte Suche und Filter merken --------------------------------------------
+function zustandMerken(){
+  try { localStorage.setItem("zustand", JSON.stringify({q: state.q, komp: state.komp, sort: state.sort, f: Object.fromEntries(GROUPS.map(g => [g, [...state.f[g]]]))})); } catch {}
+}
+try {
+  const z = JSON.parse(localStorage.getItem("zustand") || "{}");
+  if (typeof z.q === "string") { state.q = z.q; q.value = z.q; }
+  if (typeof z.komp === "string") state.komp = z.komp;
+  if (["komponist", "titel", "jahr", "neu"].includes(z.sort)) state.sort = z.sort;
+  for (const g of GROUPS) for (const o of (z.f && z.f[g]) || []) if (o in LABELS.de[g]) state.f[g].add(o);
+} catch {}
+
+// --- Komponistenverzeichnis A–Z --------------------------------------------------
+let KOMPLISTE = null, buchstabe = "";
+function komponistenListe(){
+  if (KOMPLISTE && KOMPLISTE.von === WERKE) return KOMPLISTE;
+  const m = new Map();
+  for (const w of WERKE) { const k = m.get(w.komponist); k ? k.n++ : m.set(w.komponist, {name: w.komponist, daten: w.lebensdaten, n: 1, s: norm(w.komponist).trim()}); }
+  KOMPLISTE = [...m.values()].sort((a, b) => a.s < b.s ? -1 : a.s > b.s ? 1 : 0);
+  KOMPLISTE.von = WERKE;
+  return KOMPLISTE;
+}
+function kompZeigen(){
+  const alle = komponistenListe(), such = norm(document.getElementById("kompsuche").value).trim();
+  const bst = k => /^[a-z]/.test(k.s) ? k.s[0].toUpperCase() : "#";
+  const da = new Set(alle.map(bst));
+  if (!da.has(buchstabe)) buchstabe = [...da].sort()[0] || "";
+  document.getElementById("az").innerHTML = [..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].filter(b => da.has(b)).map(b =>
+    `<button data-b="${b}" class="${b === buchstabe && !such ? "on" : ""}" aria-pressed="${b === buchstabe && !such}">${b}</button>`).join("");
+  const l = such ? alle.filter(k => (" " + k.s).includes(" " + such)) : alle.filter(k => bst(k) === buchstabe);
+  document.getElementById("kompliste").innerHTML = l.slice(0, 600).map(k => `<button class="kzeile" data-komp="${esc(k.name)}"><span>${esc(k.name)}${k.daten ? ` <small>${esc(k.daten)}</small>` : ""}</span><span class="n" aria-label="${t("kompAnzahl", k.n)}">${k.n}</span></button>`).join("")
+    + (l.length > 600 ? `<div class="empty">${t("mehrKomp", l.length - 600)}</div>` : l.length ? "" : `<div class="empty">${t("keineTreffer")}</div>`);
+}
+document.getElementById("kbtn").onclick = () => { document.getElementById("kompsuche").value = ""; kompZeigen(); oeffne("komp"); };
+document.getElementById("kompsuche").oninput = kompZeigen;
+document.getElementById("az").onclick = e => { const b = e.target.closest("[data-b]"); if (b) { buchstabe = b.dataset.b; document.getElementById("kompsuche").value = ""; kompZeigen(); } };
+document.getElementById("kompliste").onclick = e => { const b = e.target.closest("[data-komp]"); if (!b) return; state.komp = b.dataset.komp; state.q = ""; q.value = ""; state.sort = "komponist"; sortZeigen(); history.back(); render(); };
 
 function netStatus(){
   const on = navigator.onLine;
@@ -548,21 +1013,38 @@ const idb = () => new Promise((ok, err) => {
   r.onupgradeneeded = () => r.result.createObjectStore("kv");
   r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error);
 });
-async function speicherLesen(){
+async function kvLesen(key){
   try { const db = await idb(); return await new Promise(ok => {
-    const t = db.transaction("kv").objectStore("kv").get("daten");
-    t.onsuccess = () => ok(t.result || null); t.onerror = () => ok(null); }); }
+    const a = db.transaction("kv").objectStore("kv").get(key);
+    a.onsuccess = () => ok(a.result ?? null); a.onerror = () => ok(null); }); }
   catch { return null; }
 }
+async function kvSchreiben(key, wert){
+  try { const db = await idb(); await new Promise((ok, err) => {
+    const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(wert, key);
+    tx.oncomplete = ok; tx.onerror = tx.onabort = () => err(tx.error); }); return true; }
+  catch { return false; }
+}
+// Neue Werkdaten: Die bisherigen rücken in derselben Transaktion nach „daten_vorher“. Bricht etwas ab, bleibt alles, wie es war.
 async function speicherSchreiben(eintrag){
   try { const db = await idb(); await new Promise((ok, err) => {
-    const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(eintrag, "daten");
-    tx.oncomplete = ok; tx.onerror = () => err(tx.error); }); return true; }
+    const tx = db.transaction("kv", "readwrite"), st = tx.objectStore("kv"), alt = st.get("daten");
+    alt.onsuccess = () => { if (alt.result) st.put(alt.result, "daten_vorher"); st.put(eintrag, "daten"); };
+    tx.oncomplete = ok; tx.onerror = tx.onabort = () => err(tx.error); }); return true; }
   catch { return false; }
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
 
-const gueltig = d => d && Array.isArray(d.werke) && typeof d.stand === "string";
+// Prüft Werkdaten, bevor sie irgendetwas ersetzen. → Fehlertext oder null
+function mangel(d){
+  if (!d || typeof d !== "object" || !Array.isArray(d.werke) || typeof d.stand !== "string") return t("g_form");
+  if (!d.werke.length) return t("g_leer");
+  if (typeof d.anzahl === "number" && d.anzahl !== d.werke.length) return t("g_anzahl");
+  const i = d.werke.findIndex(w => !w || typeof w !== "object" || w.id === undefined || typeof w.titel !== "string" || !["string", "undefined"].includes(typeof w.komponist)
+    || (w.quellen !== undefined && !Array.isArray(w.quellen)) || (w.teile !== undefined && !Array.isArray(w.teile)));
+  return i >= 0 ? t("g_werk", i + 1) : null;
+}
+const gueltig = d => !mangel(d);
 let aktuell = null;   // {daten, herkunft, geladen}
 
 function zeigen(eintrag){
@@ -587,7 +1069,9 @@ function leerZeigen(){
 function heute(){ const d = new Date(); return d.toLocaleDateString(LOCALE[LANG]) + " " + d.toLocaleTimeString(LOCALE[LANG], {hour:"2-digit", minute:"2-digit"}); }
 
 async function start(){
-  const gespeichert = await speicherLesen();
+  PERS = await kvLesen("persoenlich") || {};
+  let gespeichert = await kvLesen("daten");
+  if (!gueltig(gespeichert?.daten)) gespeichert = await kvLesen("daten_vorher");
   if (gueltig(gespeichert?.daten)) zeigen(gespeichert);
 
   // Server-Fassung (falls die App mit data.json gehostet wird). Nur übernehmen, wenn neuer.
@@ -610,35 +1094,71 @@ async function start(){
 }
 
 // --- Import aus Datei (z. B. iCloud Drive) -----------------------------------
-document.getElementById("dtoggle").onclick = () => {
-  document.getElementById("datenpanel").classList.toggle("open");
-  document.getElementById("dtoggle").classList.toggle("on");
+const datenpanel = document.getElementById("datenpanel");
+document.getElementById("dtoggle").onclick = async e => {
+  zuklappen("filters", "ftoggle");
+  const auf = datenpanel.classList.toggle("open"), b = e.currentTarget;
+  b.classList.toggle("on", auf); b.setAttribute("aria-expanded", auf);
+  if (auf) { persInfoZeigen(); document.getElementById("vorher").hidden = !gueltig((await kvLesen("daten_vorher"))?.daten); }
 };
-document.getElementById("laden").onclick = () => document.getElementById("datei").click();
+document.getElementById("laden").onclick = document.getElementById("sicherungladen").onclick = () => document.getElementById("datei").click();
 document.getElementById("datei").onchange = async e => {
   const f = e.target.files[0]; e.target.value = "";
-  const m = document.getElementById("meldung");
-  if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (!gueltig(d)) throw new Error("form");
-    const eintrag = {daten: d, herkunft: "datei", geladen: heute()};
-    const ok = await speicherSchreiben(eintrag);
-    zeigen(eintrag);
-    m.textContent = t(ok ? "geladenOk" : "geladenNichtGespeichert", d.werke.length);
-  } catch {
-    m.textContent = t("ungueltigeDatei", f.name);
+  if (f) document.getElementById("meldung").textContent = await dateiEinlesen(f);
+};
+async function dateiEinlesen(f){
+  let d;
+  try { d = JSON.parse((await f.text()).replace(/^\ufeff/, "")); } catch { return t("fehlerhaft", t("g_json")); }
+  if (d && d.typ === "harmonium-sicherung") return sicherungEinlesen(d);
+  const fehler = mangel(d);
+  if (fehler) return t("fehlerhaft", fehler);
+  if (aktuell) {
+    const alt = aktuell.daten;
+    if (d.stand < alt.stand && !confirm(t("aelter", d.stand, alt.stand))) return t("abgebrochen");
+    if (d.werke.length < alt.werke.length * 0.8 && !confirm(t("vielWeniger", d.werke.length, alt.werke.length))) return t("abgebrochen");
   }
+  const eintrag = {daten: d, herkunft: "datei", geladen: heute()};
+  const ok = await speicherSchreiben(eintrag);
+  if (!ok && aktuell) return t("nichtGespeichert") + " " + t("abgebrochen");
+  zeigen(eintrag);
+  document.getElementById("vorher").hidden = !ok || !await kvLesen("daten_vorher");
+  return t(ok ? "geladenOk" : "geladenNichtGespeichert", d.werke.length);
+}
+document.getElementById("vorher").onclick = async () => {
+  const alt = await kvLesen("daten_vorher");
+  if (gueltig(alt?.daten) && await speicherSchreiben(alt)) { zeigen(alt); document.getElementById("meldung").textContent = t("zurueckgeholt"); }
 };
 
+// --- Sicherung von Favoriten, Notizen und Vormerkungen ------------------------------
+function persInfoZeigen(){
+  const p = Object.values(PERS);
+  document.getElementById("persinfo").textContent = t("persInfo", p.filter(x => x.fav).length, p.filter(x => x.notiz).length, OHNE_WERK);
+}
+document.getElementById("sichern").onclick = async () => teilen(`harmonium-sicherung-${new Date().toISOString().slice(0, 10)}.json`, "application/json",
+  JSON.stringify({typ: "harmonium-sicherung", version: 1, erstellt: new Date().toISOString(), persoenlich: PERS, vormerkungen: await vormLesen()}, null, 1));
+// Zusammenführen statt Ersetzen: je Werk gilt der zuletzt geänderte Eintrag, gelöscht wird nichts
+async function sicherungEinlesen(d){
+  if (typeof d.persoenlich !== "object" || !d.persoenlich || !Array.isArray(d.vormerkungen)) return t("fehlerhaft", t("g_json"));
+  let n = 0, v = 0;
+  const neu = {...PERS};
+  for (const [k, p] of Object.entries(d.persoenlich)) if (p && typeof p === "object" && (!neu[k] || String(p.geaendert || "") > String(neu[k].geaendert || ""))) { neu[k] = p; n++; }
+  const da = await vormLesen(), ids = new Set(da.map(x => x.id)), dazu = d.vormerkungen.filter(x => x && x.id && !ids.has(x.id));
+  if (!await kvSchreiben("persoenlich", neu)) return t("nichtGespeichert");
+  PERS = neu; persZuordnen();
+  if (dazu.length) { await vormSchreiben([...da, ...dazu]); v = dazu.length; }
+  if (aktuell) render(); persInfoZeigen();
+  return t("sicherungOk", n, v);
+}
+
 // --- Ansichten mit Zurück (Browser-Verlauf, damit auch die Zurück-Geste funktioniert) ---
-const ANSICHTEN = ["scan", "neu", "vorm"];
+const ANSICHTEN = ["scan", "komp", "neu", "vorm"];
 function ansicht(name){
   ANSICHTEN.forEach(a => document.getElementById("v-" + a).classList.toggle("offen", a === name));
   document.body.classList.toggle("overlay", !!name);
+  document.querySelector("header").inert = document.getElementById("list").inert = !!name;   // VoiceOver bleibt in der Ansicht
 }
 function oeffne(name){ history.pushState({ansicht: name}, ""); ansicht(name); document.getElementById("v-" + name).scrollTop = 0; }
-addEventListener("popstate", e => ansicht(e.state && e.state.ansicht || null));
+addEventListener("popstate", e => { const a = e.state && e.state.ansicht || null; ansicht(a); if (a === "vorm") vormZeigen(); });
 document.addEventListener("click", e => { if (e.target.closest("[data-zurueck]")) history.back(); });
 if (history.state && history.state.ansicht) history.replaceState(null, "");   // nach Neuladen in der Liste beginnen
 
@@ -796,9 +1316,10 @@ const felder = () => [
   ["komponist", t("e_komponist")], ["titel", t("e_titel")], ["opus", "Opus"],
   ["fassung", t("f_fassung"), LABEL.fassung], ["bearbeiter", t("f_bearbeiter")],
   ["instrument", t("f_instrument"), LABEL.instrument], ["rolle", t("gruppe_rolle"), LABEL.rolle],
-  ["besetzung", t("f_besetzung")], ["verlag", t("e_verlag")], ["ort", t("e_ort")], ["jahr", t("f_jahr")], ["plattennummer", t("e_platte")],
+  ["besetzung", t("f_besetzung")], ["originalbesetzung", t("e_original")], ["harmoniumtyp", t("f_harmoniumtyp")], ["verlag", t("e_verlag")], ["ort", t("e_ort")], ["jahr", t("f_jahr")], ["plattennummer", t("e_platte")],
   ["exemplar", t("e_exemplar"), LABEL.exemplar],
-  ["standort", t("e_standort")], ["notiz", t("f_notiz"), "lang"]
+  ["standort", t("e_standort")], ["signatur", t("e_signatur")], ["url", t("e_url")], ["kosten", t("e_kosten"), LABEL.kosten],
+  ["umfang", t("e_umfang"), LABEL.umfang], ["enthaltene_teile", t("e_teile")], ["notiz", t("f_notiz"), "lang"]
 ];
 let bearbeitet = null;   // id der Vormerkung, die gerade bearbeitet wird
 function neuOeffnen(werte, auto, text, id = null){
@@ -826,6 +1347,9 @@ function neuOeffnen(werte, auto, text, id = null){
   form.dataset.werkId = werte.werk_id || "";
   form.dataset.text = text || "";
   form.addEventListener("input", e => e.target.closest(".feld")?.classList.remove("auto"));
+  let uhr = 0;                                  // Entwurf sichern, falls die App mitten im Ausfüllen beendet wird
+  form.addEventListener("input", () => { clearTimeout(uhr); uhr = setTimeout(() => { if (form.isConnected && !form.dataset.fertig) kvSchreiben("entwurf",
+    {werte: {...Object.fromEntries(new FormData(form).entries()), werk_id: form.dataset.werkId}, text: form.dataset.text, id}); }, 500); });
   form.addEventListener("change", e => e.target.closest(".feld")?.classList.remove("auto"));
   const ag = document.getElementById("allesgeprueft");
   if (ag) ag.onclick = () => form.querySelectorAll(".feld.auto").forEach(x => x.classList.remove("auto"));
@@ -840,6 +1364,7 @@ function neuOeffnen(werte, auto, text, id = null){
       ungeprueft: [...form.querySelectorAll(".feld.auto [name]")].map(x => x.name),
       erfasst: (alt && alt.erfasst) || new Date().toISOString().slice(0, 16).replace("T", " ")};
     await vormSchreiben(alt ? liste.map(x => x.id === id ? eintrag : x) : [...liste, eintrag]);
+    form.dataset.fertig = "1"; clearTimeout(uhr); await kvSchreiben("entwurf", null);
     history.back();
     meldung(t(alt ? "geaendert" : "vorgemerkt"));
   };
@@ -847,7 +1372,7 @@ function neuOeffnen(werte, auto, text, id = null){
 }
 function meldung(t){
   const m = document.createElement("div");
-  m.textContent = t;
+  m.textContent = t; m.setAttribute("role", "status");
   m.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:30;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;text-align:center";
   document.body.appendChild(m); setTimeout(() => m.remove(), 3500);
 }
@@ -867,16 +1392,19 @@ async function vormSchreiben(liste){
   if (document.getElementById("v-vorm").classList.contains("offen")) vormZeigen();
 }
 const CSV_SPALTEN = ["erfasst","werk_id","komponist","titel","opus","fassung","bearbeiter","instrument","rolle","besetzung",
-  "verlag","ort","jahr","plattennummer","exemplar","standort","notiz","ungeprueft","erkannter_text"];
+  "verlag","ort","jahr","plattennummer","exemplar","standort","notiz","ungeprueft","erkannter_text",
+  "originalbesetzung","harmoniumtyp","signatur","url","kosten","umfang","enthaltene_teile"];   // neue Spalten nur hinten anfügen
 function alsCsv(liste){
   const zelle = v => { v = Array.isArray(v) ? v.join(",") : String(v ?? ""); return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   return "﻿" + [CSV_SPALTEN.join(";"), ...liste.map(r => CSV_SPALTEN.map(k => zelle(r[k])).join(";"))].join("\r\n");
 }
 async function vormZeigen(){
   const liste = await vormLesen();
-  const box = document.getElementById("vorminhalt");
-  if (!liste.length) { box.innerHTML = `<div class="empty">${t("nichtsVorgemerkt")}</div>`; return; }
-  box.innerHTML = `<div class="sub">${t("vormInfo", liste.length)}</div>
+  const box = document.getElementById("vorminhalt"), entwurf = await kvLesen("entwurf");
+  const kopf = `<div class="row"><button class="btn" data-neu>${t("neuTitel")}</button></div>` + (entwurf ? `<div class="vm"><div class="title">${t("entwurf")}: ${esc(entwurf.werte.titel || entwurf.werte.komponist || t("ohneTitel"))}</div>
+    <div class="row"><button class="btn on" data-entwurf="1">${t("entwurfWeiter")}</button><button class="btn" data-entwurf="0">${t("entwurfWeg")}</button></div></div>` : "");
+  if (!liste.length) { box.innerHTML = kopf + `<div class="empty">${t("nichtsVorgemerkt")}</div>`; return; }
+  box.innerHTML = kopf + `<div class="sub">${t("vormInfo", liste.length)}</div>
     <div class="row"><button class="btn on" id="vormexport">${t("csvExport")}</button><button class="btn" id="vormalleweg">${t("alleLoeschen")}</button></div>`
     + liste.slice().reverse().map(x => `<div class="vm">
       <div class="treffer-info">${esc(x.komponist || t("komponistUnbekannt"))} · ${esc(x.erfasst)}${x.werk_id ? " · " + t("exemplarZu", esc(x.werk_id)) : ""}</div>
@@ -886,21 +1414,25 @@ async function vormZeigen(){
 }
 document.getElementById("vorminhalt").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.neu !== undefined) return neuOeffnen({}, []);
+  if (b.dataset.entwurf === "1") { const x = await kvLesen("entwurf"); return neuOeffnen(x.werte, [], x.text, x.id || null); }
+  if (b.dataset.entwurf === "0") { await kvSchreiben("entwurf", null); return vormZeigen(); }
   const liste = await vormLesen();
   if (b.id === "vormexport") return exportieren(liste);
   if (b.id === "vormalleweg") { if (confirm(t("confirmAlle", liste.length))) await vormSchreiben([]); return; }
   if (b.dataset.vweg) { if (confirm(t("confirmEins"))) await vormSchreiben(liste.filter(x => x.id != b.dataset.vweg)); return; }
   if (b.dataset.vbearb) { const x = liste.find(x => x.id == b.dataset.vbearb); neuOeffnen(x, x.ungeprueft || [], x.erkannter_text, x.id); }
 });
-async function exportieren(liste){
-  const name = `vormerkungen-${new Date().toISOString().slice(0, 10)}.csv`;
-  const datei = new File([alsCsv(liste)], name, {type: "text/csv"});
+const exportieren = liste => teilen(`vormerkungen-${new Date().toISOString().slice(0, 10)}.csv`, "text/csv", alsCsv(liste));
+async function teilen(name, art, inhalt){
+  const datei = new File([inhalt], name, {type: art});
   if (navigator.canShare && navigator.canShare({files: [datei]})) {
     try { await navigator.share({files: [datei], title: name}); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+document.getElementById("neubtn").onclick = () => neuOeffnen({}, []);
 document.getElementById("vormbtn").onclick = () => { vormZeigen(); oeffne("vorm"); };
 vormLesen().then(l => document.getElementById("vormzahl").textContent = l.length);
 
@@ -919,17 +1451,20 @@ function spracheSetzen(l){
   LANG = l; LABEL = LABELS[l];
   try { localStorage.setItem("sprache", l); } catch {}
   statischUebersetzen(); netStatus();
-  if (aktuell) { standZeigen(); datenstandZeigen(); buildFilters(); render(); }
+  if (aktuell) { standZeigen(); datenstandZeigen(); sortZeigen(); render(false); }
   else if (!document.querySelector("#list .work")) leerZeigen();
   if (document.getElementById("scanerg").innerHTML) scanSuchen();
   if (document.getElementById("v-vorm").classList.contains("offen")) vormZeigen();
 }
 document.getElementById("sprache").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) spracheSetzen(b.dataset.lang); });
-statischUebersetzen(); netStatus();
+statischUebersetzen(); netStatus(); sortZeigen();
+document.getElementById("appversion").textContent = "App " + APP_VERSION + " ·";
 
 start();
 
 if ("serviceWorker" in navigator) {
+  const hatte = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hatte) meldung(t("neueVersion")); });
   try { navigator.serviceWorker.register("sw.js").catch(()=>{}); } catch(e) {}
 }
 </script>

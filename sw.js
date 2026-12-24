@@ -1,12 +1,12 @@
 // Service Worker: macht die App offline nutzbar.
 // Bei Änderungen an index.html o. Ä. VERSION erhöhen, damit iPhones die neue Fassung laden.
-const VERSION = "v11";
+const VERSION = "v12";
 const SHELL = `harmonium-shell-${VERSION}`;
 const DATA = "harmonium-data";
 const DATEIEN = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(DATEIEN.map(d => new Request(d, {cache: "reload"})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
