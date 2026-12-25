@@ -133,7 +133,7 @@ textarea:focus,.feld input:focus,.feld select:focus{outline:none;border-color:va
 .hinweisbox{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:0.8125rem;margin:8px 0}
 
 /* Tippflächen mindestens 44 px */
-.btn,.chip,.zur,.sort select{min-height:44px}
+.btn,.chip,.zur,.sort button{min-height:44px}
 .btn{padding:8px 14px}.chip{padding:8px 13px}
 .sprache{position:static;display:inline-flex;margin:10px 0 4px}
 .sprache button{min-width:52px;min-height:44px}
@@ -147,8 +147,11 @@ h1 small{margin:0;font-size:.75rem}
 @media (max-height:500px){header{position:static}}
 .zeile2{display:flex;align-items:center;gap:8px;margin-top:6px}
 .zeile2 .count{color:var(--muted);font-size:.8125rem;margin-right:auto}
-.sort{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.8125rem}
-.sort select{font:inherit;font-size:.875rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 12px}
+.sort{display:flex;flex:1 1 100%;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 2px}
+.zeile2{flex-wrap:wrap}
+.sort button{flex:1 1 auto;font:inherit;font-size:.875rem;color:var(--ink);background:none;border:0;border-radius:999px;padding:0 8px;white-space:nowrap;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.sort button.on{background:var(--chip);font-weight:600}
+.chip.weg.on{background:var(--warn-soft);color:var(--warn);text-decoration:line-through}.chip.weg.on .n{text-decoration:none}
 #aehnlich{color:var(--warn);font-size:.8125rem}#aehnlich:empty,#kompchip:empty{display:none}
 #kompchip{margin-top:6px}
 .chip .n{opacity:.7;font-size:.8125rem;margin-left:2px}.chip.null{opacity:.5}
@@ -192,7 +195,7 @@ dd,.title{overflow-wrap:anywhere;white-space:pre-line}
   <div class="zeile2">
     <span class="count" id="count" role="status" aria-live="polite"></span>
     <button class="btn" id="reset" hidden data-i18n="zuruecksetzen">Zurücksetzen</button>
-    <label class="sort"><select id="sort" data-i18n-aria="sortieren" aria-label="Sortieren"></select></label>
+    <div class="sort" id="sort" role="group" data-i18n-aria="sortieren" aria-label="Sortieren"></div>
   </div>
   <div id="aehnlich" role="status"></div>
   <div id="filters"></div>
@@ -248,7 +251,7 @@ dd,.title{overflow-wrap:anywhere;white-space:pre-line}
 <script>
 // --- Sprachen (DE/EN/FR) -----------------------------------------------------
 // Übersetzt wird die Bedienoberfläche; Werkdaten (Titel, Notizen, Quellen) bleiben wie erfasst.
-const APP_VERSION = "v12";     // wie VERSION in sw.js
+const APP_VERSION = "v13";     // wie VERSION in sw.js
 const SPRACHEN = ["de", "en", "fr"];
 const LOCALE = {de: "de-DE", en: "en-GB", fr: "fr-FR"};
 let LANG = (() => {
@@ -305,8 +308,11 @@ const GROUPS = ["eigene", "zugang", "instrument", "rolle", "fassung", "umfang", 
 const TEXTE = {
   de: {
     appTitel: "Harmonium-Werkverzeichnis",
-    gruppe_eigene: "Eigene", komponisten: "Komponisten", sortieren: "Sortieren", ohneJahr: "ohne Jahr",
-    sort_komponist: "Komponist", sort_titel: "Titel", sort_jahr: "Jahr", sort_neu: "zuletzt erfasst",
+    gruppe_eigene: "Eigene", komponisten: "Komponisten", sortieren: "Sortieren: einmal tippen aufsteigend, doppelt tippen absteigend", ohneJahr: "ohne Jahr",
+    sort_komponist: "Komponist", sort_titel: "Titel", sort_jahr: "Jahr", sort_neu: "Neu",
+    auf: "aufsteigend", ab: "absteigend", ungefaehrJahr: "Jahr nur ungefähr bekannt", spaetestens: j => `spätestens ${j}`, gruppe_aus: "Ausblenden", ausgeblendet: n => ` · ${n} ausgeblendet`,
+    sammlungen: "Sammlungen verschiedener Komponisten", anonym: "Anonym / Volksgut", tagHrsg: "Hrsg./Bearb.", f_hrsg: "Herausgeber/Bearbeiter",
+    aus_komponist: "ohne Komponist", aus_sammlung: "Sammlungen", aus_jahr: "ohne Jahr", aus_ungefaehr: "Jahr nur ungefähr", aus_leben: "Komponist ohne Lebensdaten", aus_besetzung: "ohne Besetzungsangabe", aus_nachweis: "nur nachgewiesen", aus_pruefen: "Angaben zu prüfen", aus_schrift: "Bücher und Kataloge",
     kompSuche: "Komponist suchen …", kompWeg: k => `Auswahl ${k} aufheben`, kompAnzahl: n => `${n} Werke`, mehrKomp: n => `… und ${n} weitere. Bitte Namen eingeben.`,
     aehnlich: x => `Keine genauen Treffer. Ähnliche Schreibweise: ${x}`,
     tippSuche: "Weniger Wörter probieren oder nur den Nachnamen. Akzente und Umlaute sind egal.", tippFilter: "Mit den gewählten Filtern passt kein Werk.", filterWeg: "Filter aufheben",
@@ -368,8 +374,11 @@ const TEXTE = {
   },
   en: {
     appTitel: "Harmonium Catalogue of Works",
-    gruppe_eigene: "Mine", komponisten: "Composers", sortieren: "Sort", ohneJahr: "no year",
-    sort_komponist: "Composer", sort_titel: "Title", sort_jahr: "Year", sort_neu: "latest added",
+    gruppe_eigene: "Mine", komponisten: "Composers", sortieren: "Sort: tap once for ascending, twice for descending", ohneJahr: "no year",
+    sort_komponist: "Composer", sort_titel: "Title", sort_jahr: "Year", sort_neu: "New",
+    auf: "ascending", ab: "descending", ungefaehrJahr: "year only approximate", spaetestens: j => `by ${j}`, gruppe_aus: "Hide", ausgeblendet: n => ` · ${n} hidden`,
+    sammlungen: "Collections by various composers", anonym: "Anonymous / traditional", tagHrsg: "ed./arr.", f_hrsg: "Editor/arranger",
+    aus_komponist: "no composer", aus_sammlung: "collections", aus_jahr: "no year", aus_ungefaehr: "approximate year only", aus_leben: "composer without dates", aus_besetzung: "no scoring given", aus_nachweis: "documented only", aus_pruefen: "details to check", aus_schrift: "books and catalogues",
     kompSuche: "Find composer …", kompWeg: k => `Remove selection ${k}`, kompAnzahl: n => `${n} works`, mehrKomp: n => `… and ${n} more. Please type a name.`,
     aehnlich: x => `No exact matches. Similar spelling: ${x}`,
     tippSuche: "Try fewer words or just the surname. Accents and umlauts do not matter.", tippFilter: "No work matches the selected filters.", filterWeg: "Clear filters",
@@ -431,8 +440,11 @@ const TEXTE = {
   },
   fr: {
     appTitel: "Catalogue des œuvres pour harmonium",
-    gruppe_eigene: "Personnel", komponisten: "Compositeurs", sortieren: "Trier", ohneJahr: "sans date",
-    sort_komponist: "Compositeur", sort_titel: "Titre", sort_jahr: "Année", sort_neu: "derniers ajouts",
+    gruppe_eigene: "Personnel", komponisten: "Compositeurs", sortieren: "Trier : un appui croissant, deux appuis décroissant", ohneJahr: "sans date",
+    sort_komponist: "Compositeur", sort_titel: "Titre", sort_jahr: "Année", sort_neu: "Récents",
+    auf: "croissant", ab: "décroissant", ungefaehrJahr: "date approximative", spaetestens: j => `au plus tard ${j}`, gruppe_aus: "Masquer", ausgeblendet: n => ` · ${n} masquées`,
+    sammlungen: "Recueils de divers compositeurs", anonym: "Anonyme / traditionnel", tagHrsg: "éd./arr.", f_hrsg: "Éditeur/arrangeur",
+    aus_komponist: "sans compositeur", aus_sammlung: "recueils", aus_jahr: "sans date", aus_ungefaehr: "date approximative", aus_leben: "compositeur sans dates", aus_besetzung: "sans effectif", aus_nachweis: "seulement attesté", aus_pruefen: "données à vérifier", aus_schrift: "livres et catalogues",
     kompSuche: "Chercher un compositeur …", kompWeg: k => `Retirer la sélection ${k}`, kompAnzahl: n => `${n} œuvres`, mehrKomp: n => `… et ${n} autres. Veuillez saisir un nom.`,
     aehnlich: x => `Aucun résultat exact. Orthographe proche : ${x}`,
     tippSuche: "Essayez moins de mots ou seulement le nom de famille. Les accents n’ont pas d’importance.", tippFilter: "Aucune œuvre ne correspond aux filtres choisis.", filterWeg: "Effacer les filtres",
@@ -499,7 +511,13 @@ function t(key, ...args){
 }
 
 const EIGENE = ["favorit", "notiz"];
-const state = {q:"", komp:"", sort:"komponist", f:Object.fromEntries(GROUPS.map(g => [g, new Set()]))};
+// Merkmale, die sich ausblenden lassen: ein Bit je Merkmal in w._a
+const AUS = {komponist: w => !w.komponist || w.komponist === "Anonym", sammlung: w => w.komponist === "Verschiedene", jahr: w => w._j === null, ungefaehr: w => !!w._j && w._j.ca,
+  leben: w => !w.lebensdaten && !NAMENLOS.has(w.komponist), besetzung: w => !w.besetzung, nachweis: w => w._k.has("nachweis"), pruefen: w => !!w.zu_pruefen, schrift: w => w.gattung === "Schrift"};
+const NAMENLOS = new Set(["", "Anonym", "Verschiedene"]), SORTEN = ["komponist", "titel", "jahr", "neu"];
+const AUSF = Object.values(AUS);
+function ausVon(w){ let m = 0; for (let n = 0; n < AUSF.length; n++) if (AUSF[n](w)) m |= 1 << n; return m; }
+const state = {q:"", komp:"", sort:"komponist", ab:false, aus:new Set(), f:Object.fromEntries(GROUPS.map(g => [g, new Set()]))};
 let WERKE = [];
 
 // Vereinheitlicht Schreibweisen: Groß/klein, Akzente, ä = ae = a, ø = oe = o, ß = ss
@@ -562,7 +580,7 @@ function persZuordnen(){
     if (!ziel) {          // Schreibweise in der Datenbank geändert: über Nachname, Titel und Opus wiederfinden
       const nn = norm((p.komponist||"").split(",")[0]).trim(), ti = norm(p.titel).trim(), op = norm(p.opus).trim();
       const passend = [...nach].filter(([, l]) => norm(l[0].titel).trim() === ti && norm(l[0].opus).trim() === op
-        && norm(l[0].komponist.split(",")[0]).trim() === nn);
+        && (NAMENLOS.has(p.komponist || "") || norm(l[0].komponist.split(",")[0]).trim() === nn));
       if (passend.length === 1 && !PERS[passend[0][0]]) { [key, ziel] = passend[0]; verschoben = true; }
     }
     neu[key] = p;
@@ -633,7 +651,8 @@ function aehnliche(wort){
 
 function prepare(d){
   IDX = null; VOKABELN = null; indexBis = 0; LAUF++;
-  WERKE = d.werke.map((w, i) => { const x = {...w, komponist: w.komponist || "", _i: i, _k: zugangVon(w), _u: umfangVon(w)}; x._m = maskeVon(x); return x; });
+  WERKE = d.werke.map((w, i) => { const x = {...w, komponist: w.komponist || "", _i: i, _k: zugangVon(w), _u: umfangVon(w), _j: jahrVon(w)};
+    x._m = maskeVon(x); x._a = ausVon(x); return x; });
   persZuordnen();
   if (state.komp && !WERKE.some(w => w.komponist === state.komp)) state.komp = "";
   standZeigen(); render();
@@ -684,16 +703,28 @@ function suchen(){
   }
   // Filter: Ein Werk zählt bei einer Möglichkeit mit, wenn alle anderen Gruppen passen
   const wahl = GROUPS.map(g => [...state.f[g]].reduce((m, o) => m | BIT[g][o], 0));
-  const zahl = new Int32Array(32), treffer = [];
+  const zahl = new Int32Array(32), treffer = [], auszahl = new Int32Array(32), aus = Object.keys(AUS).reduce((m, k, n) => state.aus.has(k) ? m | 1 << n : m, 0);
+  let versteckt = 0;
   const zaehle = bits => { while (bits) { const b = 31 - Math.clz32(bits); zahl[b]++; bits &= ~(1 << b); } };
   for (const w of basis){
     let fehlt = -1, n = 0;
     for (let g = 0; g < GROUPS.length && n < 2; g++) if (wahl[g] && !(w._m & wahl[g])) { n++; fehlt = g; }
+    if (!n) for (let a = w._a; a; a &= a - 1) auszahl[31 - Math.clz32(a & -a)]++;
+    if (w._a & aus) { if (!n) versteckt++; continue; }
     if (!n) { treffer.push(w); zaehle(w._m); } else if (n === 1) zaehle(w._m & GRUPPENBITS[GROUPS[fehlt]]);
   }
-  return {treffer, ganz, woerter: SUCHE.aehnlich || woerter, zahl};
+  return {treffer, ganz, woerter: SUCHE.aehnlich || woerter, zahl, auszahl, versteckt};
 }
-const jahrVon = w => { const m = /1[5-9]\d\d|20\d\d/.exec([w.jahr, ...(w.quellen||[]).map(q => q.ausgabe)].join(" ")); return m ? +m[0] : 9999; };
+// Jahr zum Sortieren: w.j aus dem Export ([Jahr] oder [von, bis]); ältere Datendateien haben nur w.jahr. Plattennummern sind keine Jahre.
+function jahrVon(w){
+  let z = w.j;
+  if (!z) { const m = /1[5-9]\d\d|20\d\d/.exec(w.jahr || ""); if (m) z = [+m[0]]; }
+  if (!z) return null;
+  const von = z[0], bis = z.length > 1 ? z[1] : z[0];
+  return {von, bis, ca: von !== bis, weit: von === null || bis - von > 10};       // weit: keinem Jahrzehnt zuzuordnen
+}
+const jahrText = w => !w._j ? "" : !w._j.ca ? String(w._j.von) : w._j.von === null ? t("spaetestens", w._j.bis) : `ca. ${w._j.von}–${w._j.bis}`;
+const kompText = k => k === "" ? t("komponistUnbekannt") : k === "Verschiedene" ? t("sammlungen") : k === "Anonym" ? t("anonym") : k;
 function ordnen({treffer, ganz, woerter}){
   const zeilen = [];
   if (state.sort === "komponist"){
@@ -712,16 +743,27 @@ function ordnen({treffer, ganz, woerter}){
         for (const w of g.l) treffer.push(w);
       }
     }
-    let letzter = null;
-    for (const w of treffer) { if (w.komponist !== letzter) { zeilen.push({kopf: w.komponist, daten: w.lebensdaten}); letzter = w.komponist; } zeilen.push(w); }
+    const gruppen = [], ohne = [];                 // Bereiche [von, bis) je Komponist; Werke ohne genannten Komponisten immer am Ende
+    for (let i = 0, n = treffer.length; i < n;) {
+      const a = treffer[i], k = a.komponist, d = a.lebensdaten; let e = i + 1;
+      while (e < n && treffer[e].komponist === k && treffer[e].lebensdaten === d) e++;
+      (!woerter.length && NAMENLOS.has(k) ? ohne : gruppen).push(i, e); i = e;
+    }
+    const zeigen = (g, i) => { const w = treffer[g[i]]; zeilen.push({kopf: w.komponist, daten: w.lebensdaten}); for (let x = g[i]; x < g[i + 1]; x++) zeilen.push(treffer[x]); };
+    if (state.ab) for (let i = gruppen.length - 2; i >= 0; i -= 2) zeigen(gruppen, i); else for (let i = 0; i < gruppen.length; i += 2) zeigen(gruppen, i);
+    for (const k of ["Verschiedene", "Anonym", ""]) for (let i = 0; i < ohne.length; i += 2) if (treffer[ohne[i]].komponist === k) zeigen(ohne, i);
     return zeilen;
   }
   if (state.sort === "titel") { indexFertig(); treffer.sort((a, b) => a._t1 < b._t1 ? -1 : a._t1 > b._t1 ? 1 : a._i - b._i); }
-  else if (state.sort === "jahr") { treffer.forEach(w => w._j ??= jahrVon(w)); treffer.sort((a, b) => a._j - b._j || a._i - b._i); }
-  else treffer.sort((a, b) => b.id - a.id);
+  else if (state.sort === "jahr") {               // erst genaue Jahre, dann ungefähre, zuletzt ohne Jahr – in beiden Richtungen
+    const rang = w => !w._j ? 2 : w._j.weit ? 1 : 0, vz = state.ab ? -1 : 1;
+    treffer.sort((a, b) => { const x = rang(a), y = rang(b); return x - y || (x === 2 ? 0 : vz * (x ? a._j.bis - b._j.bis || (a._j.von || 0) - (b._j.von || 0) : a._j.von - b._j.von)) || a._i - b._i; });
+  }
+  else treffer.sort((a, b) => state.ab ? a.id - b.id : b.id - a.id);
+  if (state.ab && state.sort === "titel") treffer.reverse();
   let letzter = null;
   for (const w of treffer){
-    const kopf = state.sort === "titel" ? (/[a-z]/.exec(w._t1[1]) || ["0–9"])[0].toUpperCase() : state.sort === "jahr" ? (w._j === 9999 ? t("ohneJahr") : Math.floor(w._j / 10) * 10 + "–" + (Math.floor(w._j / 10) * 10 + 9)) : null;
+    const kopf = state.sort === "titel" ? (/[a-z]/.exec(w._t1[1]) || ["0–9"])[0].toUpperCase() : state.sort === "jahr" ? (!w._j ? t("ohneJahr") : w._j.weit ? t("ungefaehrJahr") : Math.floor(w._j.von / 10) * 10 + "–" + (Math.floor(w._j.von / 10) * 10 + 9)) : null;
     if (kopf !== letzter) { zeilen.push({kopf}); letzter = kopf; }
     zeilen.push(w);
   }
@@ -796,13 +838,13 @@ addEventListener("scroll", () => { if (!scrollBild) scrollBild = requestAnimatio
 addEventListener("resize", () => liste.zeichnen());
 
 const zeile = z => z.kopf !== undefined
-  ? (z.kopf === null ? "" : `<h2 class="composer">${state.sort === "komponist" ? markiert(z.kopf) || t("komponistUnbekannt") : esc(z.kopf)}${z.daten ? `<span>${esc(z.daten)}</span>` : ""}</h2>`)
+  ? (z.kopf === null ? "" : `<h2 class="composer">${state.sort === "komponist" ? NAMENLOS.has(z.kopf) ? kompText(z.kopf) : markiert(z.kopf) : esc(z.kopf)}${z.daten ? `<span>${esc(z.daten)}</span>` : ""}</h2>`)
   : karte(z);
 
 function render(nachOben = true){
   const erg = suchen(), zeilen = ordnen(erg);
-  const nf = Object.values(state.f).reduce((a, s) => a + s.size, 0);
-  document.getElementById("count").textContent = t("anzahl", erg.treffer.length, WERKE.length);
+  const nf = Object.values(state.f).reduce((a, s) => a + s.size, 0) + state.aus.size;
+  document.getElementById("count").textContent = t("anzahl", erg.treffer.length, WERKE.length) + (erg.versteckt ? t("ausgeblendet", erg.versteckt) : "");
   const ft = document.getElementById("ftoggle");
   ft.textContent = nf ? `${t("filter")} (${nf})` : t("filter");
   ft.classList.toggle("on", nf > 0);
@@ -810,7 +852,7 @@ function render(nachOben = true){
   document.getElementById("clear").style.display = state.q ? "block" : "none";
   document.getElementById("kompchip").innerHTML = state.komp ? `<button class="chip on" id="kompweg" aria-label="${esc(t("kompWeg", state.komp))}">${esc(state.komp)} ×</button>` : "";
   document.getElementById("aehnlich").textContent = SUCHE.aehnlich ? t("aehnlich", SUCHE.aehnlich.slice(0, 5).join(", ")) : "";
-  filterZeigen(erg.zahl);
+  filterZeigen(erg.zahl, erg.auszahl);
   if (nachOben && scrollY > 0) scrollTo(0, 0);
   if (!erg.treffer.length) {
     liste.leeren(`<div class="empty"><b>${t("keineTreffer")}</b><br>${esc(t(nf || state.komp ? "tippFilter" : "tippSuche"))}<br><br>
@@ -821,16 +863,23 @@ function render(nachOben = true){
 
 // Filterknöpfe mit Trefferzahl
 let FILTERZAHL = null;
-function filterZeigen(zahl){
-  FILTERZAHL = zahl;
+function filterZeigen(zahl, auszahl){
+  FILTERZAHL = [zahl, auszahl];
   const box = document.getElementById("filters");
   if (!box.classList.contains("open")) return;
   if (box.dataset.lang !== LANG) {
     box.dataset.lang = LANG;
-    box.innerHTML = GROUPS.map(g => `<div class="fgroup" role="group" aria-label="${esc(t("gruppe_" + g))}"><div class="lbl">${t("gruppe_" + g)}</div><div class="chips">${
+    box.innerHTML = `<div class="fgroup" role="group" aria-label="${esc(t("gruppe_aus"))}"><div class="lbl">${t("gruppe_aus")}</div><div class="chips">${
+      Object.keys(AUS).map(k => `<button class="chip weg" data-aus="${k}">${t("aus_" + k)} <span class="n"></span></button>`).join("")}</div></div>` + GROUPS.map(g => `<div class="fgroup" role="group" aria-label="${esc(t("gruppe_" + g))}"><div class="lbl">${t("gruppe_" + g)}</div><div class="chips">${
       Object.keys(LABEL[g]).map(o => `<button class="chip" data-k="${g}" data-v="${o}">${LABEL[g][o]} <span class="n"></span></button>`).join("")}</div></div>`).join("");
   }
-  box.querySelectorAll(".chip").forEach(b => {
+  Object.keys(AUS).forEach((k, i) => {
+    const b = box.querySelector(`[data-aus=${k}]`), an = state.aus.has(k);
+    b.querySelector(".n").textContent = auszahl[i];
+    b.classList.toggle("on", an); b.classList.toggle("null", !auszahl[i] && !an);
+    b.setAttribute("aria-pressed", an);
+  });
+  box.querySelectorAll("[data-k]").forEach(b => {
     const n = zahl[31 - Math.clz32(BIT[b.dataset.k][b.dataset.v])], an = state.f[b.dataset.k].has(b.dataset.v);
     b.querySelector(".n").textContent = n;
     b.classList.toggle("on", an); b.classList.toggle("null", !n && !an);
@@ -839,13 +888,14 @@ function filterZeigen(zahl){
 }
 document.getElementById("filters").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
-  const s = state.f[b.dataset.k]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v);
+  const s = b.dataset.aus ? state.aus : state.f[b.dataset.k], v = b.dataset.aus || b.dataset.v; s.has(v) ? s.delete(v) : s.add(v);
   render();
 });
 
 function karte(w, extra=""){
     const tags = [], sterne = !!(w._p && w._p.fav);
     if (w.fassung==="bearbeitung") tags.push(`<span class="tag arr">${t("tagBearb")}${w.bearbeiter?" "+markiert(w.bearbeiter.split(",")[0]):""}</span>`);
+    else if (w.bearbeiter && NAMENLOS.has(w.komponist)) tags.push(`<span class="tag arr">${t("tagHrsg")} ${markiert(w.bearbeiter.split(",")[0])}</span>`);
     tags.push(`<span class="tag">${LABEL.rolle[w.rolle]}</span>`);
     if (w.instrument!=="harmonium") tags.push(`<span class="tag">${LABEL.instrument[w.instrument]}</span>`);
     if (w._k.has("frei")) tags.push(`<span class="tag free">${t("tagFrei")}</span>`);
@@ -865,16 +915,16 @@ function karte(w, extra=""){
     }
     const auf = !extra && offen.has(w.id);
     return `<article class="work${auf ? " open" : ""}" data-id="${w.id}"><button class="kopf" aria-expanded="${auf}">
-      ${extra || state.sort !== "komponist" ? `<div class="treffer-info">${markiert(w.komponist) || t("komponistUnbekannt")}</div>` : ""}
-      <div class="title">${markiert(w.titel)}${w.opus?` <span class="op">${markiert(w.opus)}</span>`:""}</div>${teil}
+      ${extra || state.sort !== "komponist" ? `<div class="treffer-info">${NAMENLOS.has(w.komponist) ? kompText(w.komponist) : markiert(w.komponist)}</div>` : ""}
+      <div class="title">${markiert(w.titel)}${w.opus?` <span class="op">${markiert(w.opus)}</span>`:""}${w._j?` <span class="op jz">· ${jahrText(w)}</span>`:""}</div>${teil}
       <div class="tags">${tags.join("")}</div>${extra}</button><button class="stern${sterne ? " an" : ""}" aria-pressed="${sterne}" aria-label="${esc(t("favorit", w.titel))}">${sterne ? "★" : "☆"}</button><div class="detail">${auf ? detail(w) : ""}</div></article>`;
 }
 
 function detail(w){
   const rows = [
-    [t("f_fassung"), LABEL.fassung[w.fassung]], [t("f_bearbeiter"), w.bearbeiter], [t("f_originalFuer"), w.originalbesetzung],
+    [t("f_fassung"), LABEL.fassung[w.fassung]], [t(w.komponist === "Verschiedene" ? "f_hrsg" : "f_bearbeiter"), w.bearbeiter], [t("f_originalFuer"), w.originalbesetzung],
     [t("f_instrument"), LABEL.instrument[w.instrument]], [t("f_rolle"), LABEL.rolle[w.rolle]], [t("f_besetzung"), w.besetzung],
-    [t("f_harmoniumtyp"), w.harmoniumtyp], [t("f_register"), w.register], [t("f_gattung"), w.gattung], [t("f_jahr"), w.jahr], [t("f_notiz"), w.notiz]
+    [t("f_harmoniumtyp"), w.harmoniumtyp], [t("f_register"), w.register], [t("f_gattung"), w.gattung], [t("f_jahr"), w.jahr || jahrText(w)], [t("f_notiz"), w.notiz]
   ].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
   const teile = w.teile||[];
   const teilName = x => [x.nr && (/^\d/.test(x.nr) ? t("nr")+" "+x.nr : x.nr), x.titel].filter(Boolean).join(" ");
@@ -930,7 +980,7 @@ function karteKlick(e){
 }
 document.getElementById("list").addEventListener("click", karteKlick);
 document.getElementById("list").addEventListener("click", e => {
-  if (e.target.closest("[data-ohnefilter]")) { Object.values(state.f).forEach(x => x.clear()); state.komp = ""; render(); }
+  if (e.target.closest("[data-ohnefilter]")) { Object.values(state.f).forEach(x => x.clear()); state.aus.clear(); state.komp = ""; render(); }
   if (e.target.closest("[data-neueintrag]")) neuOeffnen({titel: ""}, []);
 });
 // Eigene Notiz: speichert sich beim Tippen selbst
@@ -955,22 +1005,37 @@ q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
 document.getElementById("clear").onclick = () => { q.value = ""; state.q = ""; render(); q.focus(); };
 // Filter und „Mehr“ nie gleichzeitig: zusammen verdecken sie auf dem Handy die ganze Liste
 function zuklappen(feld, knopf){ document.getElementById(feld).classList.remove("open"); const b = document.getElementById(knopf); b.setAttribute("aria-expanded", false); if (knopf === "dtoggle") b.classList.remove("on"); }
-document.getElementById("ftoggle").onclick = e => { zuklappen("datenpanel", "dtoggle"); const auf = document.getElementById("filters").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", auf); if (auf && FILTERZAHL) filterZeigen(FILTERZAHL); };
-document.getElementById("reset").onclick = () => { q.value = ""; state.q = ""; state.komp = ""; Object.values(state.f).forEach(x => x.clear()); render(); };
+document.getElementById("ftoggle").onclick = e => { zuklappen("datenpanel", "dtoggle"); const auf = document.getElementById("filters").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", auf); if (auf && FILTERZAHL) filterZeigen(...FILTERZAHL); };
+document.getElementById("reset").onclick = () => { q.value = ""; state.q = ""; state.komp = ""; Object.values(state.f).forEach(x => x.clear()); state.aus.clear(); render(); };
 document.getElementById("kompchip").onclick = e => { if (e.target.closest("button")) { state.komp = ""; render(); } };
 const sortFeld = document.getElementById("sort");
-function sortZeigen(){ sortFeld.innerHTML = ["komponist", "titel", "jahr", "neu"].map(x => `<option value="${x}"${x === state.sort ? " selected" : ""}>↓ ${t("sort_" + x)}</option>`).join(""); }
-sortFeld.onchange = () => { state.sort = sortFeld.value; render(); };
+function sortZeigen(){
+  sortFeld.innerHTML = SORTEN.map(x => { const an = x === state.sort;
+    return `<button data-s="${x}" class="${an ? "on" : ""}" aria-pressed="${an}"${an ? ` aria-label="${esc(t("sort_" + x))}, ${t(state.ab ? "ab" : "auf")}"` : ""}>${t("sort_" + x)}${an ? (state.ab ? " ↓" : " ↑") : ""}</button>`; }).join("");
+}
+// Einmal tippen: aufsteigend (Jahr: alt → neu), doppelt tippen: absteigend (neu → alt). Ein weiterer Tipp auf die gewählte Sortierung kehrt sie um.
+let tippS = "", tippZeit = -1e9;
+sortFeld.onclick = e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  const x = b.dataset.s, doppelt = x === tippS && e.timeStamp - tippZeit < 400;      // Zeit des Tippens, unabhängig davon, wie lange das Zeichnen dauert
+  [tippS, tippZeit] = [x, e.timeStamp];
+  const ab = doppelt ? true : x === state.sort ? !state.ab : false;
+  if (x === state.sort && ab === state.ab) return;
+  state.sort = x; state.ab = ab; sortZeigen(); render();
+  sortFeld.querySelector(`[data-s=${x}]`).focus({preventScroll: true});
+};
 
 // --- Letzte Suche und Filter merken --------------------------------------------
 function zustandMerken(){
-  try { localStorage.setItem("zustand", JSON.stringify({q: state.q, komp: state.komp, sort: state.sort, f: Object.fromEntries(GROUPS.map(g => [g, [...state.f[g]]]))})); } catch {}
+  try { localStorage.setItem("zustand", JSON.stringify({q: state.q, komp: state.komp, sort: state.sort, ab: state.ab, aus: [...state.aus], f: Object.fromEntries(GROUPS.map(g => [g, [...state.f[g]]]))})); } catch {}
 }
 try {
   const z = JSON.parse(localStorage.getItem("zustand") || "{}");
   if (typeof z.q === "string") { state.q = z.q; q.value = z.q; }
   if (typeof z.komp === "string") state.komp = z.komp;
-  if (["komponist", "titel", "jahr", "neu"].includes(z.sort)) state.sort = z.sort;
+  if (SORTEN.includes(z.sort)) state.sort = z.sort;
+  state.ab = z.ab === true;
+  for (const k of Array.isArray(z.aus) ? z.aus : []) if (k in AUS) state.aus.add(k);
   for (const g of GROUPS) for (const o of (z.f && z.f[g]) || []) if (o in LABELS.de[g]) state.f[g].add(o);
 } catch {}
 
@@ -979,7 +1044,7 @@ let KOMPLISTE = null, buchstabe = "";
 function komponistenListe(){
   if (KOMPLISTE && KOMPLISTE.von === WERKE) return KOMPLISTE;
   const m = new Map();
-  for (const w of WERKE) { const k = m.get(w.komponist); k ? k.n++ : m.set(w.komponist, {name: w.komponist, daten: w.lebensdaten, n: 1, s: norm(w.komponist).trim()}); }
+  for (const w of WERKE) { if (!w.komponist) continue; const k = m.get(w.komponist); k ? k.n++ : m.set(w.komponist, {name: w.komponist, daten: w.lebensdaten, n: 1, s: norm(w.komponist).trim()}); }
   KOMPLISTE = [...m.values()].sort((a, b) => a.s < b.s ? -1 : a.s > b.s ? 1 : 0);
   KOMPLISTE.von = WERKE;
   return KOMPLISTE;
@@ -998,7 +1063,7 @@ function kompZeigen(){
 document.getElementById("kbtn").onclick = () => { document.getElementById("kompsuche").value = ""; kompZeigen(); oeffne("komp"); };
 document.getElementById("kompsuche").oninput = kompZeigen;
 document.getElementById("az").onclick = e => { const b = e.target.closest("[data-b]"); if (b) { buchstabe = b.dataset.b; document.getElementById("kompsuche").value = ""; kompZeigen(); } };
-document.getElementById("kompliste").onclick = e => { const b = e.target.closest("[data-komp]"); if (!b) return; state.komp = b.dataset.komp; state.q = ""; q.value = ""; state.sort = "komponist"; sortZeigen(); history.back(); render(); };
+document.getElementById("kompliste").onclick = e => { const b = e.target.closest("[data-komp]"); if (!b) return; state.komp = b.dataset.komp; state.q = ""; q.value = ""; state.sort = "komponist"; state.ab = false; sortZeigen(); history.back(); render(); };
 
 function netStatus(){
   const on = navigator.onLine;
