@@ -163,6 +163,7 @@ h2.composer button{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;m
 #filters label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.875rem;margin-right:8px}
 #filters input{min-height:44px;width:5.5em;font-size:1rem;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .link{border:0;background:none;color:var(--accent);font-size:.8125rem;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.link.wahl{font:inherit;color:var(--accent);min-height:0;padding:7px 0;margin:-7px 0;text-align:left}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}.detail .btn{font-size:.875rem}.detail .row{margin:12px 0 4px}
 .detail > .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
 .detail .sub{color:var(--muted);font-size:.8125rem}.herkunft{white-space:pre-line;overflow-wrap:anywhere;color:var(--muted);font-size:.8125rem;margin-top:6px}
@@ -264,7 +265,7 @@ dd,.title{overflow-wrap:anywhere;white-space:pre-line}
 <script>
 // --- Sprachen (DE/EN/FR) -----------------------------------------------------
 // Übersetzt wird die Bedienoberfläche; Werkdaten (Titel, Notizen, Quellen) bleiben wie erfasst.
-const APP_VERSION = "v18";     // wie VERSION in sw.js
+const APP_VERSION = "v21";     // wie VERSION in sw.js
 const SPRACHEN = ["de", "en", "fr"];
 const LOCALE = {de: "de-DE", en: "en-GB", fr: "fr-FR"};
 let LANG = (() => {
@@ -329,7 +330,7 @@ const TEXTE = {
     gruppe_neuheit: "Neu seit dem letzten Laden", tagNeu: "neu", tagNotenNeu: "Noten neu", neuheiten: (w, n) => `Neu seit dem vorigen Stand: ${zahl(w)} Werke; ${zahl(n)} weitere jetzt mit freien Noten. Zu finden unter „Filter“.`,
     gruppe_mit: "Zusammen mit (alle gewählten)", gruppe_jahr: "Jahr", jahrVon: "von", jahrBis: "bis", jahrFeld: x => `Jahr ${x}`, waehlen: "Auswählen",
     zufall: "Zufälliges Werk aus der Liste", listeTeilen: "Aktuelle Liste als Tabelle (CSV)", listeSpalten: ["Komponist", "Titel", "Opus", "Jahr", "Bearbeiter", "Besetzung", "Ausgabe", "Freie Noten", "Favorit", "Eigene Notiz"],
-    notenOeffnen: "Noten öffnen", werkTeilen: "Teilen", alleWerke: k => `Alle Werke: ${k}`, herkunft: "Herkunft der Angaben", zuPruefen: "Zu prüfen", kopiert: "In die Zwischenablage kopiert.",
+    notenOeffnen: "Noten öffnen", fassungen: n => `Andere Fassungen (${n})`, stueck: "Fassungen", werkTeilen: "Teilen", alleWerke: k => `Alle Werke: ${k}`, herkunft: "Herkunft der Angaben", zuPruefen: "Zu prüfen", kopiert: "In die Zwischenablage kopiert.",
     auchVerlag: "auch in Verlagen und Quellen suchen", nurWerk: "nicht mehr in Verlagen suchen",
     appTitel: "Harmonium-Werkverzeichnis",
     gruppe_eigene: "Eigene", komponisten: "Komponisten", sortieren: "Sortieren: einmal tippen aufsteigend, doppelt tippen absteigend", ohneJahr: "ohne Jahr",
@@ -400,7 +401,7 @@ const TEXTE = {
     gruppe_neuheit: "New since the last load", tagNeu: "new", tagNotenNeu: "new score", neuheiten: (w, n) => `New since the previous data: ${zahl(w)} works; ${zahl(n)} others now have free scores. See “Filter”.`,
     gruppe_mit: "Together with (all selected)", gruppe_jahr: "Year", jahrVon: "from", jahrBis: "to", jahrFeld: x => `Year ${x}`, waehlen: "Select",
     zufall: "Random work from the list", listeTeilen: "Current list as a table (CSV)", listeSpalten: ["Composer", "Title", "Opus", "Year", "Arranger", "Scoring", "Edition", "Free score", "Favourite", "My note"],
-    notenOeffnen: "Open the music", werkTeilen: "Share", alleWerke: k => `All works: ${k}`, herkunft: "Where the details come from", zuPruefen: "To be checked", kopiert: "Copied to the clipboard.",
+    notenOeffnen: "Open the music", fassungen: n => `Other versions (${n})`, stueck: "Versions", werkTeilen: "Share", alleWerke: k => `All works: ${k}`, herkunft: "Where the details come from", zuPruefen: "To be checked", kopiert: "Copied to the clipboard.",
     auchVerlag: "also search publishers and sources", nurWerk: "stop searching publishers",
     appTitel: "Harmonium Catalogue of Works",
     gruppe_eigene: "Mine", komponisten: "Composers", sortieren: "Sort: tap once for ascending, twice for descending", ohneJahr: "no year",
@@ -471,7 +472,7 @@ const TEXTE = {
     gruppe_neuheit: "Nouveau depuis le dernier chargement", tagNeu: "nouveau", tagNotenNeu: "partition nouvelle", neuheiten: (w, n) => `Depuis les données précédentes : ${zahl(w)} œuvres nouvelles ; ${zahl(n)} autres ont désormais une partition libre. Voir « Filtre ».`,
     gruppe_mit: "Avec (tous les choix)", gruppe_jahr: "Année", jahrVon: "de", jahrBis: "à", jahrFeld: x => `Année ${x}`, waehlen: "Choisir",
     zufall: "Œuvre au hasard dans la liste", listeTeilen: "Liste actuelle en tableau (CSV)", listeSpalten: ["Compositeur", "Titre", "Opus", "Année", "Arrangeur", "Effectif", "Édition", "Partition libre", "Favori", "Ma note"],
-    notenOeffnen: "Ouvrir la partition", werkTeilen: "Partager", alleWerke: k => `Toutes les œuvres : ${k}`, herkunft: "Origine des données", zuPruefen: "À vérifier", kopiert: "Copié dans le presse-papiers.",
+    notenOeffnen: "Ouvrir la partition", fassungen: n => `Autres versions (${n})`, stueck: "Versions", werkTeilen: "Partager", alleWerke: k => `Toutes les œuvres : ${k}`, herkunft: "Origine des données", zuPruefen: "À vérifier", kopiert: "Copié dans le presse-papiers.",
     auchVerlag: "chercher aussi dans les éditeurs et sources", nurWerk: "ne plus chercher dans les éditeurs",
     appTitel: "Catalogue des œuvres pour harmonium",
     gruppe_eigene: "Personnel", komponisten: "Compositeurs", sortieren: "Trier : un appui croissant, deux appuis décroissant", ohneJahr: "sans date",
@@ -552,7 +553,7 @@ const AUS = {komponist: w => !w.komponist || w.komponist === "Anonym", sammlung:
 const NAMENLOS = new Set(["", "Anonym", "Verschiedene"]), SORTEN = ["komponist", "titel", "jahr", "neu"];
 const AUSF = Object.values(AUS);
 function ausVon(w){ let m = 0; for (let n = 0; n < AUSF.length; n++) if (AUSF[n](w)) m |= 1 << n; return m; }
-const state = {q:"", komp:"", sort:"komponist", ab:false, von:null, bis:null, verlag:false, tafel:"wahl", aus:new Set(), f:Object.fromEntries(GROUPS.map(g => [g, new Set()]))};
+const state = {q:"", komp:"", wahl:null, sort:"komponist", ab:false, von:null, bis:null, verlag:false, tafel:"wahl", aus:new Set(), f:Object.fromEntries(GROUPS.map(g => [g, new Set()]))};
 let WERKE = [];
 
 // Vereinheitlicht Schreibweisen: Groß/klein, Akzente, ä = ae = a, ø = oe = o, ß = ss
@@ -752,6 +753,7 @@ function prepare(d){
     x._m = maskeVon(x); x._a = ausVon(x); return x; });
   persZuordnen();
   if (state.komp && !WERKE.some(w => w.komponist === state.komp)) state.komp = "";
+  if (state.wahl && !WERKE.some(inWahl)) state.wahl = null;
   standZeigen(); render();
   setTimeout(indexSchritt, 30, LAUF);
 }
@@ -779,11 +781,34 @@ function punkte(w, woerter, ganz){
   return woerter.every(x => w._k1.includes(x) || w._t1.includes(x)) ? 200 : 100;
 }
 let SUCHE = {woerter: [], aehnlich: null};
+// Bearbeiter, Verlag oder Besetzung, in den Einzelheiten angetippt: genaue Auswahl statt Wortsuche
+const bearbeiterVon = w => (w.bearbeiter || "").split(/;\s*/).filter(Boolean);
+const verlageVon = w => [...new Set((w.quellen||[]).filter(q => q.vl).map(q => q.ausgabe.slice(0, q.vl)))];
+const WAHL = {bearb: ["f_bearbeiter", bearbeiterVon], verlag: ["e_verlag", verlageVon], besetzung: ["f_besetzung", w => w.besetzung ? [w.besetzung] : []], stueck: ["stueck", () => []]};
+const inWahl = w => state.wahl.art === "stueck" ? gleichesStueck(state.wahl.name, w) : WAHL[state.wahl.art][1](w).includes(state.wahl.name);
+// Andere Fassungen desselben Stücks: gleicher Komponist und gleiche Opuszahl oder gleicher Titelanfang.
+// Der Titel zählt nicht, wenn beide eine Opuszahl haben und diese verschieden sind.
+const stueckOpus = w => snorm(w.opus).trim();
+const stueckTitel = w => {
+  const ganz = norm(w.titel).trim();
+  const a = norm((w.titel || "").replace(/\b(nr|no|op)\.\s*/gi, "$1 ").split(/\s*(?:[.,;:(\[„"“]|\b(?:für|pour|for|per|arr|arrang[a-zé]*|bearb[a-z]*|transcr[a-z]*)\b)/i)[0]).trim();
+  return a.length > 3 ? a : ganz;
+};
+const wahlText = x => { if (x.art !== "stueck") return x.name; try { const [k, titel, opus] = JSON.parse(x.name); return `${k.split(",")[0]}, ${titel}${opus ? " / " + opus.replace(/^op/, "Op. ") : ""}`; } catch { return ""; } };
+const stueckVon = w => JSON.stringify([w.komponist, stueckTitel(w), stueckOpus(w)]);
+let stueckName = "", stueckTeile = null;
+function gleichesStueck(name, w){
+  if (name !== stueckName) { stueckName = name; try { stueckTeile = JSON.parse(name); } catch { stueckTeile = null; } }
+  if (!Array.isArray(stueckTeile) || w.komponist !== stueckTeile[0]) return false;
+  const o = stueckOpus(w), [, titel, opus] = stueckTeile;
+  return o && opus ? o === opus : stueckTitel(w) === titel;
+}
 const UND = GROUPS.indexOf("mit");      // in dieser Gruppe müssen alle gewählten Merkmale zutreffen
 function suchen(){
   const ganz = snorm(state.q), woerter = [...new Set(ganz.trim().split(" ").filter(Boolean))];
   SUCHE = {woerter, aehnlich: null};
   let basis = state.komp ? WERKE.filter(w => w.komponist === state.komp) : WERKE;
+  if (state.wahl) basis = basis.filter(inWahl);
   if (woerter.length){
     indexFertig();
     const passt = jedes(woerter);
@@ -963,16 +988,16 @@ function render(nachOben = true){
   const ft = document.getElementById("ftoggle");
   ft.textContent = nf ? `${t("filter")} (${nf})` : t("filter");
   ft.classList.toggle("on", nf > 0);
-  document.getElementById("reset").hidden = !(nf || state.q || state.komp);
+  document.getElementById("reset").hidden = !(nf || state.q || state.komp || state.wahl);
   document.getElementById("clear").style.display = state.q ? "block" : "none";
-  document.getElementById("kompchip").innerHTML = state.komp ? `<button class="chip on" id="kompweg" aria-label="${esc(t("kompWeg", state.komp))}">${esc(state.komp)} ×</button>` : "";
+  document.getElementById("kompchip").innerHTML = state.komp ? `<button class="chip on" id="kompweg" aria-label="${esc(t("kompWeg", state.komp))}">${esc(state.komp)} ×</button>` : state.wahl ? `<button class="chip on" id="kompweg" aria-label="${esc(t("kompWeg", wahlText(state.wahl)))}">${esc(t(WAHL[state.wahl.art][0]))}: ${esc(wahlText(state.wahl))} ×</button>` : "";
   document.getElementById("aehnlich").textContent = SUCHE.aehnlich ? t("aehnlich", SUCHE.aehnlich.slice(0, 5).join(", ")) : "";
   document.getElementById("verlagzeile").innerHTML = state.q.trim() ? `<button class="link" id="verlagknopf" aria-pressed="${state.verlag}">${t(state.verlag ? "nurWerk" : "auchVerlag")}</button>` : "";
   filterZeigen(erg.zahl, erg.auszahl);
   if (nachOben && scrollY > 0) scrollTo(0, 0);
   if (!erg.treffer.length) {
-    liste.leeren(`<div class="empty"><b>${t("keineTreffer")}</b><br>${esc(t(nf || state.komp ? "tippFilter" : "tippSuche"))}<br><br>
-      ${nf || state.komp ? `<button class="btn on" data-ohnefilter>${t("filterWeg")}</button>` : `<button class="btn" data-neueintrag>${t("neuTitel")}</button>`}</div>`);
+    liste.leeren(`<div class="empty"><b>${t("keineTreffer")}</b><br>${esc(t(nf || state.komp || state.wahl ? "tippFilter" : "tippSuche"))}<br><br>
+      ${nf || state.komp || state.wahl ? `<button class="btn on" data-ohnefilter>${t("filterWeg")}</button>` : `<button class="btn" data-neueintrag>${t("neuTitel")}</button>`}</div>`);
   } else liste.setzen(zeilen);
   zustandMerken();
 }
@@ -1065,13 +1090,15 @@ const pruefText = w => [...(w.notiz || "").matchAll(/^Zu prüfen: (.+)$/gm)].map
 const nurVermerk = n => /^\[(Recherche|Ergänzt)[^\]]*\]\s*$/.test(n);
 const istLink = q => /^https?:\/\//i.test(q.url || "");
 const notenLink = w => { const l = (w.quellen||[]).filter(q => q.kosten === "frei" && istLink(q)); return l.find(q => q.umfang === "vollstaendig") || l.find(q => q.umfang !== "teilweise") || l[0]; };
+const wahlKnoepfe = (art, namen) => namen.map(n => /^Selbstverlag/.test(n) || state.wahl && state.wahl.name === n ? esc(n)
+  : `<button class="link wahl" data-wahl="${art}" data-name="${esc(n)}" aria-label="${esc(t("alleWerke", n))}">${esc(n)}</button>`).join("; ");
 function detail(w){
   const rows = [
     [t("f_komponist"), state.sort !== "komponist" || NAMENLOS.has(w.komponist) ? "" : w.komponist + (w.lebensdaten ? ` (${w.lebensdaten})` : "")],
-    [t("f_fassung"), LABEL.fassung[w.fassung]], [t(w.komponist === "Verschiedene" ? "f_hrsg" : "f_bearbeiter"), w.bearbeiter], [t("f_originalFuer"), w.originalbesetzung],
-    [t("f_instrument"), LABEL.instrument[w.instrument]], [t("f_rolle"), LABEL.rolle[w.rolle]], [t("f_besetzung"), w.besetzung],
-    [t("f_harmoniumtyp"), w.harmoniumtyp], [t("f_register"), w.register], [t("f_gattung"), w.gattung], [t("f_jahr"), w.jahr || jahrText(w)], [t("zuPruefen"), w.zu_pruefen && pruefText(w)], [t("f_notiz"), forschung(w) ? "" : w.notiz]
-  ].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+    [t("f_fassung"), LABEL.fassung[w.fassung]], [t(w.komponist === "Verschiedene" ? "f_hrsg" : "f_bearbeiter"), w.bearbeiter, wahlKnoepfe("bearb", bearbeiterVon(w))], [t("f_originalFuer"), w.originalbesetzung],
+    [t("f_instrument"), LABEL.instrument[w.instrument]], [t("f_rolle"), LABEL.rolle[w.rolle]], [t("f_besetzung"), w.besetzung, w.besetzung && WERKE.some(x => x !== w && x.besetzung === w.besetzung) ? wahlKnoepfe("besetzung", [w.besetzung]) : ""],
+    [t("f_harmoniumtyp"), w.harmoniumtyp], [t("f_register"), w.register], [t("f_gattung"), w.gattung], [t("f_jahr"), w.jahr || jahrText(w)], [t("e_verlag"), verlageVon(w).join("; "), wahlKnoepfe("verlag", verlageVon(w))], [t("zuPruefen"), w.zu_pruefen && pruefText(w)], [t("f_notiz"), forschung(w) ? "" : w.notiz]
+  ].filter(r=>r[1]).map(([a,b,html])=>`<dt>${a}</dt><dd>${html || esc(b)}</dd>`).join("");
   const teile = w.teile||[];
   const teilName = x => [x.nr && (/^\d/.test(x.nr) ? t("nr")+" "+x.nr : x.nr), x.titel].filter(Boolean).join(" ");
   const umfangZeile = q => {
@@ -1101,8 +1128,10 @@ function detail(w){
   }
   const persoenlich = `<div class="persnotiz"><label><span class="sub">${t("eigeneNotiz")}</span>
     <textarea data-persnotiz="${w.id}" rows="2" placeholder="${esc(t("notizPh"))}">${esc(w._p && w._p.notiz || "")}</textarea></label><span class="sub" role="status"></span></div>`;
+  const stueck = stueckVon(w), fassungen = NAMENLOS.has(w.komponist) || w.komponist.startsWith("Überliefert") || state.wahl && state.wahl.art === "stueck" ? 0 : WERKE.filter(x => gleichesStueck(stueck, x)).length;
   const noten = notenLink(w);
   const knoepfe = `<div class="row">${noten ? `<a class="btn on" href="${esc(noten.url)}" target="_blank" rel="noopener">${t("notenOeffnen")} ↗</a>` : ""}<button class="btn" data-teilen>${t("werkTeilen")}</button>${
+    fassungen > 1 ? `<button class="btn" data-wahl="stueck" data-name="${esc(stueck)}">${esc(t("fassungen", fassungen - 1))}</button>` : ""}${
     NAMENLOS.has(w.komponist) || state.komp ? "" : `<button class="btn" data-alle="${esc(w.komponist)}">${esc(t("alleWerke", w.komponist.split(",")[0]))}</button>`}</div><div class="sub geteilt" role="status"></div>`;
   const herkunft = forschung(w) ? `<details class="teile"><summary>${t("herkunft")}</summary><div class="herkunft">${esc(w.notiz)}</div></details>` : "";
   return `${knoepfe}<dl>${rows}</dl>${teilHtml}<div class="lbl">${t("quellen")}</div>${src||`<div class="sub">${t("keineErfasst")}</div>`}${persoenlich}${herkunft}`;
@@ -1111,7 +1140,12 @@ function detail(w){
 // Alle Werke eines Komponisten zeigen
 function kompWaehlen(name){
   if (history.state && history.state.ansicht) history.back();
-  state.komp = name; state.q = ""; q.value = ""; state.sort = "komponist"; state.ab = false; sortZeigen(); render(); scrollTo(0, 0);
+  state.komp = name; state.wahl = null; state.q = ""; q.value = ""; state.sort = "komponist"; state.ab = false; sortZeigen(); render(); scrollTo(0, 0);
+}
+// Alle Werke eines Bearbeiters, eines Verlags oder einer Besetzung zeigen
+function wahlTreffen(art, name){
+  if (history.state && history.state.ansicht) history.back();
+  state.wahl = {art, name}; state.komp = ""; state.q = ""; q.value = ""; render(); scrollTo(0, 0);
 }
 async function werkTeilen(w, meldefeld){
   const noten = notenLink(w), link = noten || (w.quellen||[]).find(istLink);
@@ -1134,6 +1168,8 @@ function karteKlick(e){
   }
   const alle = e.target.closest("[data-alle]");
   if (alle) { kompWaehlen(alle.dataset.alle); return; }
+  const wahl = e.target.closest("[data-wahl]");
+  if (wahl) { wahlTreffen(wahl.dataset.wahl, wahl.dataset.name); return; }
   const teil = e.target.closest("[data-teilen]");
   if (teil) { werkTeilen(werkZu(teil), teil.closest(".detail").querySelector(".geteilt")); return; }
   const b = e.target.closest(".work > .kopf"); if (!b) return;
@@ -1149,7 +1185,7 @@ function karteKlick(e){
 document.getElementById("list").addEventListener("click", karteKlick);
 document.getElementById("list").addEventListener("click", e => {
   const kopf = e.target.closest("h2 [data-komp]"); if (kopf) { kompWaehlen(kopf.dataset.komp); return; }
-  if (e.target.closest("[data-ohnefilter]")) { Object.values(state.f).forEach(x => x.clear()); state.aus.clear(); state.von = state.bis = null; state.komp = ""; render(); }
+  if (e.target.closest("[data-ohnefilter]")) { Object.values(state.f).forEach(x => x.clear()); state.aus.clear(); state.von = state.bis = null; state.komp = ""; state.wahl = null; render(); }
   if (e.target.closest("[data-neueintrag]")) neuOeffnen({titel: ""}, []);
 });
 // Eigene Notiz: speichert sich beim Tippen selbst
@@ -1175,8 +1211,8 @@ document.getElementById("clear").onclick = () => { q.value = ""; state.q = ""; r
 // Filter und „Mehr“ nie gleichzeitig: zusammen verdecken sie auf dem Handy die ganze Liste
 function zuklappen(feld, knopf){ document.getElementById(feld).classList.remove("open"); const b = document.getElementById(knopf); b.setAttribute("aria-expanded", false); if (knopf === "dtoggle") b.classList.remove("on"); }
 document.getElementById("ftoggle").onclick = e => { zuklappen("datenpanel", "dtoggle"); const auf = document.getElementById("filters").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", auf); if (auf && FILTERZAHL) filterZeigen(...FILTERZAHL); };
-document.getElementById("reset").onclick = () => { q.value = ""; state.q = ""; state.komp = ""; Object.values(state.f).forEach(x => x.clear()); state.aus.clear(); state.von = state.bis = null; state.verlag = false; render(); };
-document.getElementById("kompchip").onclick = e => { if (e.target.closest("button")) { state.komp = ""; render(); } };
+document.getElementById("reset").onclick = () => { q.value = ""; state.q = ""; state.komp = ""; state.wahl = null; Object.values(state.f).forEach(x => x.clear()); state.aus.clear(); state.von = state.bis = null; state.verlag = false; render(); };
+document.getElementById("kompchip").onclick = e => { if (e.target.closest("button")) { state.komp = ""; state.wahl = null; render(); } };
 const sortFeld = document.getElementById("sort");
 function sortZeigen(){
   sortFeld.innerHTML = SORTEN.map(x => { const an = x === state.sort;
@@ -1196,12 +1232,13 @@ sortFeld.onclick = e => {
 
 // --- Letzte Suche und Filter merken --------------------------------------------
 function zustandMerken(){
-  try { localStorage.setItem("zustand", JSON.stringify({q: state.q, komp: state.komp, sort: state.sort, ab: state.ab, von: state.von, bis: state.bis, verlag: state.verlag, tafel: state.tafel, aus: [...state.aus], f: Object.fromEntries(GROUPS.map(g => [g, [...state.f[g]]]))})); } catch {}
+  try { localStorage.setItem("zustand", JSON.stringify({q: state.q, komp: state.komp, wahl: state.wahl, sort: state.sort, ab: state.ab, von: state.von, bis: state.bis, verlag: state.verlag, tafel: state.tafel, aus: [...state.aus], f: Object.fromEntries(GROUPS.map(g => [g, [...state.f[g]]]))})); } catch {}
 }
 try {
   const z = JSON.parse(localStorage.getItem("zustand") || "{}");
   if (typeof z.q === "string") { state.q = z.q; q.value = z.q; }
   if (typeof z.komp === "string") state.komp = z.komp;
+  if (z.wahl && Object.hasOwn(WAHL, z.wahl.art) && typeof z.wahl.name === "string") state.wahl = {art: z.wahl.art, name: z.wahl.name};
   if (SORTEN.includes(z.sort)) state.sort = z.sort;
   state.ab = z.ab === true; state.verlag = z.verlag === true; if (z.tafel === "aus") state.tafel = "aus";
   for (const k of ["von", "bis"]) if (Number.isInteger(z[k])) state[k] = z[k];
@@ -1233,7 +1270,7 @@ function kompZeigen(){
 document.getElementById("kbtn").onclick = () => { document.getElementById("kompsuche").value = ""; kompZeigen(); oeffne("komp"); };
 document.getElementById("kompsuche").oninput = kompZeigen;
 document.getElementById("az").onclick = e => { const b = e.target.closest("[data-b]"); if (b) { buchstabe = b.dataset.b; document.getElementById("kompsuche").value = ""; kompZeigen(); } };
-document.getElementById("kompliste").onclick = e => { const b = e.target.closest("[data-komp]"); if (!b) return; state.komp = b.dataset.komp; state.q = ""; q.value = ""; state.sort = "komponist"; state.ab = false; sortZeigen(); history.back(); render(); };
+document.getElementById("kompliste").onclick = e => { const b = e.target.closest("[data-komp]"); if (!b) return; state.komp = b.dataset.komp; state.wahl = null; state.q = ""; q.value = ""; state.sort = "komponist"; state.ab = false; sortZeigen(); history.back(); render(); };
 
 function netStatus(){
   const on = navigator.onLine;
